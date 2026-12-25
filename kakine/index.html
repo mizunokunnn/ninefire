@@ -64,10 +64,8 @@ dialog h2{font-size:20px;margin:0 0 6px}
 #pop .stp{position:absolute;left:50%;width:150px;margin-left:-75px;filter:drop-shadow(0 5px 10px #3b2f2a88);animation:stp 2.6s ease-out both}#pop .stp b{font-size:30px}
 #pop .o{top:14%}#pop .m{top:56%;width:104px;margin-left:-52px}#pop .m b{font-size:21px}
 @keyframes stp{0%{transform:scale(.2) rotate(-18deg);opacity:0}10%{transform:scale(1.18) rotate(5deg);opacity:1}16%{transform:rotate(-4deg)}22%,40%,58%{transform:none}31%,49%{transform:translateY(-7px) rotate(3deg)}88%{transform:none;opacity:1}100%{transform:translateY(-22px);opacity:0}}
-#fly{position:fixed;inset:0;overflow:hidden;pointer-events:none}#fly svg{position:absolute;top:-40px;width:30px;animation:fall 6s linear infinite}
-@keyframes fall{to{transform:translate(40px,112vh) rotate(400deg)}}
 @media(max-height:640px){main{height:auto;min-height:100svh}section{min-height:calc(100svh - 18px);height:auto}#home{gap:6px}#home h1{font-size:30px}#deco{flex:0 0 96px;min-height:0}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#fly{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -97,7 +95,6 @@ dialog h2{font-size:20px;margin:0 0 6px}
 <dialog id="tray" aria-label="スタンプを選ぶ"></dialog>
 </main>
 <div id="pop" popover="manual" role="status"></div>
-<div id="fly" aria-hidden="true"></div>
 <script src="../firebase-config.js"></script>
 <script src="engine.js"></script>
 <script>
@@ -129,8 +126,10 @@ const PET={A:["#f58a1f","#fff0b8"],B:["#5a74e0","#ffe27a"]};
 /* 花：A＝丸い花びら8枚のオレンジ、B＝とがった花びら5枚の青。色が分かりにくくても形で見分けられる */
 function flowerG(s,x,y,r){let e="";const n=s==="A"?8:5;for(let i=0;i<n;i++)e+=s==="A"?`<circle cx="0" cy="-10" r="6.500" transform="rotate(${i*45})"/>`:`<path d="M0-3Q-12-12 0-20 12-12 0-3z" transform="rotate(${i*72})"/>`;return`<g transform="translate(${x} ${y}) scale(${r/18})"><g fill="${PET[s][0]}" stroke="#3b2f2a" stroke-width="1.200">${e}</g><circle r="5.500" fill="${PET[s][1]}" stroke="#3b2f2a" stroke-width="1.200"/></g>`;}
 const flower=s=>`<svg viewBox="-20 -20 40 40" aria-hidden="true">${flowerG(s,0,0,18)}</svg>`;
+/* 花畑の1マス：地の色になじむ淡い花を1つだけ */
+const patchG=(s,x,y)=>`<g transform="translate(${x} ${y})"><g class="in" fill="${s==="A"?"#f7b56c":"#97b6ef"}">`+(s==="A"?[0,45,90,135,180,225,270,315].map(a=>`<circle cy="-10" r="6.500" transform="rotate(${a})"/>`):[0,72,144,216,288].map(a=>`<path d="M0-3Q-12-12 0-20 12-12 0-3z" transform="rotate(${a})"/>`)).join("")+`<circle r="5" fill="#fff9"/></g></g>`;
 /* 垣根：中心(0,0)、横向き */
-const hedgeG=(s,ghost)=>`<rect x="-53" y="-14" width="106" height="28" rx="14" fill="${ghost?"#8fb56a":"#2f6b34"}" stroke="#1d4522" stroke-width="4" ${ghost?'stroke-dasharray="9 6"':""}/>`+(ghost?"":[-36,-12,12,36].map((x,i)=>`<circle cx="${x}" cy="${i%2?5:-5}" r="9" fill="#458a45"/>`).join(""))+[-32,0,32].map(x=>flowerG(s,x,0,11)).join("");
+const hedgeG=(s,ghost)=>`<rect x="-53" y="-14" width="106" height="28" rx="14" fill="${ghost?"#8fb56a":"#2f6b34"}" stroke="#1d4522" stroke-width="4" ${ghost?'stroke-dasharray="9 6"':""}/>`+(ghost?"":[-36,-12,12,36].map((x,i)=>`<circle cx="${x}" cy="${i%2?5:-5}" r="9" fill="#458a45"/>`).join(""));
 const mid=(c,d)=>[c%N*100+50+(d===1?50:d===3?-50:0),Math.floor(c/N)*100+50+(d===2?50:d===0?-50:0),d%2?90:0];
 const hedgeAt=(c,d,s,ghost)=>{const[x,y,r]=mid(c,d);return`<g transform="translate(${x} ${y}) rotate(${r})"><g class="in">${hedgeG(s,ghost)}</g></g>`;};
 const tile=(c,own)=>`<rect x="${c%N*100+5}" y="${Math.floor(c/N)*100+5}" width="90" height="90" rx="16" fill="${own==="A"?"#ffd9a8":own==="B"?"#c4d8fb":(c%N+Math.floor(c/N))%2?"#bfd98f":"#cce3a0"}"/>`;
@@ -153,7 +152,7 @@ function drawBoard(){
   if(r.own.join()!==drawn.own.join()||!L.tile.childElementCount){
     L.tile.innerHTML=[...Array(CELLS).keys()].map(c=>tile(c,r.own[c])).join("");
     L.bloom.replaceChildren(...r.own.flatMap((s,c)=>{if(!s)return[];const x=c%N*100,y=Math.floor(c/N)*100;
-      const e=frag([[24,26],[77,22],[22,78],[76,77]].map(([a,d])=>`<g transform="translate(${x+a} ${y+d})"><g class="in">${flowerG(s,0,0,14)}</g></g>`).join(""));
+      const e=frag(patchG(s,x+50,y+50));
       if(!quiet&&drawn.own[c]!==s)e.querySelectorAll(".in").forEach((i,k)=>spin(i,"bloom",late+300+k*60+(c%7)*40));return[e];}));
     drawn.own=r.own;
   }
@@ -215,8 +214,6 @@ function draw(){
   else if(sel===null)say("動かす子を選ぶ",false);
   else if(dir===null)say("行き先と垣根の場所を選ぶ",false);
   else say("垣根を植える");
-  if(G.over&&G.over!=="draw"){if(!$("fly").childElementCount)for(let i=0;i<14;i++){const d=document.createElement("div");d.innerHTML=flower(G.over);const s=d.firstChild;s.style.left=(i*37%100)+"%";s.style.animationDelay=-(i*1.7%6)+"s";$("fly").append(s);}}
-  else $("fly").replaceChildren();
 }
 function act(){
   if(!G||busy)return;
@@ -231,7 +228,7 @@ async function run(box,fn){
   try{await fn();}catch(e){$(net?"gmsg":box).textContent=explain(e);}
   busy=false;document.querySelectorAll("#home .btn").forEach(b=>b.disabled=false);if(net)draw();
 }
-function leave(){$("tray").close();$("pop").replaceChildren();$("fly").replaceChildren();late=null;if(net)net.stop();net=null;G=null;drawn=null;busy=false;rematch="";clearPick();$("gmsg").textContent="";}
+function leave(){$("tray").close();$("pop").replaceChildren();late=null;if(net)net.stop();net=null;G=null;drawn=null;busy=false;rematch="";clearPick();$("gmsg").textContent="";}
 function show(game){$("home").hidden=game;$("game").hidden=!game;if(game)draw();else home();}
 function home(){const r=store.get("room");$("resume").hidden=!r;$("resume").textContent="続きから遊ぶ（"+r+"）";$("create").classList.toggle("main",!r);}
 /* ===== 練習 ===== */
@@ -342,7 +339,7 @@ $("tray").onclick=e=>{if(e.target===$("tray"))$("tray").close();};
 function mini(w,h,o){
   let s=`<svg viewBox="-8 -8 ${w*100+16} ${h*100+16}" aria-hidden="true"><rect x="-6" y="-6" width="${w*100+12}" height="${h*100+12}" rx="22" fill="#a9794f"/>`;
   const P=([x,y])=>y*N+x;
-  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const own=o.own?o.own[y][x]:"";s+=tile(P([x,y]),own==="."?"":own);if(own&&own!==".")s+=[[24,26],[77,22],[22,78],[76,77]].map(([a,b])=>flowerG(own,x*100+a,y*100+b,14)).join("");}
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const own=o.own?o.own[y][x]:"";s+=tile(P([x,y]),own==="."?"":own);if(own&&own!==".")s+=patchG(own,x*100+50,y*100+50);}
   for(const c of o.go||[])s+=`<rect x="${c[0]*100+9}" y="${c[1]*100+9}" width="82" height="82" rx="14" fill="#fff9" stroke="${PET.A[0]}" stroke-width="6"/>`;
   for(const[x,y,d,k]of o.w||[])s+=hedgeAt(P([x,y]),d,k);
   for(const[x,y,k,m]of o.p||[])s+=pieceAt(P([x,y]),k,m);
