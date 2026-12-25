@@ -1,4 +1,4 @@
-/* かきね日和：ルールとコンピューター。画面・Worker・テストの3か所から読み込む */
+/* 神域：ルールとコンピューター。画面・Worker・テストの3か所から読み込む */
 "use strict";
 const N=7,CELLS=N*N,MAXP=4,FAR=99;
 /* 向き 0=上 1=右 2=下 3=左 */
@@ -13,7 +13,7 @@ function newGame(first="A",ready=false){
   return{v:"kakine1",phase:"put",turn:first,first,ready,left:1,p:ready?{A:[9,39],B:[19,29]}:{A:[],B:[]},w:[],last:null,n:0,over:""};
 }
 const taken=g=>new Set([...g.p.A,...g.p.B]);
-/* 置く順番は 1・2・2・2・1。先手も後手も4匹になったら、先手から動く */
+/* 置く順番は 1・2・2・2・1。先手も後手も4体になったら、先手から動く */
 function put(g,c){
   if(g.phase!=="put"||g.over||!(c>=0&&c<CELLS)||taken(g).has(c))return null;
   g=clone(g);const s=g.turn,o=other(s);
@@ -49,7 +49,7 @@ function score(g){
   return r;
 }
 const winner=r=>r.A!==r.B?(r.A>r.B?"A":"B"):r.maxA!==r.maxB?(r.maxA>r.maxB?"A":"B"):"draw";
-/* m={i:何匹目, to:行き先, d:垣根の向き}。できない手なら null */
+/* m={i:何体目, to:行き先, d:壁の向き}。できない手なら null */
 function play(g,m){
   if(g.phase!=="play"||g.over)return null;
   const s=g.turn,from=g.p[s][m.i];if(from===undefined)return null;

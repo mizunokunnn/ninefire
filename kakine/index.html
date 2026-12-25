@@ -4,43 +4,43 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#fbf3dc">
-<title>かきね日和</title>
+<meta name="theme-color" content="#0f1420">
+<title>神域</title>
 <style>
-:root{--ink:#3b2f2a;--dim:#6f6155;--paper:#fbf3dc;--card:#fffaf0;--line:#d9c7a3;--A:#e8792b;--Al:#ffd9a8;--B:#3f6fc4;--Bl:#c4d8fb;--go:#4d7a35;color-scheme:light}
+:root{--ink:#ece7da;--dim:#a9adb8;--paper:#0f1420;--card:#1c2433;--line:#3a465c;--A:#f4c04a;--B:#f0567a;--go:#c9963a;color-scheme:dark}
 *{box-sizing:border-box}[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;background:var(--paper)}
-body{margin:0;color:var(--ink);font:16px/1.45 "Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI",Meiryo,sans-serif;background:linear-gradient(#dff1f5,#fbf3dc 45%,#e6eecb)fixed}
+body{margin:0;color:var(--ink);font:16px/1.45 "Hiragino Sans","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI",Meiryo,sans-serif;background:radial-gradient(90% 45% at 50% 0,#3b3452,transparent),radial-gradient(90% 40% at 50% 100%,#3a1426,transparent),linear-gradient(#10121e,#12121c)fixed}
 main{max-width:520px;height:100svh;min-height:540px;margin:auto;padding:max(8px,env(safe-area-inset-top)) 8px max(10px,env(safe-area-inset-bottom))}
 button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
-:focus-visible{outline:3px solid #2b2320;outline-offset:2px}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
 section{height:100%;display:flex;flex-direction:column;gap:8px}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:4px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-weight:700}
-.btn.main{background:var(--go);border-color:#3b6127;color:#fff}
-.btn:disabled{cursor:default}.btn.main:disabled{background:#e9dfc4;border-color:var(--line);color:var(--dim)}
+.btn.main{background:var(--go);border-color:#e8bd6a;color:#1d1405}
+.btn:disabled{cursor:default}.btn.main:disabled{background:#1c2433;border-color:var(--line);color:var(--dim)}
 .small{padding:4px 12px;font-size:14px}
-.msg{color:#a72a1c;font-size:14px;margin:0}.msg:empty{display:none}
+.msg{color:#ffab9c;font-size:14px;margin:0}.msg:empty{display:none}
 .row{display:flex;gap:8px;align-items:stretch}.row>*{flex:1;min-width:0}
 /* 最初の画面 */
-#home{padding:0 10px}#home h1{font-size:36px;line-height:1.15;margin:4px 0 0;letter-spacing:.05em;text-align:center}
+#home{padding:0 10px}#home h1{font-size:36px;line-height:1.15;margin:4px 0 0;letter-spacing:.2em;text-indent:.2em;text-align:center;font-family:"Hiragino Mincho ProN","Noto Serif JP","Noto Serif CJK JP",serif;color:#f3dfae}#home h1 small{display:block;font-size:14px;letter-spacing:.12em;color:var(--dim);font-weight:400;margin-top:2px}
 #deco{flex:1 1 150px;min-height:110px;max-height:300px}#deco svg{width:100%;height:100%;display:block}
 #home .btn,#home input[type=text]{flex:1 1 48px;min-height:46px;max-height:62px}
 #home .row{flex:0 0 clamp(46px,8svh,62px)}
-input[type=text]{width:100%;padding:0 14px;border-radius:14px;border:2px solid var(--line);background:#fff;font-size:18px;min-width:0}
-input::placeholder{color:#85776a;opacity:1}
+input[type=text]{width:100%;padding:0 14px;border-radius:14px;border:2px solid var(--line);background:#0b0f18;font-size:18px;min-width:0}
+input::placeholder{color:#969cab;opacity:1}
 .check{display:flex;align-items:center;gap:10px;min-height:44px}.check input{width:24px;height:24px;accent-color:var(--go)}
-.cpu{border:2px solid var(--line);border-radius:18px;padding:6px 8px 8px;background:#fffaf099}.cpu p{margin:0 4px 4px;font-size:14px;color:var(--dim)}
+.cpu{border:2px solid var(--line);border-radius:18px;padding:6px 8px 8px;background:#1c243399}.cpu p{margin:0 4px 4px;font-size:14px;color:var(--dim)}
 .cpu .row{height:clamp(46px,8svh,62px)}
 /* 対戦画面 */
 .top{display:flex;align-items:center;gap:8px}.top b{flex:1;font-size:17px;text-align:center;line-height:1.25}
-.who{flex:1 1 48px;min-height:44px;max-height:92px;display:flex;align-items:center;gap:8px;border-radius:16px;padding:2px 12px 2px 6px;border:3px solid transparent;background:#fffaf0a8}
+.who{flex:1 1 48px;min-height:44px;max-height:92px;display:flex;align-items:center;gap:8px;border-radius:16px;padding:2px 12px 2px 6px;border:3px solid transparent;background:#1c2433a8}
 .who svg.f{height:100%;max-height:64px;min-height:36px;width:auto;aspect-ratio:1;flex:none}
 .who .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
 .who .n{display:flex;align-items:center;gap:4px;font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}.who .n svg{width:28px;height:28px}
 .who .rest{display:flex}.who .rest svg{width:28px;height:28px;margin-left:-4px}
-.who.A.on{border-color:var(--A);background:#fff0dc}.who.B.on{border-color:var(--B);background:#e8f0ff}
+.who.A.on{border-color:var(--A);background:#352a10}.who.B.on{border-color:var(--B);background:#3a1527}
 #board{width:min(100%,100svh - 282px);min-width:264px;aspect-ratio:1;align-self:center;flex:none;display:block;touch-action:manipulation;user-select:none;-webkit-user-select:none;overflow:visible}
-#board [role=button]{cursor:pointer}#board [role=button]:focus{outline:none}#board [role=button]:focus-visible{outline:3px solid #2b2320}
+#board [role=button]{cursor:pointer}#board [role=button]:focus{outline:none}#board [role=button]:focus-visible{outline:3px solid #fff}
 #act{flex:0 1 58px;min-height:48px;font-size:18px}
 .tools{display:flex;min-height:46px;gap:8px;justify-content:space-between}#stamp{margin-left:auto}#stamp svg{width:32px;height:32px;margin:-4px 0}
 @keyframes grow{0%{transform:scale(.1,.1)}70%{transform:scale(1.12,1.2)}}
@@ -51,17 +51,17 @@ input::placeholder{color:#85776a;opacity:1}
 .pc{transition:transform .22s ease-out}
 /* 説明・スタンプ */
 dialog{width:min(480px,calc(100% - 16px));max-height:92dvh;border:2px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);padding:14px}
-dialog::backdrop{background:#2b232099}
+dialog::backdrop{background:#000b}
 dialog h2{font-size:20px;margin:0 0 6px}
 .how{display:grid;grid-template-columns:118px 1fr;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.how:first-of-type{border:0}
-.how svg{width:118px;display:block}.how strong{display:block;font-size:17px}.how div{font-size:15px}
+.how svg{width:118px;display:block}.who2{border-top:1px solid var(--line);padding:8px 0;font-size:15px}.who2 p{margin:0 0 6px}.who2 strong{font-size:17px}.cast{display:grid;grid-template-columns:repeat(4,1fr);margin:6px 0;text-align:center;font-size:11px;white-space:nowrap}.cast svg{display:block;width:56px;margin:auto}.how strong{display:block;font-size:17px}.how div{font-size:15px}
 #help .btn{width:100%;position:sticky;bottom:0;margin-top:8px}
 #tray{margin:auto auto max(10px,env(safe-area-inset-bottom))}#tray .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:8px}
-#tray .grid button{padding:8px 2px;border-radius:14px;border:2px solid var(--line);background:#fff}#tray .stp svg{width:58px}#tray .stp b{font-size:13px}#tray>.btn{width:100%}
+#tray .grid button{padding:8px 2px;border-radius:14px;border:2px solid var(--line);background:#273145}#tray .stp svg{width:58px}#tray .stp b{font-size:13px}#tray>.btn{width:100%}
 .stp{display:flex;flex-direction:column;align-items:center;line-height:1}.stp svg{display:block;width:100%;overflow:visible}
 .stp b{margin-top:-.2em;font-weight:900;white-space:nowrap;color:#fff;-webkit-text-stroke:.32em #3b2f2a;paint-order:stroke fill;stroke-linejoin:round}
 #pop{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;color:inherit;overflow:hidden;pointer-events:none}
-#pop .stp{position:absolute;left:50%;width:150px;margin-left:-75px;filter:drop-shadow(0 5px 10px #3b2f2a88);animation:stp 2.6s ease-out both}#pop .stp b{font-size:30px}
+#pop .stp{position:absolute;left:50%;width:150px;margin-left:-75px;filter:drop-shadow(0 5px 12px #000c);animation:stp 2.6s ease-out both}#pop .stp b{font-size:30px}
 #pop .o{top:14%}#pop .m{top:56%;width:104px;margin-left:-52px}#pop .m b{font-size:21px}
 @keyframes stp{0%{transform:scale(.2) rotate(-18deg);opacity:0}10%{transform:scale(1.18) rotate(5deg);opacity:1}16%{transform:rotate(-4deg)}22%,40%,58%{transform:none}31%,49%{transform:translateY(-7px) rotate(3deg)}88%{transform:none;opacity:1}100%{transform:translateY(-22px);opacity:0}}
 @media(max-height:640px){main{height:auto;min-height:100svh}section{min-height:calc(100svh - 18px);height:auto}#home{gap:6px}#home h1{font-size:30px}#deco{flex:0 0 96px;min-height:0}}
@@ -71,21 +71,21 @@ dialog h2{font-size:20px;margin:0 0 6px}
 <body>
 <main>
 <section id="home">
-  <h1>かきね日和</h1>
+  <h1>神域<small>天使と悪魔の陣取り</small></h1>
   <div id="deco" aria-hidden="true"></div>
   <div class="row"><input type="text" id="name" maxlength="11" autocomplete="nickname" placeholder="名前" aria-label="名前"></div>
   <button class="btn main" id="resume" hidden></button>
   <button class="btn main" id="create">部屋を作って招待する</button>
   <div class="row"><input type="text" id="code" maxlength="6" autocapitalize="characters" autocomplete="off" placeholder="部屋番号" aria-label="部屋番号"><button class="btn" id="join">参加する</button></div>
   <div class="cpu"><p>コンピューターと練習</p><div class="row"><button class="btn" data-cpu="0">やさしい</button><button class="btn" data-cpu="1">ふつう</button><button class="btn" data-cpu="2">つよい</button></div></div>
-  <label class="check"><input type="checkbox" id="ready">はじめから2匹ずつ置いておく</label>
+  <label class="check"><input type="checkbox" id="ready">はじめから2体ずつ置いておく</label>
   <button class="btn" data-help>遊び方</button>
   <p class="msg" id="hmsg" role="alert"></p>
 </section>
 <section id="game" hidden>
   <div class="top"><button class="btn small" id="back">戻る</button><b id="status" role="status"></b><button class="btn small" data-help>遊び方</button></div>
   <div class="who" id="wo"></div>
-  <svg id="board" viewBox="-8 -8 716 716" role="group" aria-label="庭"></svg>
+  <svg id="board" viewBox="-8 -8 716 716" role="group" aria-label="盤"></svg>
   <div class="who" id="wm"></div>
   <button class="btn main" id="act"></button>
   <p class="msg" id="gmsg" role="alert"></p>
@@ -101,14 +101,29 @@ dialog h2{font-size:20px;margin:0 0 6px}
 "use strict";
 const $=id=>document.getElementById(id);
 const store={get(k){try{return localStorage.getItem("kakine."+k)||"";}catch(e){return"";}},set(k,v){try{localStorage.setItem("kakine."+k,v);}catch(e){}}};
-/* ===== 絵 ===== 100×100の中に描く。A＝ハリネズミ、B＝青い鳥 */
+/* ===== 絵 ===== 100×100の中に描く。A＝天の側、B＝冥の側。4体は姿だけが違い、強さは同じ */
 const INK="#3b2f2a",ln=(d,c=INK,w=4)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
 const heart=(x,y,k)=>`<path transform="translate(${x} ${y}) scale(${k})" d="M0 7C-12-2-7-10 0-4 7-10 12-2 0 7z" fill="#f0567a"/>`,star=(x,y,k)=>`<path transform="translate(${x} ${y}) scale(${k})" d="M0-9l2.5 6.500L9 0 2.500 2.500 0 9-2.500 2.500-9 0-2.500-2.500z" fill="#ffc72e" stroke="#a86a00"/>`;
-const SPIKE=(()=>{let d="";for(let i=0;i<30;i++){const a=i*Math.PI/15,r=i%2?38:47;d+=(i?"L":"M")+(50+r*Math.sin(a)).toFixed(1)+" "+(50-r*Math.cos(a)).toFixed(1);}return d+"z";})();
-const BODY={
- A:`<path d="${SPIKE}" fill="#8a4f2a" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><circle cx="24" cy="33" r="8" fill="#e8a06a" stroke="${INK}" stroke-width="3"/><circle cx="76" cy="33" r="8" fill="#e8a06a" stroke="${INK}" stroke-width="3"/><path d="M50 36c8-12 31-7 31 17 0 20-15 32-31 32S19 73 19 53c0-24 23-29 31-17z" fill="#ffe9c9"/><g fill="#ff9c7a99"><circle cx="29" cy="62" r="6"/><circle cx="71" cy="62" r="6"/></g>`,
- B:`<path d="M46 15Q38 2 50 3q0 5 2 8 3-7 11-5-8 3-9 10z" fill="#2c56a4" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><path d="M12 50Q-1 60 8 76q8-2 12-9M88 50q13 10 4 26-8-2-12-9" fill="#2c56a4" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><circle cx="50" cy="52" r="39" fill="#5b95ea" stroke="${INK}" stroke-width="4"/><path d="M50 43c8-9 27-5 27 15 0 18-13 30-27 30S23 76 23 58c0-20 19-24 27-15z" fill="#fff"/><g fill="#ff9c9c99"><circle cx="28" cy="64" r="6"/><circle cx="72" cy="64" r="6"/></g>`};
-const NOSE={A:`<ellipse cx="50" cy="60" rx="6" ry="4.500" fill="${INK}"/>`,B:`<path d="M42 58h16l-8 10z" fill="#ffb02e" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`};
+const CAST={A:["天使","アポロン","ヘルメス","ゼウス"],B:["悪魔","メドゥーサ","ハデス","ミノタウロス"]};
+const st=(w=3.5)=>`stroke="${INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`,both=h=>h+`<g transform="matrix(-1 0 0 1 100 0)">${h}</g>`;
+const WING={A:both(`<path d="M26 60C14 58 6 48 3 32c-4 14-3 24 1 30-3 2-2 8 4 12-1 6 8 11 20 8z" fill="#fff" ${st()}/><path d="M6 62q8 3 16 1M10 74q7 1 13-2" fill="none" stroke="#b9c3d8" stroke-width="3" stroke-linecap="round"/>`),
+ B:both(`<path d="M28 52L15 41 3 24Q-3 44 1 72q5-7 9-1 1 7 3 14 4-8 9-3 4-1 8 0z" fill="#b23562" ${st()}/><path d="M15 41L10 70M15 41l9 38" fill="none" stroke="#6b1a3a" stroke-width="3" stroke-linecap="round"/>`)};
+const SKIN={A:"#ffeeda",B:"#c39af0"};
+const head=s=>`<circle cx="50" cy="57" r="33" fill="${SKIN[s]}" ${st(4)}/><g fill="${s==="A"?"#ff9c7a88":"#f0407a77"}"><circle cx="28" cy="65" r="5.500"/><circle cx="72" cy="65" r="5.500"/></g>`;
+const HAIR="M17 58C14 34 30 22 50 22s36 12 33 36c-5-3-7-9-8-14-6 2-12 0-16-5-7 6-21 8-31 5-1 6-4 11-11 14z",hair=c=>`<path d="${HAIR}" fill="${c}" ${st()}/>`;
+const snake=(d,x,y)=>`<path d="${d}" fill="none" stroke="${INK}" stroke-width="13" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#58b56a" stroke-width="7.500" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="6.500" fill="#58b56a" ${st(3)}/><circle cx="${x}" cy="${y-1}" r="1.800" fill="${INK}"/>`;
+const BACK_GEAR={A:["","","",`<path d="M17 56q-3 34 14 38 8 8 19 5 11 3 19-5 17-4 14-38z" fill="#eef1f7" ${st()}/>`],
+ B:["",both(snake("M24 44Q8 40 10 26",10,24)+snake("M34 32Q22 22 28 11",28,10)),"",both(`<path d="M26 40C8 42 0 28 5 10c5 10 14 14 28 16z" fill="#efe3c8" ${st()}/><path d="M22 48q-16-3-19 6 9 9 20 4z" fill="#8a5bb8" ${st()}/>`)]};
+const GEAR={
+ A:[hair("#f6c84c")+`<ellipse cx="50" cy="11" rx="21" ry="6.500" fill="none" stroke="${INK}" stroke-width="9"/><ellipse cx="50" cy="11" rx="21" ry="6.500" fill="none" stroke="#ffe27a" stroke-width="4.500"/>`,
+  hair("#e07a33")+both([[22,44,-60],[27,34,-40],[36,27,-20]].map(([x,y,a])=>`<path d="M0 7C-7 0-5-8 0-12 5-8 7 0 0 7z" transform="translate(${x} ${y}) rotate(${a})" fill="#7ec45c" ${st(2.5)}/>`).join(""))+`<circle cx="50" cy="24" r="6" fill="#ffd34d" ${st(3)}/>`,
+  both(`<path d="M20 34C8 32 4 20 6 8c6 6 16 8 22 16z" fill="#fff" ${st(3)}/>`)+`<path d="M15 48C15 26 30 15 50 15s35 11 35 33q-35-11-70 0z" fill="#9fb4cf" ${st()}/><path d="M50 15v26" stroke="#ffd34d" stroke-width="6"/>`,
+  hair("#eef1f7")+`<path d="M30 28l-3-17 12 8L50 5l11 14 12-8-3 17q-20-6-40 0z" fill="#ffd34d" ${st()}/><path d="M53 9l-8 10h5l-3 8 9-11h-5z" fill="#fff" ${st(1.5)}/>`],
+ B:[both(`<path d="M27 32C17 26 15 14 20 4c4 9 12 12 20 19z" fill="#e8455f" ${st()}/>`)+hair("#3d2350"),
+  both(snake("M40 30Q44 20 41 13",41,11)+snake("M26 46Q32 34 44 32",25,47))+`<path d="M44 34h12l-6 7z" fill="#58b56a" ${st(2.5)}/>`,
+  hair("#26303f")+`<path d="M26 32L22 10l13 9 6-15 9 13 9-13 6 15 13-9-4 22q-24-9-48 0z" fill="#55607a" ${st()}/><path d="M50 30c-7-3-6-10 0-16 6 6 7 13 0 16z" fill="#5fe0e6" ${st(2)}/>`,
+  `<path d="M28 34q6-17 22-17t22 17q-8 5-12 1-4 9-10 9t-10-9q-5 4-12-1z" fill="#6b3a2a" ${st()}/>`]};
+const NOSE={A:['','','',''],B:['','','',`<ellipse cx="50" cy="64" rx="12" ry="7" fill="#e3c4ff" ${st(2.5)}/><path d="M45 66a5 6 0 1 0 10 0" fill="none" stroke="#ffd34d" stroke-width="3"/>`]};
 const dots=(x,y,r=4.5)=>`<g fill="${INK}"><circle cx="${36+x}" cy="${51+y}" r="${r}"/><circle cx="${64+x}" cy="${51+y}" r="${r}"/></g>`;
 const smile=ln("M42 73q8 7 16 0"),glad=ln("M30 53q6-9 12 0M58 53q6-9 12 0");
 const STAMPS=[
@@ -120,21 +135,22 @@ const STAMPS=[
  ["まだかな？",ln("M29 47h14M57 47h14")+dots(2,2,3.5)+ln("M45 75h10")+`<path d="M82 4h18l-7 12 7 12H82l7-12z" fill="#fff" stroke="#8a4f2a" stroke-width="3" stroke-linejoin="round"/><path d="M86 25h10l-5-7z" fill="#e8792b"/>`],
  ["よろしく",dots(0,0)+smile+ln("M92 26q7 4 6 12M85 22q3-1 5 0","#e8792b",4)],
  ["ありがとう",ln("M30 49q6 7 12 0M58 49q6 7 12 0")+smile+heart(9,22,1.4)+heart(92,20,1.7)]];
-const headG=(s,mood)=>BODY[s]+NOSE[s]+(mood===undefined?dots(0,0)+smile:mood==="glad"?glad+smile:STAMPS[mood][1]);
-const face=(s,mood,cls="f")=>`<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true">${headG(s,mood)}</svg>`;
-const PET={A:["#f58a1f","#fff0b8"],B:["#5a74e0","#ffe27a"]};
-/* 花：A＝丸い花びら8枚のオレンジ、B＝とがった花びら5枚の青。色が分かりにくくても形で見分けられる */
-function flowerG(s,x,y,r){let e="";const n=s==="A"?8:5;for(let i=0;i<n;i++)e+=s==="A"?`<circle cx="0" cy="-10" r="6.500" transform="rotate(${i*45})"/>`:`<path d="M0-3Q-12-12 0-20 12-12 0-3z" transform="rotate(${i*72})"/>`;return`<g transform="translate(${x} ${y}) scale(${r/18})"><g fill="${PET[s][0]}" stroke="#3b2f2a" stroke-width="1.200">${e}</g><circle r="5.500" fill="${PET[s][1]}" stroke="#3b2f2a" stroke-width="1.200"/></g>`;}
+const headG=(s,mood,i=0)=>WING[s]+BACK_GEAR[s][i]+head(s)+GEAR[s][i]+NOSE[s][i]+(mood===undefined?dots(0,2)+smile:mood==="glad"?glad+smile:STAMPS[mood][1])+(s==="B"&&(mood===undefined||mood==="glad")?`<path d="M43 74l2.500 6 3-4.500z" fill="#fff" ${st(1.5)}/>`:"");
+const face=(s,mood,cls="f",i=0)=>`<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true">${headG(s,mood,i)}</svg>`;
+const PET={A:["#f4c04a","#fff3c4"],B:["#f0567a","#ffd0a0"]};
+/* 領域のしるし：A＝太陽、B＝炎。色が分かりにくくても形で見分けられる */
+const signG=s=>s==="A"?[0,45,90,135,180,225,270,315].map(a=>`<path d="M-3.500-11L0-19 3.500-11z" transform="rotate(${a})"/>`).join("")+'<circle r="8.500"/>':'<path d="M2-19C4-9 13-5 13 6A13 13 0 0 1-13 6c0-6 4-9 5-15 4 2 5 4 6 7 4-5 5-10 4-17z"/>';
+const flowerG=(s,x,y,r)=>`<g transform="translate(${x} ${y}) scale(${r/18})" fill="${PET[s][0]}">${signG(s)}${s==="A"?`<circle r="4.500" fill="${PET.A[1]}"/>`:`<path d="M0 0c4 5 6 7 6 10a6 6 0 0 1-12 0c0-4 4-5 6-10z" fill="${PET.B[1]}"/>`}</g>`;
 const flower=s=>`<svg viewBox="-20 -20 40 40" aria-hidden="true">${flowerG(s,0,0,18)}</svg>`;
-/* 花畑の1マス：地の色になじむ淡い花を1つだけ */
-const patchG=(s,x,y)=>`<g transform="translate(${x} ${y})"><g class="in" fill="${s==="A"?"#f7b56c":"#97b6ef"}">`+(s==="A"?[0,45,90,135,180,225,270,315].map(a=>`<circle cy="-10" r="6.500" transform="rotate(${a})"/>`):[0,72,144,216,288].map(a=>`<path d="M0-3Q-12-12 0-20 12-12 0-3z" transform="rotate(${a})"/>`)).join("")+`<circle r="5" fill="#fff9"/></g></g>`;
-/* 垣根：中心(0,0)、横向き */
-const hedgeG=(s,ghost)=>`<rect x="-53" y="-14" width="106" height="28" rx="14" fill="${ghost?"#8fb56a":"#2f6b34"}" stroke="#1d4522" stroke-width="4" ${ghost?'stroke-dasharray="9 6"':""}/>`+(ghost?"":[-36,-12,12,36].map((x,i)=>`<circle cx="${x}" cy="${i%2?5:-5}" r="9" fill="#458a45"/>`).join(""));
+/* 領域の1マス：地の色になじむ淡いしるしを1つだけ */
+const patchG=(s,x,y)=>`<g transform="translate(${x} ${y})"><g class="in" fill="${s==="A"?"#a17f35":"#a63c5b"}">${signG(s)}</g></g>`;
+/* 壁：中心(0,0)、横向き */
+const hedgeG=(s,ghost)=>`<rect x="-52" y="-11" width="104" height="22" rx="5" fill="${ghost?"#6f7890":"#d5d9e4"}" stroke="${ghost?"#fff":"#0a0d14"}" stroke-width="4" ${ghost?'stroke-dasharray="9 6"':""}/>`+(ghost?"":'<path d="M-50 4H50" stroke="#9aa2b8" stroke-width="7"/><path d="M-26-9V9M0-9V9M26-9V9" stroke="#7f879e" stroke-width="3"/>');
 const mid=(c,d)=>[c%N*100+50+(d===1?50:d===3?-50:0),Math.floor(c/N)*100+50+(d===2?50:d===0?-50:0),d%2?90:0];
 const hedgeAt=(c,d,s,ghost)=>{const[x,y,r]=mid(c,d);return`<g transform="translate(${x} ${y}) rotate(${r})"><g class="in">${hedgeG(s,ghost)}</g></g>`;};
-const tile=(c,own)=>`<rect x="${c%N*100+5}" y="${Math.floor(c/N)*100+5}" width="90" height="90" rx="16" fill="${own==="A"?"#ffd9a8":own==="B"?"#c4d8fb":(c%N+Math.floor(c/N))%2?"#bfd98f":"#cce3a0"}"/>`;
-const pieceAt=(c,s,mood)=>`<g transform="translate(${c%N*100+11} ${Math.floor(c/N)*100+11}) scale(.78)">${headG(s,mood)}</g>`;
-const SOIL='<rect x="-6" y="-6" width="712" height="712" rx="26" fill="#a9794f" stroke="#7d5434" stroke-width="4"/>';
+const tile=(c,own)=>`<rect x="${c%N*100+5}" y="${Math.floor(c/N)*100+5}" width="90" height="90" rx="16" fill="${own==="A"?"#5c4716":own==="B"?"#5c1d38":(c%N+Math.floor(c/N))%2?"#232a3a":"#2a3245"}"/>`;
+const pieceAt=(c,s,mood,i)=>`<g transform="translate(${c%N*100+11} ${Math.floor(c/N)*100+11}) scale(.78)">${headG(s,mood,i)}</g>`;
+const SOIL='<rect x="-6" y="-6" width="712" height="712" rx="26" fill="#0a0d14" stroke="#8a7440" stroke-width="4"/>';
 /* ===== 状態 ===== */
 let G=null,me="A",names={},net=null,joined=true,rematch="",busy=false,sel=null,to=null,dir=null,spot=null;
 const myTurn=()=>G&&!G.over&&G.turn===me&&!busy&&joined;
@@ -157,33 +173,33 @@ function drawBoard(){
     drawn.own=r.own;
   }
   for(;drawn.hedge<G.w.length;drawn.hedge++){const[c,d,s]=G.w[drawn.hedge],e=frag(hedgeAt(c,d,s));if(!quiet)spin(e.querySelector(".in"),"grow",theirs?late:0);L.hedge.append(e);}
-  /* 相手が直前に動いた道と、植えた垣根 */
+  /* 相手が直前に動いた道と、築いた壁 */
   let t="";
   if(theirs&&sel===null){const pts=last.way.map(c=>(c%N*100+50)+","+(Math.floor(c/N)*100+50)).join(" "),f=last.way[0];
     t=`<circle cx="${f%N*100+50}" cy="${Math.floor(f/N)*100+50}" r="17" fill="${PET[last.side][0]}" opacity=".55"/><polyline points="${pts}" fill="none" stroke="${PET[last.side][0]}" stroke-width="13" stroke-linecap="round" stroke-dasharray="1 24" opacity=".8"/>`;
-    const w=G.w[last.wall],[x,y,q]=mid(w[0],w[1]);t+=`<rect x="-62" y="-23" width="124" height="46" rx="23" fill="#fff6b8" stroke="#e0a100" stroke-width="5" transform="translate(${x} ${y}) rotate(${q})"/>`;}
+    const w=G.w[last.wall],[x,y,q]=mid(w[0],w[1]);t+=`<rect x="-62" y="-23" width="124" height="46" rx="23" fill="#6b5310" stroke="#ffd34d" stroke-width="5" transform="translate(${x} ${y}) rotate(${q})"/>`;}
   L.trail.innerHTML=t;
   /* コマ */
   for(const s of"AB")G.p[s].forEach((c,i)=>{
     const id=s+i;let e=drawn.pc[id];const at=mine&&s===me&&sel===i&&to!==null?to:c,pos=k=>`translate(${k%N*100}px,${Math.floor(k/N)*100}px)`,mood=r.own[c]===s?"glad":undefined;
     if(!e){e=drawn.pc[id]=document.createElementNS("http://www.w3.org/2000/svg","g");e.setAttribute("class","pc");L.piece.append(e);if(!quiet){e.style.transform=pos(at);}}
-    if(e.dataset.mood!==String(mood)){e.dataset.mood=String(mood);e.innerHTML='<circle cx="50" cy="52" r="46" class="ring" fill="none"/><g transform="translate(11 11) scale(.78)">'+headG(s,mood)+"</g>";}
+    if(e.dataset.mood!==String(mood)){e.dataset.mood=String(mood);e.innerHTML='<circle cx="50" cy="52" r="46" class="ring" fill="none"/><g transform="translate(11 11) scale(.78)">'+headG(s,mood,i)+"</g>";}
     if(news&&!quiet&&theirs&&s===last.side&&i===last.i&&last.way.length>1&&!matchMedia("(prefers-reduced-motion:reduce)").matches)e.animate(last.way.map(k=>({transform:pos(k)})),{duration:400,easing:"ease-in-out"});
     e.style.transform=pos(at);
     const can=mine&&G.phase==="play"&&s===me,ring=e.querySelector(".ring");
-    ring.setAttribute("stroke",can&&sel===i?"#fff":PET[s][0]);ring.setAttribute("stroke-width",can?sel===i?9:6:0);ring.setAttribute("fill",can?s==="A"?"#fff0dc":"#e8f0ff":"none");ring.classList.toggle("pulse",can&&sel===null);
-    tap(e,can?()=>{if(sel===i){clearPick();}else{clearPick();sel=i;to=c;}draw();}:null,(s==="A"?"ハリネズミ":"青い鳥")+(i+1));
+    ring.setAttribute("stroke",can&&sel===i?"#fff":PET[s][0]);ring.setAttribute("stroke-width",can?sel===i?9:6:0);ring.setAttribute("fill",can?s==="A"?"#5c4716":"#5c1d38":"none");ring.classList.toggle("pulse",can&&sel===null);
+    tap(e,can?()=>{if(sel===i){clearPick();}else{clearPick();sel=i;to=c;}draw();}:null,CAST[s][i]);
   });
   /* 行き先・置き場所 */
   L.aim.replaceChildren();L.edge.replaceChildren();
   const cell=(c,fn,html)=>{const x=c%N*100,y=Math.floor(c/N)*100,e=frag(`<rect x="${x}" y="${y}" width="100" height="100" fill="transparent"/>`+html(x,y));tap(e,fn,(Math.floor(c/N)+1)+"段目の"+(c%N+1)+"列目");L.aim.append(e);};
-  if(mine&&G.phase==="put"){const occ=taken(G);for(let c=0;c<CELLS;c++)if(!occ.has(c))cell(c,()=>{spot=c;draw();},(x,y)=>c===spot?`<g opacity=".95">${pieceAt(c,me)}</g><rect x="${x+5}" y="${y+5}" width="90" height="90" rx="16" fill="none" stroke="#fff" stroke-width="8"/>`:`<circle cx="${x+50}" cy="${y+50}" r="9" fill="#5e8238" opacity=".6"/>`);}
+  if(mine&&G.phase==="put"){const occ=taken(G);for(let c=0;c<CELLS;c++)if(!occ.has(c))cell(c,()=>{spot=c;draw();},(x,y)=>c===spot?`<g opacity=".95">${pieceAt(c,me,undefined,G.p[me].length)}</g><rect x="${x+5}" y="${y+5}" width="90" height="90" rx="16" fill="none" stroke="#fff" stroke-width="8"/>`:`<circle cx="${x+50}" cy="${y+50}" r="9" fill="#8fa3a0" opacity=".7"/>`);}
   if(mine&&sel!==null){
     const from=G.p[me][sel],g2=clone(G);g2.p[me][sel]=to;
-    for(const k of Object.keys(reach(G,from))){const c=+k;if(c!==to)cell(c,()=>{to=c;dir=null;draw();},(x,y)=>`<rect x="${x+9}" y="${y+9}" width="82" height="82" rx="14" fill="#fff9" stroke="${PET[me][0]}" stroke-width="6"/>`+(c===from?`<circle cx="${x+50}" cy="${y+50}" r="14" fill="${PET[me][0]}"/>`:""));}
+    for(const k of Object.keys(reach(G,from))){const c=+k;if(c!==to)cell(c,()=>{to=c;dir=null;draw();},(x,y)=>`<rect x="${x+9}" y="${y+9}" width="82" height="82" rx="14" fill="#ffffff1c" stroke="${PET[me][0]}" stroke-width="6"/>`+(c===from?`<circle cx="${x+50}" cy="${y+50}" r="14" fill="${PET[me][0]}"/>`:""));}
     for(const d of sides(G,to)){
-      const[x,y,q]=mid(to,d),on=dir===d,e=frag(`<g transform="translate(${x} ${y}) rotate(${q})"><rect x="-50" y="-36" width="100" height="72" fill="transparent"/>${on?hedgeG(me,true):`<rect x="-36" y="-11" width="72" height="22" rx="11" fill="#fff" stroke="#2f6b34" stroke-width="5"/>`+ln("M-9 0H9M0-9V9","#2f6b34",5)}</g>`);
-      tap(e,()=>{dir=d;draw();},"垣根："+["上","右","下","左"][d]);L.edge.append(e);}
+      const[x,y,q]=mid(to,d),on=dir===d,e=frag(`<g transform="translate(${x} ${y}) rotate(${q})"><rect x="-50" y="-36" width="100" height="72" fill="transparent"/>${on?hedgeG(me,true):`<rect x="-36" y="-11" width="72" height="22" rx="11" fill="#0a0d14" stroke="#ffd98a" stroke-width="4"/>`+ln("M-7 0H7M0-7V7","#ffd98a",4)}</g>`);
+      tap(e,()=>{dir=d;draw();},"壁："+["上","右","下","左"][d]);L.edge.append(e);}
   }
   drawn.n=G.n;drawn.fresh=false;return r;
 }
@@ -201,19 +217,20 @@ function draw(){
   const r=drawBoard(),mine=myTurn();
   for(const[id,s]of[["wo",o],["wm",me]]){
     const e=$(id),win=G.over===s;e.className="who "+s+((G.over?win:G.turn===s)?" on":"");
-    e.innerHTML=face(s,G.over?(win?1:G.over==="draw"?6:2):G.turn===s&&s!==me&&joined?0:undefined)+'<span class="nm"></span>'+(G.phase==="put"?`<span class="rest">${face(s,undefined,"").repeat(MAXP-G.p[s].length)}</span>`:`<span class="n" role="img" aria-label="花 ${r[s]}">${r[s]}${flower(s)}</span>`);
+    e.innerHTML=face(s,G.over?(win?1:G.over==="draw"?6:2):G.turn===s&&s!==me&&joined?0:undefined)+'<span class="nm"></span>'+(G.phase==="put"?`<span class="rest">${CAST[s].map((_,i)=>i<G.p[s].length?"":face(s,undefined,"",i)).join("")}</span>`:`<span class="n" role="img" aria-label="神域 ${r[s]}">${r[s]}${flower(s)}</span>`);
     e.querySelector(".nm").textContent=seat(s);
   }
   const say=(t,on=true)=>{a.textContent=t;a.disabled=!on||busy;};
   $("status").textContent=G.over?(G.over==="draw"?"引き分け":seat(G.over)+"の勝ち！"):!joined?"部屋 "+net.room:G.turn===me?"あなたの番":seat(o)+"の番";
+  $("status").style.fontSize=$("status").textContent.length>12?"14px":"";
   if(G.over)say("もう一度遊ぶ");
   else if(!joined)say("招待リンクを送る");
   else if(busy)say("送信中…",false);
   else if(!mine)say("相手の番を待っています",false);
-  else if(G.phase==="put")spot===null?say("置く場所を選ぶ（あと"+G.left+"匹）",false):say("ここに置く");
-  else if(sel===null)say("動かす子を選ぶ",false);
-  else if(dir===null)say("行き先と垣根の場所を選ぶ",false);
-  else say("垣根を植える");
+  else if(G.phase==="put")spot===null?say("置く場所を選ぶ（あと"+G.left+"体）",false):say("ここに置く");
+  else if(sel===null)say("動かす駒を選ぶ",false);
+  else if(dir===null)say("行き先と壁の場所を選ぶ",false);
+  else say("壁を築く");
 }
 function act(){
   if(!G||busy)return;
@@ -309,7 +326,7 @@ function explain(e){
 }
 async function share(){
   const url=location.href.split(/[?#]/)[0]+"?room="+net.room;
-  try{if(navigator.share)await navigator.share({title:"かきね日和",text:"対戦しよう。部屋番号は "+net.room,url});else{await navigator.clipboard.writeText(url);$("gmsg").textContent="招待リンクをコピーしました。";}}
+  try{if(navigator.share)await navigator.share({title:"神域",text:"対戦しよう。部屋番号は "+net.room,url});else{await navigator.clipboard.writeText(url);$("gmsg").textContent="招待リンクをコピーしました。";}}
   catch(e){if(e.name!=="AbortError")$("gmsg").textContent="このリンクを送ってください： "+url;}
 }
 /* ===== スタンプ ===== 自分の名前の末尾に見えない1文字（種類と通し番号）を足して送る */
@@ -337,21 +354,22 @@ $("stamp").onclick=()=>{
 $("tray").onclick=e=>{if(e.target===$("tray"))$("tray").close();};
 /* ===== 遊び方 ===== */
 function mini(w,h,o){
-  let s=`<svg viewBox="-8 -8 ${w*100+16} ${h*100+16}" aria-hidden="true"><rect x="-6" y="-6" width="${w*100+12}" height="${h*100+12}" rx="22" fill="#a9794f"/>`;
+  let s=`<svg viewBox="-8 -8 ${w*100+16} ${h*100+16}" aria-hidden="true"><rect x="-6" y="-6" width="${w*100+12}" height="${h*100+12}" rx="22" fill="#0a0d14"/>`;
   const P=([x,y])=>y*N+x;
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){const own=o.own?o.own[y][x]:"";s+=tile(P([x,y]),own==="."?"":own);if(own&&own!==".")s+=patchG(own,x*100+50,y*100+50);}
-  for(const c of o.go||[])s+=`<rect x="${c[0]*100+9}" y="${c[1]*100+9}" width="82" height="82" rx="14" fill="#fff9" stroke="${PET.A[0]}" stroke-width="6"/>`;
+  for(const c of o.go||[])s+=`<rect x="${c[0]*100+9}" y="${c[1]*100+9}" width="82" height="82" rx="14" fill="#ffffff1c" stroke="${PET.A[0]}" stroke-width="6"/>`;
   for(const[x,y,d,k]of o.w||[])s+=hedgeAt(P([x,y]),d,k);
-  for(const[x,y,k,m]of o.p||[])s+=pieceAt(P([x,y]),k,m);
+  for(const[x,y,k,m,i]of o.p||[])s+=pieceAt(P([x,y]),k,m,i);
   return s+"</svg>";
 }
 const HOW=[
- [mini(3,3,{go:[[1,0],[0,1],[2,1],[0,2],[2,2],[1,2]].filter(c=>c[1]<3).slice(0,6),p:[[1,1,"A"]]}),"1. 動く","1匹を選んで、縦横に2マスまで。斜めの場所へも曲がって行けます。動かなくてもOK。垣根と他の子は通り抜けられません。"],
- [mini(3,3,{w:[[1,1,1,"A"]],p:[[1,1,"A"]]}),"2. 垣根を植える","動いた子のとなりに、必ず1つ。自分の垣根も相手の垣根も、だれも通れません。"],
- [mini(3,3,{own:["AA.","AA.","..."],w:[[1,0,1,"A"],[1,1,1,"B"],[0,1,2,"A"],[1,1,2,"A"]],p:[[0,0,"A","glad"],[2,2,"B"]]}),"3. 囲むと花が咲く","中にいるのが自分の仲間だけになると、そのマスが全部あなたの花畑に。だれもいない囲いは、どちらのものにもなりません。"],
- [mini(3,3,{own:["AAB","AAB","ABB"],w:[[1,0,1,"A"],[1,1,1,"B"],[1,1,2,"A"],[0,2,1,"B"]],p:[[0,1,"A","glad"],[2,1,"B","glad"]]}),"花が多い方の勝ち","全員の庭が相手と分かれたら終わり。同じ数なら、いちばん広い花畑を持つ方の勝ちです。"]];
-$("help").innerHTML="<h2>遊び方</h2>"+HOW.map(h=>`<div class="how">${h[0]}<div><strong>${h[1]}</strong>${h[2]}</div></div>`).join("")+'<div class="how"><svg viewBox="0 0 200 100" aria-hidden="true"><g transform="scale(.9)">'+headG("A")+'</g><g transform="translate(105 0) scale(.9)">'+headG("B")+'</g></svg><div><strong>はじめに置く順番</strong>先の人が1匹、次に相手が2匹、と交代で4匹ずつ。置き終わったら、先の人から動きます。</div></div><form method="dialog"><button class="btn main">閉じる</button></form>';
-$("deco").innerHTML=mini(5,3,{own:["AA...","AA..B","A..BB"],w:[[1,0,1,"A"],[1,1,1,"A"],[0,2,1,"B"],[1,1,2,"A"],[4,0,2,"B"],[3,1,1,"B"],[3,1,2,"B"],[2,2,1,"A"]],p:[[0,1,"A","glad"],[2,1,"A"],[3,0,"B"],[4,2,"B","glad"]]});
+ [mini(3,3,{go:[[1,0],[0,1],[2,1],[0,2],[2,2],[1,2]],p:[[1,1,"A"]]}),"1. 動く","1体を選んで、縦横に2マスまで。斜めの場所へも曲がって行けます。動かなくてもOK。壁と他の駒は通り抜けられません。"],
+ [mini(3,3,{w:[[1,1,1,"A"]],p:[[1,1,"A"]]}),"2. 壁を築く","動いた駒のとなりに、必ず1枚。自分の壁も相手の壁も、だれも通れません。"],
+ [mini(3,3,{own:["AA.","AA.","..."],w:[[1,0,1,"A"],[1,1,1,"B"],[0,1,2,"A"],[1,1,2,"A"]],p:[[0,0,"A","glad",3],[2,2,"B"]]}),"3. 囲んで神域にする","中にいるのが自分の仲間だけになると、そのマスが全部あなたの神域に。だれもいない囲いは、どちらのものにもなりません。"],
+ [mini(3,3,{own:["AAB","AAB","ABB"],w:[[1,0,1,"A"],[1,1,1,"B"],[1,1,2,"A"],[0,2,1,"B"]],p:[[0,1,"A","glad",1],[2,1,"B","glad",1]]}),"神域が広い方の勝ち","全員が相手と分かれたら終わり。同じ広さなら、ひと続きでいちばん広い神域を持つ方の勝ちです。"]];
+const castRow=s=>`<div class="cast">${CAST[s].map((n,i)=>`<span>${face(s,undefined,"",i)}${n}</span>`).join("")}</div>`;
+$("help").innerHTML="<h2>遊び方</h2>"+HOW.map(h=>`<div class="how">${h[0]}<div><strong>${h[1]}</strong>${h[2]}</div></div>`).join("")+'<div class="who2"><strong>はじめに置く順番</strong><p>先の人が1体、次に相手が2体、と交代で4体ずつ。置き終わったら、先の人から動きます。姿が違っても強さは同じです。</p>'+castRow("A")+castRow("B")+'</div><form method="dialog"><button class="btn main">閉じる</button></form>';
+$("deco").innerHTML=mini(5,3,{own:["AA...","AA..B","A..BB"],w:[[1,0,1,"A"],[1,1,1,"A"],[0,2,1,"B"],[1,1,2,"A"],[4,0,2,"B"],[3,1,1,"B"],[3,1,2,"B"],[2,2,1,"A"]],p:[[0,1,"A","glad"],[2,1,"A",undefined,3],[3,0,"B"],[4,2,"B","glad",1]]});
 $("name").value=store.get("name").slice(0,11);$("name").oninput=()=>store.set("name",$("name").value.trim());
 $("ready").checked=store.get("ready")==="1";$("ready").onchange=()=>store.set("ready",$("ready").checked?"1":"0");
 document.querySelectorAll("[data-cpu]").forEach(b=>b.onclick=()=>startCpu(+b.dataset.cpu));
