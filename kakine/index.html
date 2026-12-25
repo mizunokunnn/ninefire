@@ -56,8 +56,8 @@ input::placeholder{color:#969cab;opacity:1}
 dialog{width:min(480px,calc(100% - 16px));max-height:92dvh;border:2px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);padding:14px}
 dialog::backdrop{background:#000b}
 dialog h2{font-size:20px;margin:0 0 6px}
-.how{display:grid;grid-template-columns:118px 1fr;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.how:first-of-type{border:0}
-.how svg{width:118px;display:block}.who2{border-top:1px solid var(--line);padding:8px 0;font-size:15px}.who2 p{margin:0 0 6px}.who2 strong{font-size:17px}.cast{display:grid;grid-template-columns:repeat(4,1fr);margin:6px 0;text-align:center;font-size:11px;white-space:nowrap}.cast svg{display:block;width:56px;margin:auto}.how strong{display:block;font-size:17px}.how div{font-size:15px}
+.how{display:grid;grid-template-columns:118px 1fr;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.how svg{width:118px;display:block}.mv{padding-bottom:8px;font-size:15px}.mv strong{font-size:17px}.mv p{margin:0 0 6px}.mv>div{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mv figure{margin:0}.mv svg{display:block;width:100%}.mv figcaption{margin-top:3px;text-align:center;font-size:13px;color:var(--dim)}.who2{border-top:1px solid var(--line);padding:8px 0;font-size:15px}.who2 p{margin:0 0 6px}.who2 strong{font-size:17px}.cast{display:grid;grid-template-columns:repeat(4,1fr);margin:6px 0;text-align:center;font-size:11px;white-space:nowrap}.cast svg{display:block;width:56px;margin:auto}.how strong{display:block;font-size:17px}.how div{font-size:15px}
 #help .btn{width:100%;position:sticky;bottom:0;margin-top:8px}
 #tray{margin:auto auto max(10px,env(safe-area-inset-bottom))}#tray .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:8px}
 #tray .grid button{padding:8px 2px;border-radius:14px;border:2px solid var(--line);background:#273145}#tray .stp svg{width:58px}#tray .stp b{font-size:13px}#tray>.btn{width:100%}
@@ -149,6 +149,7 @@ const flower=s=>`<svg viewBox="-20 -20 40 40" aria-hidden="true">${flowerG(s,0,0
 const patchG=(s,x,y)=>`<g transform="translate(${x} ${y})"><g class="in" fill="${s==="A"?"#a17f35":"#a63c5b"}">${signG(s)}</g></g>`;
 /* 壁：中心(0,0)、横向き */
 const hedgeG=(s,ghost)=>`<rect x="-52" y="-11" width="104" height="22" rx="5" fill="${ghost?"#6f7890":"#d5d9e4"}" stroke="${ghost?"#fff":"#0a0d14"}" stroke-width="4" ${ghost?'stroke-dasharray="9 6"':""}/>`+(ghost?"":'<path d="M-50 4H50" stroke="#9aa2b8" stroke-width="7"/><path d="M-26-9V9M0-9V9M26-9V9" stroke="#7f879e" stroke-width="3"/>');
+const slotG=`<rect x="-36" y="-11" width="72" height="22" rx="11" fill="#0a0d14" stroke="#ffd98a" stroke-width="4"/>`+ln("M-7 0H7M0-7V7","#ffd98a",4);
 const mid=(c,d)=>[c%N*100+50+(d===1?50:d===3?-50:0),Math.floor(c/N)*100+50+(d===2?50:d===0?-50:0),d%2?90:0];
 const hedgeAt=(c,d,s,ghost)=>{const[x,y,r]=mid(c,d);return`<g transform="translate(${x} ${y}) rotate(${r})"><g class="in">${hedgeG(s,ghost)}</g></g>`;};
 const tile=(c,own)=>`<rect x="${c%N*100+5}" y="${Math.floor(c/N)*100+5}" width="90" height="90" rx="16" fill="${own==="A"?"#5c4716":own==="B"?"#5c1d38":(c%N+Math.floor(c/N))%2?"#232a3a":"#2a3245"}"/>`;
@@ -201,7 +202,7 @@ function drawBoard(){
     const from=G.p[me][sel],g2=clone(G);g2.p[me][sel]=to;
     for(const k of Object.keys(reach(G,from))){const c=+k;if(c!==to)cell(c,()=>{to=c;dir=null;draw();},(x,y)=>`<rect x="${x+9}" y="${y+9}" width="82" height="82" rx="14" fill="#ffffff1c" stroke="${PET[me][0]}" stroke-width="6"/>`+(c===from?`<circle cx="${x+50}" cy="${y+50}" r="14" fill="${PET[me][0]}"/>`:""));}
     for(const d of sides(G,to)){
-      const[x,y,q]=mid(to,d),on=dir===d,e=frag(`<g transform="translate(${x} ${y}) rotate(${q})"><rect x="-50" y="-36" width="100" height="72" fill="transparent"/>${on?hedgeG(me,true):`<rect x="-36" y="-11" width="72" height="22" rx="11" fill="#0a0d14" stroke="#ffd98a" stroke-width="4"/>`+ln("M-7 0H7M0-7V7","#ffd98a",4)}</g>`);
+      const[x,y,q]=mid(to,d),on=dir===d,e=frag(`<g transform="translate(${x} ${y}) rotate(${q})"><rect x="-50" y="-36" width="100" height="72" fill="transparent"/>${on?hedgeG(me,true):slotG}</g>`);
       tap(e,()=>{dir=d;draw();},"壁："+["上","右","下","左"][d]);L.edge.append(e);}
   }
   drawn.n=G.n;drawn.fresh=false;return r;
@@ -360,18 +361,24 @@ function mini(w,h,o){
   let s=`<svg viewBox="-8 -8 ${w*100+16} ${h*100+16}" aria-hidden="true"><rect x="-6" y="-6" width="${w*100+12}" height="${h*100+12}" rx="22" fill="#0a0d14"/>`;
   const P=([x,y])=>y*N+x;
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){const own=o.own?o.own[y][x]:"";s+=tile(P([x,y]),own==="."?"":own);if(own&&own!==".")s+=patchG(own,x*100+50,y*100+50);}
-  for(const c of o.go||[])s+=`<rect x="${c[0]*100+9}" y="${c[1]*100+9}" width="82" height="82" rx="14" fill="#ffffff1c" stroke="${PET.A[0]}" stroke-width="6"/>`;
+  for(const[x,y,k]of o.go||[])s+=`<rect x="${x*100+9}" y="${y*100+9}" width="82" height="82" rx="14" fill="#ffffff1c" stroke="${PET.A[0]}" stroke-width="6"/>`+(k?`<text x="${x*100+50}" y="${y*100+67}" text-anchor="middle" font-size="48" font-weight="700" fill="${PET.A[1]}">${k}</text>`:"");
   for(const[x,y,d,k]of o.w||[])s+=hedgeAt(P([x,y]),d,k);
   for(const[x,y,k,m,i]of o.p||[])s+=pieceAt(P([x,y]),k,m,i);
+  for(const[x,y,d]of o.may||[]){const[a,b,q]=mid(P([x,y]),d);s+=`<g transform="translate(${a} ${b}) rotate(${q})">${slotG}</g>`;}
   return s+"</svg>";
 }
+/* 動ける範囲の図は、対戦と同じ reach で求める。数字は歩数 */
+function moveMap(p,w){
+  const g=newGame(),at=([x,y])=>y*N+x;g.p={A:[at([2,2])],B:p.map(at)};g.w=w.map(([x,y,d])=>[at([x,y]),d,"A"]);
+  const go=Object.entries(reach(g,at([2,2]))).map(([c,way])=>[c%N,Math.floor(c/N),way.length-1]);
+  return mini(5,5,{go,w:w.map(e=>[...e,"A"]),p:[[2,2,"A"],...p.map(c=>[...c,"B"])]});
+}
 const HOW=[
- [mini(3,3,{go:[[1,0],[0,1],[2,1],[0,2],[2,2],[1,2]],p:[[1,1,"A"]]}),"1. 動く","1体を選んで、縦横に2マスまで。斜めの場所へも曲がって行けます。動かなくてもOK。壁と他の駒は通り抜けられません。"],
- [mini(3,3,{w:[[1,1,1,"A"]],p:[[1,1,"A"]]}),"2. 壁を築く","動いた駒のとなりに、必ず1枚。自分の壁も相手の壁も、だれも通れません。"],
+ [mini(3,3,{w:[[1,1,1,"A"]],may:[[1,1,0],[1,1,2],[1,1,3]],p:[[1,1,"A"]]}),"2. 壁を築く","動いた駒の上下左右のどこか1か所に、必ず1枚。自分の壁も相手の壁も、だれも通れません。"],
  [mini(3,3,{own:["AA.","AA.","..."],w:[[1,0,1,"A"],[1,1,1,"B"],[0,1,2,"A"],[1,1,2,"A"]],p:[[0,0,"A","glad",3],[2,2,"B"]]}),"3. 囲んで神域にする","中にいるのが自分の仲間だけになると、そのマスが全部あなたの神域に。だれもいない囲いは、どちらのものにもなりません。"],
  [mini(3,3,{own:["AAB","AAB","ABB"],w:[[1,0,1,"A"],[1,1,1,"B"],[1,1,2,"A"],[0,2,1,"B"]],p:[[0,1,"A","glad",1],[2,1,"B","glad",1]]}),"神域が広い方の勝ち","全員が相手と分かれたら終わり。同じ広さなら、ひと続きでいちばん広い神域を持つ方の勝ちです。"]];
 const castRow=s=>`<div class="cast">${CAST[s].map((n,i)=>`<span>${face(s,undefined,"",i)}${n}</span>`).join("")}</div>`;
-$("help").innerHTML="<h2>遊び方</h2>"+HOW.map(h=>`<div class="how">${h[0]}<div><strong>${h[1]}</strong>${h[2]}</div></div>`).join("")+'<div class="who2"><strong>はじめに置く順番</strong><p>先の人が1体、次に相手が2体、と交代で4体ずつ。置き終わったら、先の人から動きます。姿が違っても強さは同じです。</p>'+castRow("A")+castRow("B")+'</div><form method="dialog"><button class="btn main">閉じる</button></form>';
+$("help").innerHTML="<h2>遊び方</h2>"+`<div class="mv"><strong>1. 動く</strong><p>1体を選んで、縦横に2歩まで。光っているマスが行き先で、数字は歩数です。途中で曲がれば斜めのマスにも行けます。動かなくてもOK。</p><div><figure>${moveMap([],[])}<figcaption>まわりに何もないとき</figcaption></figure><figure>${moveMap([[2,1]],[[2,2,1]])}<figcaption>壁と他の駒は通れない</figcaption></figure></div></div>`+HOW.map(h=>`<div class="how">${h[0]}<div><strong>${h[1]}</strong>${h[2]}</div></div>`).join("")+'<div class="who2"><strong>はじめに置く順番</strong><p>先の人が1体、次に相手が2体、と交代で4体ずつ。置き終わったら、先の人から動きます。姿が違っても強さは同じです。</p>'+castRow("A")+castRow("B")+'</div><form method="dialog"><button class="btn main">閉じる</button></form>';
 $("deco").innerHTML=mini(5,3,{own:["AA...","AA..B","A..BB"],w:[[1,0,1,"A"],[1,1,1,"A"],[0,2,1,"B"],[1,1,2,"A"],[4,0,2,"B"],[3,1,1,"B"],[3,1,2,"B"],[2,2,1,"A"]],p:[[0,1,"A","glad"],[2,1,"A",undefined,3],[3,0,"B"],[4,2,"B","glad",1]]});
 $("name").value=store.get("name").slice(0,11);$("name").oninput=()=>store.set("name",$("name").value.trim());
 $("ready").checked=store.get("ready")==="1";$("ready").onchange=()=>store.set("ready",$("ready").checked?"1":"0");
