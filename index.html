@@ -7,7 +7,9 @@
 <meta name="theme-color" content="#141a36">
 <title>九つの灯籠</title>
 <style>
-:root{--ink:#fff6e0;--dim:#bcc3e2;--line:#56639a;--panel:#26305ccc;--me:#ffc14a;--op:#74dcef;--err:#ffb9ae;--gold:#f3cf84;--h:46px;color-scheme:dark}
+:root{--ink:#fff6e0;--dim:#bcc3e2;--line:#56639a;--panel:#26305ccc;--me:#ffc14a;--op:#74dcef;--err:#ffb9ae;--gold:#f3cf84;color-scheme:dark;
+/* --x は、いちばん詰めた配置（638px）から見た画面の高さの余り。場・手札・ボタンに配って、下に余白を残さない */
+--x:clamp(0px,100svh - 638px - env(safe-area-inset-top) - env(safe-area-inset-bottom),300px);--h:calc(31px + var(--x)*.1);--b:calc(46px + var(--x)*.04)}
 *{box-sizing:border-box}[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;background:#141a36}
 body{margin:0;color:var(--ink);font:16px/1.5 "Hiragino Sans","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI",Meiryo,sans-serif}
@@ -16,24 +18,24 @@ main{max-width:520px;min-height:100dvh;margin:auto;padding:max(8px,env(safe-area
 button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid #fff;outline-offset:2px}
 svg.i{width:1em;height:1em;fill:currentColor;display:block;flex:none}
-.btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:50px;padding:6px 14px;border-radius:12px;border:1px solid var(--line);background:#2a3566;font-weight:700}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:var(--b);padding:6px 14px;border-radius:12px;border:1px solid var(--line);background:#2a3566;font-weight:700}
 .btn.main{background:linear-gradient(#ffd577,#f7ab2e);border-color:#ffe2a0;color:#2f1c00}
 .btn:disabled{cursor:default}.btn.main:disabled{background:#39436f;border-color:#56639a;color:#d5daf0}
-.small{width:auto;min-height:44px;padding:4px 12px;font-size:14px;font-weight:400}
+.small{width:auto;min-height:calc(var(--b) - 2px);padding:4px 12px;font-size:14px;font-weight:400}
 section{display:flex;flex-direction:column}
-#home{gap:11px;padding:0 12px}
-#home h1{font-size:38px;line-height:1.2;margin:4vh 0 0;letter-spacing:.06em}
+#home{flex:1;justify-content:space-evenly;gap:8px;padding:0 12px}#home>.btn,#home>.row{flex:1 0 auto;max-height:62px}#home input[type=text],#home .row .btn{height:calc(50px + var(--x)*.08)}#home>.row{max-height:none;flex-grow:0}#home .lamp{height:calc(44px + var(--x)*.2);max-height:64px}
+#home h1{font-size:38px;line-height:1.2;margin:0;letter-spacing:.06em}
 #home p{margin:0;color:var(--dim)}
 .string{display:grid;grid-template-columns:repeat(9,1fr);margin:0 -4px}
 label{font-size:14px;color:var(--dim)}
 input[type=text]{width:100%;height:50px;margin-top:3px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:#10152c;color:var(--ink);font-size:18px}
 .check{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px;color:var(--ink)}.check input{width:24px;height:24px;accent-color:var(--me)}
 .row{display:flex;gap:8px;align-items:end}.row label{flex:1}.row .btn{width:auto;white-space:nowrap}
-.msg{color:var(--err)!important;font-size:14px;margin:6px 0 0}
+.msg{color:var(--err)!important;font-size:14px;margin:6px 0 0}.msg:empty{display:none}
 #game{flex:1}
 .top{display:flex;align-items:center;gap:8px}.top b{flex:1;font-size:13px;line-height:1.35;font-weight:400;color:var(--dim)}
 #status{margin:5px 2px 0;font-weight:700;font-size:18px}
-#log{display:flex;align-items:center;gap:4px;min-height:30px;margin:0 2px;font-size:13px;color:var(--dim);flex-wrap:wrap}
+#log{display:flex;align-items:center;gap:4px;min-height:26px;margin:0 2px;font-size:13px;color:var(--dim);white-space:nowrap}#log .by{overflow:hidden;text-overflow:ellipsis;min-width:3em}#log .chip{flex:none}
 .who{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;margin:0 2px 3px}
 .who.o{color:var(--op)}.who.m{color:var(--me);margin:3px 2px 0}
 .who span{display:flex;align-items:center;gap:4px}
@@ -58,7 +60,7 @@ input[type=text]{width:100%;height:50px;margin-top:3px;padding:0 14px;border-rad
 .half>*{flex:0 0 var(--h)}.half.four>*{flex-basis:calc((var(--h)*3 - 2px)/4)}
 .slot{border-radius:6px;border:1px dashed #7683b9}
 .card{position:relative;width:100%;border:2px solid #fff3d4;border-radius:7px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1;font-weight:800;color:var(--t);background:radial-gradient(circle at 50% 25%,#ffffff40,transparent 65%),var(--c);box-shadow:0 1px 3px #0008;overflow:hidden;min-width:0}
-.card b{font-size:18px;font-variant-numeric:tabular-nums;letter-spacing:-.04em}.card svg.i{font-size:14px}
+.card b{font-size:17px;font-variant-numeric:tabular-nums;letter-spacing:-.04em}.card svg.i{font-size:14px}
 .four .card{flex-direction:row}.four .card b{font-size:15px}.four .card svg.i{font-size:11px}
 .card.tac{border-color:var(--gold)}
 .card.back{background:repeating-linear-gradient(45deg,#33539e 0 6px,#2b4688 6px 12px);color:#fff3d4}
@@ -66,7 +68,7 @@ input[type=text]{width:100%;height:50px;margin-top:3px;padding:0 14px;border-rad
 .card.last{box-shadow:0 0 0 2px #fff,0 0 12px #fff}.card.ghost{opacity:.7;border-style:dashed}
 .card.aim{box-shadow:0 0 0 2px var(--me),0 0 10px var(--me)}.card.hit{box-shadow:0 0 0 3px #ff6d5c;transform:scale(.92)}
 .chip{display:inline-flex;flex-direction:row;width:auto;height:26px;padding:0 5px;gap:3px;vertical-align:middle}.chip b{font-size:14px}.chip svg.i{font-size:13px}.chip em{font-style:normal;font-size:12px;white-space:nowrap}.chip.wild::after{height:3px}
-.lamp{position:relative;display:block;width:100%;height:50px;border:0;padding:0;background:none}
+.lamp{position:relative;display:block;width:100%;height:calc(38px + var(--x)*.07);border:0;padding:0;background:none}
 .lamp::before{content:"";position:absolute;top:3px;left:-5px;right:-5px;height:2px;background:#8b77549c}
 .lamp svg{position:relative;width:100%;height:100%;display:block;overflow:visible}
 .lamp .p{fill:#56628f}.lamp .r{stroke:#0003}.lamp .n{fill:#fff;font:800 14px sans-serif;text-anchor:middle}
@@ -77,9 +79,9 @@ button.lamp:disabled{cursor:default}
 #proof .maybe{border-style:dashed;opacity:.85}#proof h2.good{color:var(--me)}#proof h2.bad{color:var(--err)}#proof p{text-align:left;font-size:15px}
 #proof .lamp{width:46px;height:60px}#proof .lamp::before{display:none}#proof p{margin:0 0 12px}#proof .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .chip.wild{padding-bottom:3px}
-#hand{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:14px 0 6px;min-height:78px;align-items:end}
+#hand{--hc:calc(58px + var(--x)*.16);display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:12px 0 3px;min-height:var(--hc);align-items:end}
 #hand.many{grid-template-columns:repeat(9,minmax(0,1fr));gap:3px}
-#hand .card{height:76px;overflow:visible}#hand .card b{font-size:25px}#hand .card svg.i{font-size:24px}
+#hand .card{height:var(--hc);overflow:visible}#hand .card b{font-size:calc(var(--hc)*.36)}#hand .card svg.i{font-size:calc(var(--hc)*.33)}
 #hand .tac b{font-size:18px}#hand .card em{font-style:normal;font-size:11px;font-weight:700;letter-spacing:-.05em;white-space:nowrap;padding-bottom:3px}
 #hand.many .card em{font-size:9px}#hand.many .card b{font-size:20px}
 #hand .card.wild::after{border-radius:0 0 4px 4px}
@@ -89,7 +91,7 @@ button.lamp:disabled{cursor:default}
 #hand .new::before{content:"NEW";position:absolute;z-index:1;top:-11px;left:50%;transform:translateX(-50%);background:#ffe08a;color:#3a2200;border-radius:6px;font-size:11px;line-height:16px;padding:0 5px}
 #hint{min-height:22px;margin:0 2px 5px;font-size:14px;color:var(--ink)}
 #piles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.pile{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border-radius:12px;border:2px solid #fff3d4;background:repeating-linear-gradient(45deg,#33539e 0 6px,#2b4688 6px 12px);font-weight:700;box-shadow:3px 3px 0 #1a2a58,3px 3px 0 1px #fff3d488}
+.pile{display:flex;align-items:center;justify-content:center;gap:10px;min-height:var(--b);border-radius:12px;border:2px solid #fff3d4;background:repeating-linear-gradient(45deg,#33539e 0 6px,#2b4688 6px 12px);font-weight:700;box-shadow:3px 3px 0 #1a2a58,3px 3px 0 1px #fff3d488}
 .pile.t{border-color:var(--gold);background:repeating-linear-gradient(45deg,#6b2f63 0 6px,#5b2654 6px 12px);box-shadow:3px 3px 0 #351330,3px 3px 0 1px #f3cf8488}
 .pile svg.i{font-size:22px}.pile:disabled{opacity:.4}
 .tools{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
@@ -114,8 +116,9 @@ dialog h2{font-size:21px;margin:0 0 10px}dialog h2:not(:first-child){margin-top:
 .tact .card{height:58px}.tact .card svg.i{font-size:22px}.tact strong{display:block;font-size:16px}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:13px}.steps>div{background:#28326380;border-radius:12px;padding:10px 6px}.steps .art{height:54px;display:flex;align-items:center;justify-content:center;gap:4px}.steps .card{width:36px;height:48px}.steps .lamp{width:38px}
 dialog form{position:sticky;bottom:-16px;padding:12px 0 4px;background:#1a2146}
-@media(max-height:790px){:root{--h:39px}.lamp{height:44px}#hand .card{height:66px}#hand{min-height:66px;margin-top:12px}.card b{font-size:17px}#home h1{margin-top:0}}
-@media(max-height:700px){:root{--h:31px}#log{min-height:22px}.chip{height:22px}#board .half:not(.four) .card{flex-direction:row}.half .card b{font-size:15px}.half .card svg.i{font-size:11px}.four .card b{font-size:12px}.four .card svg.i{font-size:9px}.lamp{height:38px}#hand .card{height:58px}#hand .card svg.i{font-size:19px}#hand .card b{font-size:21px}#hand .tac b{font-size:15px}#hand{min-height:58px;margin-bottom:3px}#hint{margin-bottom:3px}.tools{margin-top:6px}#status{margin-top:2px;font-size:16px}.btn{min-height:46px}#home{gap:8px}}
+#board .card b{font-size:calc(var(--h)*.45)}#board .card svg.i{font-size:calc(var(--h)*.38)}#board .four .card b{font-size:calc(var(--h)*.36)}#board .four .card svg.i{font-size:calc(var(--h)*.28)}
+#hand .tac b{font-size:calc(var(--hc)*.26)}
+@media(max-height:680px){#board .half:not(.four) .card{flex-direction:row}#board .card b{font-size:15px}#board .card svg.i{font-size:11px}#board .four .card b{font-size:12px}#board .four .card svg.i{font-size:9px}#log{min-height:22px}.chip{height:22px}}
 #stamp{margin-left:auto;display:flex;align-items:center;gap:5px;padding:2px 12px 2px 6px;border-color:var(--gold)}#stamp svg{width:34px;height:34px}
 .stp{display:flex;flex-direction:column;align-items:center;line-height:1}.stp svg{display:block;width:100%;overflow:visible}
 .stp b{margin-top:-.35em;font-weight:900;white-space:nowrap;color:#fff;-webkit-text-stroke:.32em #2a1838;paint-order:stroke fill;stroke-linejoin:round}
@@ -129,7 +132,7 @@ dialog form{position:sticky;bottom:-16px;padding:12px 0 4px;background:#1a2146}
 .card b{white-space:nowrap}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.steps .art{gap:2px}
 #board .half .card.wild{padding-bottom:5px;gap:0}#board .half .wild b{font-size:13px}#board .half .wild svg.i{font-size:12px}
 #hand .card.wild{padding-bottom:6px;gap:0}#hand .card.wild b{font-size:16px}#hand .card.wild svg.i{font-size:18px}
-@media(max-height:700px){#board .half .card b{font-size:14px}#board .half .card svg.i{font-size:10px}#board .half .wild b{font-size:11px}#hand .card.wild b{font-size:13px}#hand .card.wild svg.i{font-size:14px}}
+@media(max-height:680px){#board .half .wild b{font-size:11px}#board .half .wild svg.i{font-size:10px}#hand .card.wild b{font-size:13px}#hand .card.wild svg.i{font-size:14px}}
 </style>
 </head>
 <body>
@@ -587,7 +590,7 @@ function animate(e,id,name,ms){
 }
 function logLine(){
   const l=G.log;if(!l)return[];
-  const who=(l.side===me?"あなた":names[l.side]||"相手")+"：",at=i=>(i+1)+"番";
+  const who=el("span","by",(l.side===me?"あなた":names[l.side]||"相手")+"："),at=i=>(i+1)+"番";
   if(l.x!==undefined)return[who,chip(l.c),"で",chip(l.x),"を"+at(l.f)+(l.i>=0?"から"+at(l.i)+"へ":"から捨てた")];
   return l.c===66?[who,chip(l.c),"を使った"]:[who,chip(l.c),"を"+at(l.i)+"に置いた"];
 }
@@ -614,7 +617,7 @@ function draw(){
   const pickPile=mine&&(ph==="scout"||(ph==="end"&&!G.nodraw&&piles(G).length===2));
   $("status").textContent=G.over?(G.over===me?"あなたの勝ちです！":opName+"の勝ちです")
     :!joined&&G.turn!==me?"相手の参加を待っています":G.turn!==me?opName+"の番です":busy?"送信中…"
-    :ph==="scout"?"山札から引いてください（あと"+G.left+"枚）":ph==="back"?"山に戻すカードを選んでください（あと"+G.left+"枚）"
+    :ph==="scout"?"山札から引いてください（あと"+G.left+"枚）":ph==="back"?"山に戻すカードを選ぶ（あと"+G.left+"枚）"
     :ph==="end"?(pickPile?"どちらの山から引きますか？":"番を終えてください"):troop?"あなたの番です":"部隊カードを置けません";
   $("log").replaceChildren(...logLine());
   $("board").replaceChildren(...G.lanes.map((l,i)=>{
