@@ -116,6 +116,16 @@ dialog h2{font-size:21px;margin:0 0 10px}dialog h2:not(:first-child){margin-top:
 dialog form{position:sticky;bottom:-16px;padding:12px 0 4px;background:#1a2146}
 @media(max-height:790px){:root{--h:39px}.lamp{height:44px}#hand .card{height:66px}#hand{min-height:66px;margin-top:12px}.card b{font-size:17px}#home h1{margin-top:0}}
 @media(max-height:700px){:root{--h:31px}#log{min-height:22px}.chip{height:22px}#board .half:not(.four) .card{flex-direction:row}.half .card b{font-size:15px}.half .card svg.i{font-size:11px}.four .card b{font-size:12px}.four .card svg.i{font-size:9px}.lamp{height:38px}#hand .card{height:58px}#hand .card svg.i{font-size:19px}#hand .card b{font-size:21px}#hand .tac b{font-size:15px}#hand{min-height:58px;margin-bottom:3px}#hint{margin-bottom:3px}.tools{margin-top:6px}#status{margin-top:2px;font-size:16px}.btn{min-height:46px}#home{gap:8px}}
+#stamp{margin-left:auto;display:flex;align-items:center;gap:5px;padding:2px 12px 2px 6px;border-color:var(--gold)}#stamp svg{width:34px;height:34px}
+.stp{display:flex;flex-direction:column;align-items:center;line-height:1}.stp svg{display:block;width:100%;overflow:visible}
+.stp b{margin-top:-.35em;font-weight:900;white-space:nowrap;color:#fff;-webkit-text-stroke:.32em #2a1838;paint-order:stroke fill;stroke-linejoin:round}
+#tray{width:min(420px,calc(100% - 16px));margin:auto auto max(10px,env(safe-area-inset-bottom));padding:12px;border-color:var(--gold)}#tray::backdrop{background:#0006}
+#tray div.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:8px}
+#tray .grid button{min-height:88px;padding:8px 2px;border-radius:12px;border:1px solid var(--line);background:#2a3566}#tray .stp svg{width:58px}#tray .stp b{font-size:13px}
+#pop{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;color:inherit;overflow:hidden;pointer-events:none}
+#pop .stp{position:absolute;left:50%;width:150px;margin-left:-75px;filter:drop-shadow(0 5px 12px #000b);animation:stp 2.6s ease-out both}#pop .stp b{font-size:30px}
+#pop .o{top:13%}#pop .m{top:52%;width:104px;margin-left:-52px}#pop .m b{font-size:21px}
+@keyframes stp{0%{transform:scale(.2) rotate(-18deg);opacity:0}10%{transform:scale(1.18) rotate(5deg);opacity:1}16%{transform:rotate(-4deg)}22%,40%,58%{transform:none}31%,49%{transform:translateY(-7px) rotate(3deg)}88%{transform:none;opacity:1}100%{transform:translateY(-22px);opacity:0}}
 .card b{white-space:nowrap}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.steps .art{gap:2px}
 #board .half .card.wild{padding-bottom:5px;gap:0}#board .half .wild b{font-size:13px}#board .half .wild svg.i{font-size:12px}
 #hand .card.wild{padding-bottom:6px;gap:0}#hand .card.wild b{font-size:16px}#hand .card.wild svg.i{font-size:18px}
@@ -150,7 +160,7 @@ dialog form{position:sticky;bottom:-16px;padding:12px 0 4px;background:#1a2146}
   <h1>九つの灯籠</h1>
   <div class="string" id="deco" aria-hidden="true"></div>
   <p>並んだ3つ、または合わせて5つの灯籠をともした方の勝ち。</p>
-  <label>名前<input type="text" id="name" maxlength="12" autocomplete="nickname"></label>
+  <label>名前<input type="text" id="name" maxlength="11" autocomplete="nickname"></label>
   <label class="check"><input type="checkbox" id="tac" checked>戦術カードを使う</label>
   <button class="btn main" id="resume" hidden></button>
   <button class="btn main" id="create">部屋を作って招待する</button>
@@ -169,12 +179,14 @@ dialog form{position:sticky;bottom:-16px;padding:12px 0 4px;background:#1a2146}
   <div id="hint"></div>
   <button class="btn main" id="act"></button>
   <div id="piles" hidden></div>
-  <div class="tools"><button class="btn small" id="sort"></button><button class="btn small" id="drop" hidden>場から捨てる</button><button class="btn small" id="share">招待リンクを送る</button></div>
+  <div class="tools"><button class="btn small" id="sort"></button><button class="btn small" id="drop" hidden>場から捨てる</button><button class="btn small" id="share">招待リンクを送る</button><button class="btn small" id="stamp" hidden></button></div>
   <p class="msg" id="gmsg" role="alert"></p>
 </section>
 <dialog id="help"></dialog>
 <dialog id="proof" aria-live="polite"></dialog>
+<dialog id="tray" aria-label="スタンプを選ぶ"></dialog>
 </main>
+<div id="pop" popover="manual" role="status"></div>
 <div id="fly" aria-hidden="true"></div>
 <script src="firebase-config.js"></script>
 <script>
@@ -337,6 +349,48 @@ const store={get(k){try{return localStorage.getItem("tourou."+k)||"";}catch(e){r
 let G=null,me="A",hand=[],foe={c:0,t:0},names={},pick=null,tgt=null,lane=null,busy=false,byNum=false,net=null,joined=true,rematch="";
 const myTurn=()=>G&&!G.over&&G.turn===me&&!busy,useTac=()=>$("tac").checked;
 function clearPick(){pick=tgt=lane=null;}
+/* ===== スタンプ =====
+   絵は灯籠のキャラクター。[言葉, 体の色, 顔と飾り] */
+const EYES='<g fill="#2a1838"><circle cx="39" cy="44" r="4.500"/><circle cx="61" cy="44" r="4.500"/></g>',ln=(d,c="#2a1838",w=4)=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>';
+const heart=(x,y,k,c="#ff5d7a")=>'<path transform="translate('+x+' '+y+') scale('+k+')" d="M0 7C-12-2-7-10 0-4 7-10 12-2 0 7z" fill="'+c+'"/>',star=(x,y,k,c="#fff3a8")=>'<path transform="translate('+x+' '+y+') scale('+k+')" d="M0-9l2.500 6.500L9 0 2.500 2.500 0 9-2.500 2.500-9 0-2.500-2.500z" fill="'+c+'"/>';
+const STAMPS=[
+ ["考え中","#8fc4ff",'<g fill="#fff"><circle cx="39" cy="43" r="8"/><circle cx="61" cy="43" r="8"/></g><g fill="#2a1838"><circle cx="42" cy="39" r="4"/><circle cx="64" cy="39" r="4"/></g>'+ln("M43 60q4-4 8 0t8 0")+'<g fill="#fff"><circle cx="82" cy="26" r="3"/><circle cx="89" cy="15" r="4.500"/><circle cx="98" cy="2" r="7"/></g>'],
+ ["やったー","#ffc23d",ln("M22 50L6 26M78 50L94 26","#ffc23d",8)+ln("M33 45q6-9 12 0M55 45q6-9 12 0")+'<path d="M38 53h24q-1 14-12 14T38 53z" fill="#8f1f33"/><path d="M43 63q7-6 14 0-7 6-14 0z" fill="#ff8b8b"/>'+star(6,10,1)+star(94,10,1)+star(88,72,.7)+star(12,72,.7)],
+ ["やられたー","#a9aecb",ln("M33 38l11 6-11 6M67 38l-11 6 11 6")+'<ellipse cx="50" cy="62" rx="7" ry="6" fill="#5b2440"/><path d="M30 52q-6 10 0 13 6-3 0-13zM70 52q-6 10 0 13 6-3 0-13z" fill="#4fc0ff"/>'+ln("M46 4q-7-6 0-11t0-11","#d5d9ea",3.500)+ln("M56 4q-7-6 0-11","#d5d9ea",3.500)],
+ ["すごい！","#ff8a4c",star(38,43,1.150,"#fff7b0")+star(62,43,1.150,"#fff7b0")+'<ellipse cx="50" cy="62" rx="6" ry="7" fill="#7d1f2a"/>'+ln("M10 22l7 6M4 42h9M90 22l-7 6M96 42h-9","#ffe27a")],
+ ["ドキドキ","#ff9ebd",'<g fill="#fff"><circle cx="39" cy="43" r="8.500"/><circle cx="61" cy="43" r="8.500"/></g><g fill="#2a1838"><circle cx="39" cy="43" r="3"/><circle cx="61" cy="43" r="3"/></g>'+ln("M40 61l5-4 5 4 5-4 5 4")+heart(10,30,1.200)+heart(91,22,1.500)+heart(93,56,.8)],
+ ["まだかな？","#8fd694",ln("M32 41h13M55 41h13")+'<g fill="#2a1838"><circle cx="42" cy="45" r="4"/><circle cx="65" cy="45" r="4"/></g>'+ln("M44 61h12")+'<path d="M84 8h18l-7 12 7 12H84l7-12z" fill="#fff3d4" stroke="#8d5530" stroke-width="3" stroke-linejoin="round"/><path d="M88 29h10l-5-7z" fill="#f0a92e"/>'],
+ ["よろしく","#74dcef",ln("M78 52L95 32","#74dcef",8)+EYES+ln("M40 57q10 10 20 0")+ln("M99 14q7 5 6 13M89 13q3-2 5-2","#fff",3)],
+ ["ありがとう","#ff8f86",ln("M33 43q6 7 12 0M55 43q6 7 12 0")+ln("M42 57q8 8 16 0")+heart(10,24,1.300,"#ffd0d8")+heart(90,20,1.700,"#ffd0d8")]];
+const face=i=>'<svg viewBox="0 0 100 88" aria-hidden="true"><path d="M50 2v10M50 76v11" stroke="#c9ae78" stroke-width="4"/><rect x="20" y="14" width="60" height="60" rx="22" fill="'+STAMPS[i][1]+'" stroke="#2a1838" stroke-width="3"/><path d="M23 28q27 6 54 0M23 62q27 6 54 0" fill="none" stroke="#2a183826" stroke-width="2.500"/><path d="M36 9h28v8H36zM36 71h28v8H36z" fill="#5b2f45" stroke="#2a1838" stroke-width="2.500" stroke-linejoin="round"/><g fill="#ff6b6b66"><circle cx="31" cy="54" r="5"/><circle cx="69" cy="54" r="5"/></g>'+STAMPS[i][2]+'</svg>';
+function stampEl(i,tag="div",cls=""){const e=el(tag,"stp "+cls);e.innerHTML=face(i);e.append(el("b","",STAMPS[i][0]));return e;}
+/* 通信では、自分の名前の末尾に見えない1文字を足して送る。名前は番に関係なく書けるので、
+   データベースのルールを変えずに済む。1文字に「種類」と、同じスタンプの連打を見分ける「通し番号」が入る */
+const MARK=0xE000,KINDS=16,TURNS=64;
+const parseName=raw=>{const s=raw||"",n=s.charCodeAt(s.length-1)-MARK,ok=n>=0&&n<KINDS*TURNS;return{name:ok?s.slice(0,-1):s,id:ok&&n%KINDS<STAMPS.length?n%KINDS:-1,seq:ok?Math.floor(n/KINDS):-1};};
+const withStamp=(raw,id)=>{const p=parseName(raw);return p.name.slice(0,11)+String.fromCharCode(MARK+(p.seq+1)%TURNS*KINDS+id);};
+let late=null,cool=0;
+function popStamp(side,id){
+  if(document.hidden){if(side!==me)late=id;return;}
+  const mine=side===me,box=$("pop"),e=stampEl(id,"div",mine?"m":"o");
+  e.setAttribute("aria-label",(mine?"あなた":names[side]||"相手")+"："+STAMPS[id][0]);
+  box.querySelector(mine?".m":".o")?.remove();box.append(e);
+  /* 開いている説明や証明の画面より手前に出す */
+  if(box.showPopover){if(box.matches(":popover-open"))box.hidePopover();box.showPopover();}
+  setTimeout(()=>{e.remove();if(!box.childElementCount&&box.showPopover&&box.matches(":popover-open"))box.hidePopover();},2600);
+}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&late!==null){const i=late;late=null;if(net)popStamp(other(me),i);}});
+async function sendStamp(id){
+  $("tray").close();if(!net||performance.now()<cool)return;
+  cool=performance.now()+1200;popStamp(me,id);const from=net;
+  try{await from.stamp(id);}catch(e){if(net===from)$("gmsg").textContent=explain(e);}
+}
+function buildStamps(){
+  $("stamp").innerHTML=face(1);$("stamp").append("スタンプ");$("stamp").onclick=()=>$("tray").showModal();
+  const no=el("button","btn small","閉じる");no.style.width="100%";no.onclick=()=>$("tray").close();
+  $("tray").append(el("div","grid",...STAMPS.map((_,i)=>{const b=stampEl(i,"button");b.type="button";b.onclick=()=>sendStamp(i);return b;})),no);
+  $("tray").onclick=e=>{if(e.target===$("tray"))$("tray").close();};
+}
 /* ===== 練習モード ===== */
 function startCpu(){
   leave();const cards=newDeck(),owners=dealt();let alive=true;
@@ -359,7 +413,7 @@ function startCpu(){
       const e=endTurn(g,p);apply(e.g,e.key,"B");
     }
   }
-  net={room:"",async save(g,key){apply(g,key,"A");cpu();},stop(){alive=false;},again:startCpu};
+  net={room:"",async save(g,key){apply(g,key,"A");cpu();},async stamp(){await wait(1500);if(alive)popStamp("B",Math.floor(Math.random()*STAMPS.length));},stop(){alive=false;},again:startCpu};
   G=newGame(useTac());hand=handOf(G,owners,cards,"A");foe=foeCount(G,owners,cards,"A");show(true);cpu();
 }
 /* ===== 通信（Firebase） ===== */
@@ -397,7 +451,7 @@ async function enter(code){
     await fb.d.update(at(code),{"players/B":fb.uid,"names/B":myName()});p.B=fb.uid;
   }
   leave();me=p.A===fb.uid?"A":"B";
-  const cards={},offs=[];let owners={},alive=true;
+  const cards={},offs=[];let owners={},alive=true,raw=null;
   const refresh=()=>{
     if(!alive||!G)return;
     hand=handOf(G,owners,cards,me);foe=foeCount(G,owners,cards,me);draw();
@@ -406,6 +460,7 @@ async function enter(code){
   const on=(path,fn)=>offs.push(fb.d.onValue(at(code,path),s=>alive&&fn(s.val()),fail));
   net={room:code,
     async save(g,key){const u={g:pack(g)};if(key)u["owners/"+key]=me;await fb.d.update(at(code),u);},
+    async stamp(id){if(raw)await fb.d.set(at(code,"names/"+me),withStamp(raw[me]||myName(),id));},
     stop(){alive=false;offs.forEach(f=>f());},
     async again(){
       let next=rematch;
@@ -414,7 +469,11 @@ async function enter(code){
     }};
   store.set("room",code);joined=!!p.B;names={};G=null;hand=[];show(true);
   on("players",v=>{joined=!!(v&&v.B);draw();});
-  on("names",v=>{names=v||{};draw();});
+  on("names",v=>{
+    const old=raw,o=other(me),got=parseName((v||{})[o]);raw=v||{};
+    names={};for(const s of"AB")if(raw[s])names[s]=parseName(raw[s]).name;
+    draw();if(old&&got.id>=0&&raw[o]!==old[o])popStamp(o,got.id);
+  });
   on("g",v=>{if(!v)return;const n=JSON.parse(v.s);if(n.v!==2){$("gmsg").textContent="前の版で作った部屋です。戻って新しい部屋を作ってください。";return;}G=n;if(G.turn!==me||G.phase==="end")clearPick();refresh();});
   on("owners",async v=>{
     owners=v||{};
@@ -432,7 +491,7 @@ function explain(e){
   return e&&e.message||m;
 }
 /* ===== 操作 ===== */
-function leave(){$("proof").close();if(net)net.stop();net=null;clearPick();busy=false;rematch="";seen.clear();$("gmsg").textContent="";$("fly").replaceChildren();}
+function leave(){$("proof").close();$("tray").close();$("pop").replaceChildren();late=null;if(net)net.stop();net=null;clearPick();busy=false;rematch="";seen.clear();$("gmsg").textContent="";$("fly").replaceChildren();}
 function show(game){$("home").hidden=game;$("game").hidden=!game;if(game)draw();else home();}
 function home(){const r=store.get("room");$("resume").hidden=!r;$("resume").textContent="続きから遊ぶ（"+r+"）";$("create").classList.toggle("main",!r);}
 async function run(box,fn){
@@ -543,7 +602,7 @@ function hintText(){
 function draw(){
   if(!net)return;
   const op=other(me),opName=names[op]||"相手",a=$("act");
-  $("room").textContent=net.room?"部屋 "+net.room:"練習";$("backs").replaceChildren();$("share").hidden=!net.room||joined;
+  $("room").textContent=net.room?"部屋 "+net.room:"練習";$("backs").replaceChildren();$("share").hidden=!net.room||joined;$("stamp").hidden=!joined||!G;
   $("on").textContent=opName;$("mn").textContent=names[me]&&names[me]!=="あなた"?names[me]+"（あなた）":"あなた";
   if(!G){$("status").textContent="読み込み中…";for(const x of["board","hand","log","hint","piles"])$(x).replaceChildren();a.disabled=true;a.textContent="読み込み中";return;}
   $("room").append(el("br"),"山札 "+rest(G,"c")+(G.tac?"・戦術の山 "+rest(G,"t"):""));
@@ -625,8 +684,8 @@ async function share(){
   try{if(navigator.share)await navigator.share({title:"九つの灯籠",text:"対戦しよう。部屋番号は "+net.room,url});else{await navigator.clipboard.writeText(url);$("gmsg").textContent="招待リンクをコピーしました。";}}
   catch(e){if(e.name!=="AbortError")$("gmsg").textContent="このリンクを送ってください： "+url;}
 }
-buildHelp();$("deco").append(...LINES.map(i=>lampEl(i<3?"m":i>5?"o":"","")));
-$("name").value=store.get("name");$("name").oninput=()=>store.set("name",$("name").value.trim());
+buildHelp();buildStamps();$("deco").append(...LINES.map(i=>lampEl(i<3?"m":i>5?"o":"","")));
+$("name").value=store.get("name").slice(0,11);$("name").oninput=()=>store.set("name",$("name").value.trim());
 $("tac").checked=store.get("tac")!=="0";$("tac").onchange=()=>store.set("tac",useTac()?"1":"0");
 $("cpu").onclick=startCpu;$("act").onclick=act;$("share").onclick=share;
 $("create").onclick=()=>run("hmsg",async()=>enter(await createRoom()));
