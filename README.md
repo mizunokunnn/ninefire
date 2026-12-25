@@ -7,3 +7,10 @@
 - `database.rules.json`：Realtime Databaseのルール。変更したら、Firebaseの「ルール」タブに貼って公開します
 
 `main` に入れた内容が、GitHub Pagesで公開されます。
+
+## かきね日和（`kakine/`）
+
+2人で離れて遊ぶ、垣根で庭を囲う陣取りゲームです。接続設定とデータベースのルールは「九つの灯籠」と共通です。
+
+- `kakine/index.html`：画面と通信
+- `kakine/engine.js`：ルールとコンピューターの思考
