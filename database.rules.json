@@ -1,0 +1,42 @@
+{
+  "rules": {
+    "rooms": {
+      "$code": {
+        ".write": "auth != null && !data.exists() && newData.child('players/A').val() === auth.uid && !newData.child('players/B').exists()",
+        "players": {
+          ".read": "auth != null",
+          "B": {
+            ".write": "auth != null && !data.exists() && newData.val() === auth.uid && data.parent().child('A').exists() && data.parent().child('A').val() !== auth.uid"
+          }
+        },
+        "names": {
+          ".read": "auth != null",
+          "$side": {
+            ".write": "auth != null && newData.parent().parent().child('players').child($side).val() === auth.uid",
+            ".validate": "newData.isString() && newData.val().length <= 12"
+          }
+        },
+        "g": {
+          ".read": "auth != null",
+          ".write": "auth != null && data.exists() && newData.exists() && data.parent().child('players').child(data.child('turn').val()).val() === auth.uid",
+          ".validate": "newData.child('s').isString() && newData.child('s').val().length < 6000 && (newData.child('turn').val() === 'A' || newData.child('turn').val() === 'B') && newData.child('next').isString() && newData.child('nextT').isString()"
+        },
+        "owners": {
+          ".read": "auth != null",
+          "$i": {
+            ".write": "auth != null && (data.parent().parent().child('g/next').val() === $i || data.parent().parent().child('g/nextT').val() === $i) && newData.val() === data.parent().parent().child('g/turn').val() && data.parent().parent().child('players').child(newData.val()).val() === auth.uid"
+          }
+        },
+        "deck": {
+          "$i": {
+            ".read": "auth != null && data.parent().parent().child('owners').child($i).exists() && data.parent().parent().child('players').child(data.parent().parent().child('owners').child($i).val()).val() === auth.uid"
+          }
+        },
+        "rematch": {
+          ".read": "auth != null",
+          ".write": "auth != null && !data.exists() && newData.isString() && (data.parent().child('players/A').val() === auth.uid || data.parent().child('players/B').val() === auth.uid)"
+        }
+      }
+    }
+  }
+}
