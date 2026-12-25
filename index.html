@@ -31,18 +31,28 @@ input[type=text]{width:100%;height:50px;margin-top:3px;padding:0 14px;border-rad
 .row{display:flex;gap:8px;align-items:end}.row label{flex:1}.row .btn{width:auto;white-space:nowrap}
 .msg{color:var(--err)!important;font-size:14px;margin:6px 0 0}
 #game{flex:1}
-.top{display:flex;align-items:center;gap:8px}.top b{flex:1;font-size:14px;font-weight:400;color:var(--dim)}
+.top{display:flex;align-items:center;gap:8px}.top b{flex:1;font-size:13px;line-height:1.35;font-weight:400;color:var(--dim)}
 #status{margin:5px 2px 0;font-weight:700;font-size:18px}
 #log{display:flex;align-items:center;gap:4px;min-height:30px;margin:0 2px;font-size:13px;color:var(--dim);flex-wrap:wrap}
 .who{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;margin:0 2px 3px}
 .who.o{color:var(--op)}.who.m{color:var(--me);margin:3px 2px 0}
 .who span{display:flex;align-items:center;gap:4px}
+#on{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;flex:0 1 auto;min-width:3em}#deck{white-space:nowrap}
+#backs{display:flex;gap:2px;flex:none;margin:0 auto}.bk{width:19px;height:26px;border-radius:4px;border:1.5px solid #fff3d4;display:grid;place-items:center;color:#fff3d4;background:repeating-linear-gradient(45deg,#33539e 0 3px,#2b4688 3px 6px)}.bk svg.i{font-size:11px}
+.bk.t{border-color:var(--gold);color:var(--gold);background:repeating-linear-gradient(45deg,#7a3570 0 3px,#5b2654 3px 6px)}
 #board{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px}
 .lane{position:relative;padding:3px 1px;border:1px solid transparent;border-radius:10px;background:var(--panel);min-width:0}
 .lane.can{border-color:var(--gold);background:#3c4a86}.lane.sel{background:#6474b8;border-color:#fff}
 .lane.fog{background:repeating-linear-gradient(174deg,#a9b6d855 0 7px,#5e6b9a77 7px 17px)}
 .lane.mud{background:radial-gradient(circle at 30% 20%,#7a573a 0 12%,transparent 13%),radial-gradient(circle at 70% 75%,#7a573a 0 15%,transparent 16%),#543a28}
 .lane.fog.mud{background:repeating-linear-gradient(174deg,#a9b6d855 0 7px,#543a28 7px 20px)}
+.tags{display:flex;gap:1px;height:22px;margin-bottom:3px}
+.tag{flex:1;display:flex;align-items:center;justify-content:center;gap:1px;border-radius:6px;font-size:12px;font-weight:800;line-height:1;white-space:nowrap;min-width:0}.tag svg.i{font-size:13px}
+.tag.f{background:#e8edff;color:#26305c}.tag.d{background:#e39a56;color:#2e1705}
+.lane.fog{border:2px solid #e8edff;padding:2px 0}.lane.mud{border:2px solid #e39a56;padding:2px 0}.lane.fog.mud{border-color:#e39a56 #e8edff #e8edff #e39a56}
+.lane.fog .lamp:not(.m):not(.o) .p{fill:#c3cbe8}.lane.mud .lamp:not(.m):not(.o) .p{fill:#a8683a}.lane.fog .lamp:not(.m):not(.o) .n{fill:#1b2440}.lane.fog.mud .lamp:not(.m):not(.o) .p{fill:#c3cbe8}
+.lane.sel{border-color:#fff}
+@keyframes stamp{0%{transform:scale(3.2);opacity:0}45%{transform:scale(.85);opacity:1}70%{transform:scale(1.25)}}
 .lane.winm{background:#8a6420}.lane.wino{background:#1d6478}
 .half{height:calc(var(--h)*3 + 4px);display:flex;flex-direction:column;gap:2px}.half.o{justify-content:flex-end}
 .half>*{flex:0 0 var(--h)}.half.four>*{flex-basis:calc((var(--h)*3 - 2px)/4)}
@@ -63,7 +73,9 @@ input[type=text]{width:100%;height:50px;margin-top:3px;padding:0 14px;border-rad
 .lamp.m .p{fill:var(--me)}.lamp.o .p{fill:var(--op)}.lamp.m .n,.lamp.o .n{fill:#2f1c00}
 .lamp.m svg{filter:drop-shadow(0 0 7px #ffb52e)}.lamp.o svg{filter:drop-shadow(0 0 7px #4fd2ee)}
 button.lamp:disabled{cursor:default}
-#proof{text-align:center}#proof .cards{display:grid;gap:8px;justify-items:center;margin:10px 0 14px}#proof .set{display:flex;gap:6px;min-height:54px}#proof .set .card,#proof .set .slot{width:40px;height:54px}#proof .lamp{width:46px;height:60px}#proof .lamp::before{display:none}#proof p{margin:0 0 12px}#proof .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#proof{text-align:center}#proof .cards{display:grid;gap:8px;justify-items:center;margin:10px 0 14px}#proof .set{display:flex;gap:6px;min-height:54px}#proof .set .card,#proof .set .slot{width:40px;height:54px}.why{border-radius:12px;padding:8px;margin:0 0 8px;border:1px solid var(--line)}.why.o{background:#1d647855}.why.m{background:#8a642055}.why .ttl{font-size:14px;margin-bottom:6px}.why.o .ttl{color:var(--op)}.why.m .ttl{color:var(--me)}.why .set{justify-content:center;margin-bottom:5px}
+#proof .maybe{border-style:dashed;opacity:.85}#proof h2.good{color:var(--me)}#proof h2.bad{color:var(--err)}#proof p{text-align:left;font-size:15px}
+#proof .lamp{width:46px;height:60px}#proof .lamp::before{display:none}#proof p{margin:0 0 12px}#proof .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .chip.wild{padding-bottom:3px}
 #hand{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:14px 0 6px;min-height:78px;align-items:end}
 #hand.many{grid-template-columns:repeat(9,minmax(0,1fr));gap:3px}
@@ -103,7 +115,7 @@ dialog h2{font-size:21px;margin:0 0 10px}dialog h2:not(:first-child){margin-top:
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:13px}.steps>div{background:#28326380;border-radius:12px;padding:10px 6px}.steps .art{height:54px;display:flex;align-items:center;justify-content:center;gap:4px}.steps .card{width:36px;height:48px}.steps .lamp{width:38px}
 dialog form{position:sticky;bottom:-16px;padding:12px 0 4px;background:#1a2146}
 @media(max-height:790px){:root{--h:39px}.lamp{height:44px}#hand .card{height:66px}#hand{min-height:66px;margin-top:12px}.card b{font-size:17px}#home h1{margin-top:0}}
-@media(max-height:700px){:root{--h:31px}#board .half:not(.four) .card{flex-direction:row}.half .card b{font-size:15px}.half .card svg.i{font-size:11px}.four .card b{font-size:12px}.four .card svg.i{font-size:9px}.lamp{height:38px}#hand .card{height:58px}#hand .card svg.i{font-size:19px}#hand .card b{font-size:21px}#hand .tac b{font-size:15px}#hand{min-height:58px;margin-bottom:3px}#hint{margin-bottom:3px}.tools{margin-top:6px}#status{margin-top:2px;font-size:16px}.btn{min-height:46px}#home{gap:8px}}
+@media(max-height:700px){:root{--h:31px}#log{min-height:22px}.chip{height:22px}#board .half:not(.four) .card{flex-direction:row}.half .card b{font-size:15px}.half .card svg.i{font-size:11px}.four .card b{font-size:12px}.four .card svg.i{font-size:9px}.lamp{height:38px}#hand .card{height:58px}#hand .card svg.i{font-size:19px}#hand .card b{font-size:21px}#hand .tac b{font-size:15px}#hand{min-height:58px;margin-bottom:3px}#hint{margin-bottom:3px}.tools{margin-top:6px}#status{margin-top:2px;font-size:16px}.btn{min-height:46px}#home{gap:8px}}
 .card b{white-space:nowrap}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.steps .art{gap:2px}
 #board .half .card.wild{padding-bottom:5px;gap:0}#board .half .wild b{font-size:13px}#board .half .wild svg.i{font-size:12px}
 #hand .card.wild{padding-bottom:6px;gap:0}#hand .card.wild b{font-size:16px}#hand .card.wild svg.i{font-size:18px}
@@ -150,7 +162,7 @@ dialog form{position:sticky;bottom:-16px;padding:12px 0 4px;background:#1a2146}
 <section id="game" hidden>
   <div class="top"><button class="btn small" id="back">戻る</button><b id="room"></b><button class="btn small" data-help>役と戦術</button></div>
   <div id="status" role="status"></div><div id="log"></div>
-  <div class="who o"><span id="on"></span><span id="deck"></span></div>
+  <div class="who o"><span id="on"></span><div id="backs" role="img"></div><span id="deck"></span></div>
   <div id="board"></div>
   <div class="who m"><span id="mn"></span><span id="tn"></span></div>
   <div id="hand"></div>
@@ -212,6 +224,15 @@ function best(have,pool,k,fog){
   }
   return top(pool.map(num));
 }
+/* best が出した点数 want になる、具体的な足しカードを探す */
+function example(have,pool,k,fog,want){
+  const add=[];let left=[...pool];
+  while(have.length+add.length<k){
+    const c=left.find(c=>best([...have,...add,c],left.filter(x=>x!==c),k,fog)===want);
+    if(c===undefined)return add;add.push(c);left=left.filter(x=>x!==c);
+  }
+  return add;
+}
 const ROLE=["役なし","連番","同じ色","同じ数字","同じ色の連番"];
 const need=l=>l.env.includes(65)?4:3,foggy=l=>l.env.includes(64);
 const power=(l,side)=>best(l[side],[],l[side].length,foggy(l));
@@ -238,6 +259,12 @@ function dealt(){const o={};for(let i=0;i<14;i++)o["c"+i]=i<7?"A":"B";return o;}
 function handOf(g,owners,cards,side){
   const gone=new Set([...onBoard(g),...g.out]),back=new Set([...g.top.c,...g.top.t]);
   return Object.keys(owners).filter(k=>owners[k]===side&&k in cards&&!back.has(k)&&!gone.has(cards[k])).map(k=>({k,c:cards[k]}));
+}
+/* 相手の手札の枚数。中身は分からないので、引いた枚数から使った枚数を引いて求める */
+function foeCount(g,owners,cards,side){
+  const back=new Set([...g.top.c,...g.top.t]),used=[...onBoard(g),...g.out],mine=new Set(Object.keys(owners).filter(k=>owners[k]===side&&k in cards).map(k=>cards[k]));
+  const n=p=>Object.keys(owners).filter(k=>k[0]===p&&owners[k]!==side&&!back.has(k)).length-used.filter(c=>isTac(c)===(p==="t")&&!mine.has(c)).length;
+  return{c:Math.max(0,n("c")),t:Math.max(0,n("t"))};
 }
 /* カード c でできる手をすべて並べる。x=動かすカード、i=置き先（-1は捨てる） */
 function moves(g,side,c){
@@ -307,7 +334,7 @@ function cpuMove(g,side,hand){
 /* ===== 画面の状態 ===== */
 const $=id=>document.getElementById(id);
 const store={get(k){try{return localStorage.getItem("tourou."+k)||"";}catch(e){return"";}},set(k,v){try{localStorage.setItem("tourou."+k,v);}catch(e){}}};
-let G=null,me="A",hand=[],names={},pick=null,tgt=null,lane=null,busy=false,byNum=false,net=null,joined=true,rematch="";
+let G=null,me="A",hand=[],foe={c:0,t:0},names={},pick=null,tgt=null,lane=null,busy=false,byNum=false,net=null,joined=true,rematch="";
 const myTurn=()=>G&&!G.over&&G.turn===me&&!busy,useTac=()=>$("tac").checked;
 function clearPick(){pick=tgt=lane=null;}
 /* ===== 練習モード ===== */
@@ -315,7 +342,7 @@ function startCpu(){
   leave();const cards=newDeck(),owners=dealt();let alive=true;
   me="A";joined=true;names={A:$("name").value.trim()||"あなた",B:"コンピューター"};
   const wait=ms=>new Promise(r=>setTimeout(r,ms));
-  const apply=(g,key,side)=>{if(key)owners[key]=side;G=g;hand=handOf(g,owners,cards,"A");draw();};
+  const apply=(g,key,side)=>{if(key)owners[key]=side;G=g;hand=handOf(g,owners,cards,"A");foe=foeCount(g,owners,cards,"A");draw();};
   const claims=g=>{for(const i of claimable(g,"B"))if(!g.over)g=claim(g,"B",i);return g;};
   async function cpu(){
     while(alive&&!G.over&&G.turn==="B"){
@@ -333,7 +360,7 @@ function startCpu(){
     }
   }
   net={room:"",async save(g,key){apply(g,key,"A");cpu();},stop(){alive=false;},again:startCpu};
-  G=newGame(useTac());hand=handOf(G,owners,cards,"A");show(true);cpu();
+  G=newGame(useTac());hand=handOf(G,owners,cards,"A");foe=foeCount(G,owners,cards,"A");show(true);cpu();
 }
 /* ===== 通信（Firebase） ===== */
 const SDK="https://www.gstatic.com/firebasejs/13.5.1/";
@@ -373,7 +400,7 @@ async function enter(code){
   const cards={},offs=[];let owners={},alive=true;
   const refresh=()=>{
     if(!alive||!G)return;
-    hand=handOf(G,owners,cards,me);draw();
+    hand=handOf(G,owners,cards,me);foe=foeCount(G,owners,cards,me);draw();
   };
   const fail=e=>{if(alive)$("gmsg").textContent=explain(e);};
   const on=(path,fn)=>offs.push(fb.d.onValue(at(code,path),s=>alive&&fn(s.val()),fail));
@@ -410,22 +437,45 @@ function show(game){$("home").hidden=game;$("game").hidden=!game;if(game)draw();
 function home(){const r=store.get("room");$("resume").hidden=!r;$("resume").textContent="続きから遊ぶ（"+r+"）";$("create").classList.toggle("main",!r);}
 async function run(box,fn){
   if(busy)return;busy=true;$(box).textContent="";document.querySelectorAll("#home .btn").forEach(b=>b.disabled=true);if(G&&net)draw();
-  try{await fn();}catch(e){$(net?"gmsg":box).textContent=explain(e);}
-  busy=false;document.querySelectorAll("#home .btn").forEach(b=>b.disabled=false);if(net)draw();
+  let ok=true;try{await fn();}catch(e){ok=false;$(net?"gmsg":box).textContent=explain(e);}
+  busy=false;document.querySelectorAll("#home .btn").forEach(b=>b.disabled=false);if(net)draw();return ok;
 }
 function commit(g,key=""){clearPick();return run("gmsg",()=>net.save(g,key));}
 /* 証明：確認のOKを押したときだけ判定する */
 const canTry=i=>myTurn()&&(G.phase==="play"||G.phase==="end")&&!G.lanes[i].win;
+/* 証明の結果の理由を、カードの図と文で組み立てる */
+function reason(g,side,i,mineHand){
+  const l=g.lanes[i],o=other(side),k=need(l),fog=foggy(l),opName=names[o]||"相手";
+  const text=p=>(fog?"霧で役なし":ROLE[Math.floor(p/100)])+"・合計"+p%100;
+  const row=(cls,title,cs,add,p)=>{const e=el("div","set");for(const c of cs)e.append(cardEl(c));for(const c of add)e.append(cardEl(c,"div","maybe"));while(e.childElementCount<k)e.append(el("div","slot"));
+    return el("div","why "+cls,el("div","ttl",title),e,p>=0?el("strong","",text(p)):null);};
+  const full=l[side].length>=k,mine=full?power(l,side):-1,my=row("m","あなた",l[side],[],mine);
+  if(!full)return[my,el("p","","自分のカードが"+k+"枚そろっていないので、まだ証明できません。")];
+  const cmp=(a,b)=>fog?"霧の灯籠なので、合計が大きい方の勝ちです。":Math.floor(a/100)!==Math.floor(b/100)?"「"+ROLE[Math.floor(Math.max(a,b)/100)]+"」は「"+ROLE[Math.floor(Math.min(a,b)/100)]+"」より強い役です。":"同じ役なので、合計が大きい方の勝ちです。";
+  if(l[o].length>=k){
+    const t=power(l,o),first=l.full[side]<l.full[o];
+    return[row("o",opName,l[o],[],t),my,el("p","",t===mine?"役も合計も同じです。先にそろえた"+(first?"あなた":opName)+"の勝ちです。":cmp(mine,t))];
+  }
+  const pool=unseen(g);let t=best(l[o],pool,k,fog),use=pool;
+  if(t<0)return[row("o",opName,l[o],[],-1),my,el("p","","場に出ていないカードでは、"+opName+"はもう"+k+"枚そろえられません。")];
+  if(t<=mine)return[row("o",opName+"が作れるいちばん強い役",l[o],example(l[o],use,k,fog,t),t),my,el("p","",(t===mine?"いちばん強くても同点で、先にそろえたあなたの勝ちです。":cmp(mine,t))+"残りの部隊カードのどれを出されても負けません。")];
+  /* 自分の手札を使わない逆転例があれば、そちらを見せる */
+  const away=pool.filter(c=>!mineHand.includes(c)),t2=best(l[o],away,k,fog);
+  if(t2>mine){t=t2;use=away;}
+  const add=example(l[o],use,k,fog,t),held=add.filter(c=>mineHand.includes(c));
+  return[row("o",opName+"が逆転できる例",l[o],add,t),my,el("p","",cmp(mine,t)+(held.length?"例のうち"+held.map(label).join("・")+"はあなたの手札にありますが、手札は証明の根拠に使えません。":"点線のカードは、まだ場に出ていません。"))];
+}
 function askProof(i){
   if(!canTry(i))return;
   const d=$("proof"),l=G.lanes[i],k=need(l),set=cs=>{const e=el("div","set",...cs.map(c=>cardEl(c)));while(e.childElementCount<k)e.append(el("div","slot"));return e;};
   const btn=(t,cls,fn)=>{const b=el("button","btn "+cls,t);b.type="button";b.onclick=fn;return b;};
-  const result=t=>d.replaceChildren(el("h2","","証明できませんでした"),el("p","",t),btn("閉じる","main",()=>d.close()));
-  const check=()=>{
+  const check=async()=>{
     if(!canTry(i))return d.close();
-    if(l[me].length<k)return result("自分のカードが"+k+"枚そろっていません。");
-    if(!canClaim(G,me,i))return result(l[other(me)].length>=k?"この灯籠は、相手の方が強い役です。":"相手が逆転できる組み合わせが、まだ残っています。");
-    d.close();commit(claim(G,me,i));};
+    const why=reason(G,me,i,hand.map(e=>e.c)),ok=canClaim(G,me,i),from=net;
+    const show=()=>{d.replaceChildren(el("h2",ok?"good":"bad",ok?"証明成功！":"証明できませんでした"),...why,btn("閉じる","main",()=>d.close()));if(!d.open)d.showModal();d.scrollTop=0;};
+    if(!ok)return show();
+    d.close();const saved=await commit(claim(G,me,i));
+    if(saved&&net===from)show();};
   d.replaceChildren(el("h2","",(i+1)+"番の灯籠を証明しますか？"),el("div","cards",set(l[other(me)]),lampEl("",String(i+1)),set(l[me])),
     ...(l.env.length?[el("p","",l.env.map(c=>TAC[c][0]+"："+TAC[c][3]).join(" "))]:[]),el("div","two",btn("やめる","",()=>d.close()),btn("OK","main",check)));
   d.showModal();
@@ -493,11 +543,14 @@ function hintText(){
 function draw(){
   if(!net)return;
   const op=other(me),opName=names[op]||"相手",a=$("act");
-  $("room").textContent=net.room?"部屋 "+net.room:"練習";$("share").hidden=!net.room||joined;
+  $("room").textContent=net.room?"部屋 "+net.room:"練習";$("backs").replaceChildren();$("share").hidden=!net.room||joined;
   $("on").textContent=opName;$("mn").textContent=names[me]&&names[me]!=="あなた"?names[me]+"（あなた）":"あなた";
   if(!G){$("status").textContent="読み込み中…";for(const x of["board","hand","log","hint","piles"])$(x).replaceChildren();a.disabled=true;a.textContent="読み込み中";return;}
-  $("deck").textContent=(G.tac?"戦術を使った数 "+G.t[op]+"　":"")+"山札 "+rest(G,"c")+(G.tac?"＋戦術 "+rest(G,"t"):"");
-  $("tn").textContent=G.tac?"戦術を使った数 "+G.t[me]:"";
+  $("room").append(el("br"),"山札 "+rest(G,"c")+(G.tac?"・戦術の山 "+rest(G,"t"):""));
+  $("deck").textContent=G.tac?"戦術使用 "+G.t[op]:"";
+  $("backs").append(...["c","t"].flatMap(p=>Array.from({length:foe[p]},()=>el("i","bk "+p,icon(p==="c"?"s3":"crown")))));
+  $("backs").setAttribute("aria-label",opName+"の手札：部隊"+foe.c+"枚、戦術"+foe.t+"枚");
+  $("tn").textContent=G.tac?"戦術使用 "+G.t[me]:"";
   const mine=myTurn(),ph=G.phase,go=mine?spots():[],aim=mine?targets():[],troop=mine&&ph==="play"&&canTroop();
   const pickPile=mine&&(ph==="scout"||(ph==="end"&&!G.nodraw&&piles(G).length===2));
   $("status").textContent=G.over?(G.over===me?"あなたの勝ちです！":opName+"の勝ちです")
@@ -524,7 +577,8 @@ function draw(){
     col.onclick=()=>tapLane(i);
     const own=half(me,false);
     if(go.includes(i)){own.tabIndex=0;own.setAttribute("role","button");own.setAttribute("aria-label",(i+1)+"番に置く");own.onkeydown=ev=>{if(ev.target===own&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();tapLane(i);}};}
-    col.append(half(op,true),b,own);return col;
+    const tags=el("div","tags",...l.env.map(c=>{const t=el("div","tag "+(c===64?"f":"d"),icon(TAC[c][1]),l.env.length>1?null:c===64?"霧":"4枚");t.setAttribute("role","img");t.setAttribute("aria-label",TAC[c][0]);animate(t,"e"+c,"stamp",900);return t;}));
+    col.append(...(G.tac?[tags]:[]),half(op,true),b,own);return col;
   }));
   const key=e=>e.c>59?1000+e.c:byNum?num(e.c)*10+suit(e.c):e.c,sorted=[...hand].sort((a,b)=>key(a)-key(b)),fresh=ph==="end"&&G.turn===me?[]:G.got[me];
   $("hand").classList.toggle("many",hand.length>7);
@@ -562,7 +616,7 @@ function buildHelp(){
     h("役の強さ"),
     role("同じ色の連番",5,[[0,4],[0,5],[0,6]],"›","#cf3f3466"),role("同じ数字",4,[[0,8],[1,8],[2,8]],"="),role("同じ色",3,[[5,2],[5,7],[5,9]],"","#7c48bd88"),role("連番",2,[[0,4],[3,5],[4,6]],"›"),role("役なし",1,[[1,10],[2,7],[4,1]],"+"),
     h("役が同じとき"),el("div","versus",card(0,8),card(1,8),card(2,8),"24",el("i","","＞"),card(3,5),card(4,5),card(5,5),"15"),el("p","note","合計が大きい方の勝ち。合計も同じなら、先にそろえた方の勝ちです。"),
-    h("戦術カード"),el("p","note","使えるのは、相手が使った枚数より1枚多いところまでです。"),
+    h("戦術カード"),el("p","note","使えるのは、相手が使った枚数より1枚多いところまでです。霧やぬかるみを使った列には、上に札が付きます。"),
     ...[60,62,63,64,65,66,67,68,69].map(c=>el("div","tact",cardEl(c),el("div","",el("strong","",TAC[c][0]+(c===60?"（2枚）":"")),TAC[c][3]))));
   const f=el("form","",el("button","btn main","閉じる"));f.method="dialog";d.append(f);
 }
