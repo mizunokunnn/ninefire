@@ -1,6 +1,6 @@
 "use strict";
-/* 面影：ルールとコンピューターの思考。面は 0〜23。種類＝番号÷3の余り（0鬼 1猫 2烏）、数＝1〜8。
-   並び順は数の小さい順、同じ数なら 鬼→猫→烏 なので、面の番号順と同じになる */
+/* 面影：ルールとコンピューターの思考。札は 0〜23。色＝番号÷3の余り（0赤 1黄 2緑）、数＝1〜8。
+   並び順は数の小さい順、同じ数なら 赤→黄→緑 なので、札の番号順と同じになる */
 const VER="omokage1",MASKS=24,SIZE=5,OPEN=5;
 const fam=m=>m%3,num=m=>Math.floor(m/3)+1,other=s=>s==="A"?"B":"A";
 const PAIRS=[];for(let i=0;i<SIZE;i++)for(let j=i+1;j<SIZE;j++)PAIRS.push([i,j]);
@@ -8,7 +8,7 @@ const sum=(h,a,b)=>{let t=0;for(let i=a;i<b;i++)t+=num(h[i]);return t;};
 const gaps=(h,f)=>{let b=0;for(let i=0;i<SIZE-1;i++)if(f(h[i],h[i+1]))b|=1<<i;return b;};
 const each=(h,f)=>{let b=0;for(let i=0;i<SIZE;i++)if(f(h[i]))b|=1<<i;return b;};
 const famCount=h=>{const c=[0,0,0];for(const m of h)c[fam(m)]++;return c;};
-/* 問い札。arg＝聞く人が選ぶもの、out＝答えの形、both＝聞いた人も同じ問いに答える */
+/* 質問カード。arg＝聞く人が選ぶもの、out＝答えの形、both＝聞いた人も同じ問いに答える */
 const ASKS=[
  {k:"count",arg:"fam",out:"num",f:(h,a)=>famCount(h)[a]},
  {k:"famsum",arg:"fam",out:"num",both:true,f:(h,a)=>{let t=0;for(const m of h)if(fam(m)===a)t+=num(m);return t;}},
@@ -56,7 +56,7 @@ function reply(g,hand){
   else if(ok){if(by===n.first)n.hit=by;else n.over=by;}
   return n;
 }
-/* ===== 思考 ===== who から見て、相手の面としてありえる並び。own が無ければ自分の面は考えない */
+/* ===== 思考 ===== who から見て、相手の札としてありえる並び。own が無ければ自分の札は考えない */
 function possible(g,who,own,skip){
   const foe=other(who),free=[...Array(MASKS).keys()].filter(m=>!own||!own.includes(m)),tests=[];
   for(const[by,q,arg,ans,self]of g.log){

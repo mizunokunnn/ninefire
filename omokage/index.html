@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" href="icon.png">
 <title>面影</title>
 <style>
-:root{--ink:#f0e9db;--dim:#a8b4b0;--paper:#0d1a1c;--card:#17282b;--line:#365055;--A:#f39a4a;--B:#5cc3a4;--go:#d8573f;color-scheme:dark}
+:root{--ink:#f0e9db;--dim:#a8b4b0;--paper:#0d1a1c;--card:#17282b;--line:#365055;--A:#f39a4a;--B:#5cc3a4;--go:#4a5fc4;color-scheme:dark}
 *{box-sizing:border-box}[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;background:var(--paper)}
 body{margin:0;color:var(--ink);font:16px/1.45 "Hiragino Sans","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI",Meiryo,sans-serif;background:radial-gradient(90% 40% at 50% 0,#1d4247,transparent),linear-gradient(#0d1a1c,#0b1214)fixed}
@@ -19,7 +19,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manip
 :focus-visible{outline:3px solid #fff;outline-offset:2px}
 section{height:100%;display:flex;flex-direction:column;gap:7px}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:4px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:700}
-.btn.main{background:var(--go);border-color:#f08a70;color:#fff}
+.btn.main{background:var(--go);border-color:#8f9fec;color:#fff}
 .btn:disabled{cursor:default;color:var(--dim)}.btn.main:disabled{background:var(--card);border-color:var(--line)}
 .small{padding:4px 12px;font-size:14px;min-height:44px}
 .msg{color:#ffb3a0;font-size:14px;margin:0}.msg:empty{display:none}
@@ -40,27 +40,36 @@ input::placeholder{color:#93a19d;opacity:1}
 .side.A.on{border-color:var(--A);background:#3a2614}.side.B.on{border-color:var(--B);background:#143a30}
 .side .me{width:58px;flex:none;text-align:center;font-size:11px;font-weight:700;line-height:1.2}.side .me svg{width:44px;height:44px;margin:auto}.side .me span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .line{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
-.tile{position:relative;aspect-ratio:4/5;padding:0;border-radius:10px;border:2px solid #0008;background:#efe3c9;display:block;width:100%;overflow:hidden;color:#33241c}
+.tile{position:relative;aspect-ratio:1/1;padding:0;border-radius:12px;border:2px solid #4b5c59;background:#26312f;display:block;width:100%;overflow:hidden;color:#1d1a18}
 .tile svg{width:100%;height:100%}
 .tile.slot{border:2px dashed #7d9893;background:#1f3437;color:var(--ink)}button.tile.slot:hover{border-color:#fff}.tile.set{border-style:solid;border-color:#ffd9a0}
-#wm .tile{aspect-ratio:1/1}
+#wm .tile{aspect-ratio:6/5}
 @keyframes flip{0%{transform:rotateY(90deg)}}.flip .tile{animation:flip .35s ease-out both}.flip .tile:nth-child(2){animation-delay:.12s}.flip .tile:nth-child(3){animation-delay:.24s}.flip .tile:nth-child(4){animation-delay:.36s}.flip .tile:nth-child(5){animation-delay:.48s}
 #logbox{flex:1 1 90px;min-height:84px;display:flex;flex-direction:column;border-radius:14px;background:#0a1416;border:2px solid var(--line);overflow:hidden}
 #tabs{display:flex;flex:none}#tabs button{flex:1;min-height:36px;border:0;background:#17282b;color:var(--dim);font-size:14px;font-weight:700}#tabs button[aria-selected=true]{background:#0a1416;color:var(--ink);box-shadow:inset 0 3px var(--me)}
-#log{flex:1;overflow-y:auto;margin:0;padding:2px 8px;list-style:none;overscroll-behavior:contain}
-#log li{display:flex;align-items:center;gap:8px;min-height:38px;border-bottom:1px solid #20363a;font-size:15px}
-#log li>.q{width:32px;height:32px;flex:none}#log .t{flex:1;min-width:0}#log .a{display:flex;align-items:center;gap:3px;font-size:22px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
-#log .a svg{height:30px;width:auto}#log .void{justify-content:center;color:var(--dim);font-size:14px;border:0;min-height:60px}
-#log li.new{background:linear-gradient(90deg,transparent,#d8573f55)}.arg svg{width:26px;height:26px;display:inline-block;vertical-align:-7px}
-#memo{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;flex:none}
-#memo button{position:relative;height:clamp(32px,5.4svh,44px);border:1px solid var(--line);border-radius:8px;padding:0;background:#1a2e31;overflow:hidden}
-#memo svg{width:100%;height:100%}#memo .no{opacity:.95;background:#0b1416}#memo .no .pic{opacity:.42}#memo .yes{background:#58451a;border-color:#ffd166}
+#tabs button.wide{flex:0 0 46px;font-size:19px}
+#log{flex:1;overflow-y:auto;margin:0;padding:6px 8px;overscroll-behavior:contain;display:flex;flex-direction:column;gap:5px}
+#log>:first-child{margin-top:auto}#log .void{margin:auto;color:var(--dim);font-size:14px}
+.say{display:flex;align-items:center;gap:6px;max-width:86%;min-height:34px;padding:3px 11px;border-radius:15px;font-size:15px;line-height:1.25;align-self:flex-start;border-bottom-left-radius:4px;background:#25393d}
+.say.mine{align-self:flex-end;border-radius:15px;border-bottom-right-radius:4px;background:#1d5a50}
+.say.ans{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}.say.gap{margin-top:5px}
+.say svg{height:24px;width:auto;flex:none}.say small{font-size:13px;font-weight:400}.say .set{display:flex;gap:2px}
+#game.tall #memo,#game.tall #open{display:none}
+#memo{display:grid;grid-template-columns:repeat(8,1fr) 1.9fr;gap:3px;flex:none}
+#memo button{height:clamp(34px,5.6svh,46px);border:2px solid transparent;border-radius:20px;padding:0;overflow:hidden;font-size:19px;font-weight:800;line-height:1;color:#1d1a18;display:flex;align-items:center;justify-content:center;gap:1px}
+#memo .c0{background:#ee6a5f}#memo .c1{background:#f2c14e}#memo .c2{background:#5fca72}
+#memo .no{background:linear-gradient(to top right,transparent 47%,#ff9c8a 47%,#ff9c8a 53%,transparent 53%),#0b1416;color:#8b9a97;border-color:#24383b}
+#memo .yes{border-color:#fff;box-shadow:0 0 0 2px #fff}
+#memo .own{background:#0b1416;opacity:1;font-size:16px}#memo .own svg{width:17px;height:17px}
+#memo .own.c0{border-color:#ee6a5f;color:#ee6a5f}#memo .own.c1{border-color:#f2c14e;color:#f2c14e}#memo .own.c2{border-color:#5fca72;color:#5fca72}
+#memo .tool{background:var(--card);border-color:var(--line);color:var(--ink);font-size:13px;margin-left:4px}#memo .tool:disabled{color:#71807d}
+#memo .pens{display:flex;gap:3px;margin-left:4px}#memo .pens button{flex:1;background:var(--card);border-color:var(--line);color:var(--ink);font-size:18px}#memo .pens [aria-pressed=true]{background:#58451a;border-color:#ffd166}
 #open{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;flex:none}
 .ask{position:relative;border:2px solid #8a6b45;border-radius:12px;background:#f3e6cb;color:#35261c;padding:4px 1px 5px;font-size:11.5px;font-weight:700;line-height:1.2;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
 .ask .q{width:min(48px,90%);aspect-ratio:1}.ask:disabled{filter:brightness(.62)}.ask span{min-height:2.4em;display:flex;align-items:center;text-align:center;white-space:pre-line}
 .ask .both{position:absolute;right:-3px;top:-5px;width:22px;height:22px}
 .tools{display:flex;gap:8px;min-height:46px}.tools #act{flex:1}#stamp svg{width:32px;height:32px;margin:-4px 0}
-#log .q,.qs .q,#sheet .q{background:#f3e6cb;border-radius:8px;padding:2px}
+.qs .q,#sheet .q{background:#f3e6cb;border-radius:8px;padding:2px}
 /* 小窓 */
 dialog{width:min(480px,calc(100% - 16px));max-height:92dvh;border:2px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);padding:14px}
 dialog::backdrop{background:#000b}dialog h2{font-size:20px;margin:0 0 6px}
@@ -88,7 +97,7 @@ dialog::backdrop{background:#000b}dialog h2{font-size:20px;margin:0 0 6px}
 <body>
 <main>
 <section id="home">
-  <h1>面影<small>隠した五枚の面を、問いで見破る</small></h1>
+  <h1>面影<small>隠した五枚の札を、質問で見破る</small></h1>
   <div id="deco" aria-hidden="true"></div>
   <div class="row"><input type="text" id="name" maxlength="11" autocomplete="nickname" placeholder="名前" aria-label="名前"></div>
   <button class="btn main" id="resume" hidden></button>
@@ -104,7 +113,7 @@ dialog::backdrop{background:#000b}dialog h2{font-size:20px;margin:0 0 6px}
   <div id="logbox"><div id="tabs" role="tablist"></div><ul id="log"></ul></div>
   <div id="memo" role="group" aria-label="メモ"></div>
   <div class="side" id="wm"></div>
-  <div id="open" role="group" aria-label="問い札"></div>
+  <div id="open" role="group" aria-label="質問カード"></div>
   <p class="msg" id="gmsg" role="alert"></p>
   <div class="tools"><button class="btn main" id="act"></button><button class="btn small" id="stamp">スタンプ</button></div>
 </section>
@@ -123,31 +132,26 @@ const store={get(k){try{return localStorage.getItem("omokage."+k)||"";}catch(e){
 const INK="#33241c",ln=(d,c=INK,w=4)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
 const sk=(w=3.5)=>`stroke="${INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`,both=h=>h+`<g transform="matrix(-1 0 0 1 100 0)">${h}</g>`;
 const svg=(h,cls="",box="0 0 100 100")=>`<svg class="${cls}" viewBox="${box}" aria-hidden="true">${h}</svg>`;
-const FAM=["鬼","猫","烏"],TINT=["#d9483b","#f2c14e","#4f86d9"];
-/* 面：鬼＝赤い角、猫＝黄色い耳、烏＝青いくちばし。色だけでなく形でも見分けられる */
-const MASK=[
- both(`<path d="M27 34C16 28 14 14 20 4c5 9 12 13 21 18z" fill="#fff1d0" ${sk()}/>`)+`<path d="M50 19c23 0 35 13 34 35-1 24-15 40-34 40S17 78 16 54c-1-22 11-35 34-35z" fill="${TINT[0]}" ${sk(4)}/>`+both(ln("M24 41l17 8",INK,6)+`<circle cx="35" cy="56" r="5" fill="#fff" ${sk(2.5)}/>`)+`<path d="M32 73q18-7 36 0-3 11-18 11T32 73z" fill="#5a1512" ${sk(3)}/><path d="M36 72l4 9 4-10M56 71l4 10 4-9" fill="#fff" ${sk(1.5)}/>`,
- both(`<path d="M18 48L17 9l27 17z" fill="${TINT[1]}" ${sk()}/><path d="M24 32l0-12 11 8z" fill="#e8836b"/>`)+`<path d="M50 22c24 0 36 14 35 34-1 23-15 36-35 36S16 79 15 56c-1-20 11-34 35-34z" fill="${TINT[1]}" ${sk(4)}/>`+both(ln("M27 54q8-10 15 1")+ln("M8 62l14 3M9 76l14-3",INK,2.5))+`<path d="M44 65h12l-6 7z" fill="#e8836b" ${sk(2)}/>`+ln("M38 76q7 6 12-2 5 8 12 2",INK,3)+`<circle cx="50" cy="36" r="5" fill="#d9483b"/>`,
- both(`<path d="M20 44L6 22l24 3z" fill="#2f5ba8" ${sk()}/>`)+`<path d="M50 14c24 0 35 16 34 38-1 26-15 40-34 40S17 78 16 52c-1-22 10-38 34-38z" fill="${TINT[2]}" ${sk(4)}/>`+both(`<circle cx="33" cy="47" r="10" fill="#fff" ${sk(3)}/><circle cx="35" cy="48" r="4" fill="${INK}"/>`)+`<path d="M36 58q14-10 28 0L50 88z" fill="#f0a63a" ${sk(3)}/><path d="M41 63q9 4 18 0" fill="none" ${sk(2.5)}/>`];
+const FAM=["赤","黄","緑"],TINT=["#ee6a5f","#f2c14e","#5fca72"];
+/* 札は色と数だけ。同じ数の並びは、信号と同じ 赤→黄→緑 */
+const CHIP=TINT.map(c=>`<circle cx="50" cy="50" r="42" fill="${c}" ${sk(5)}/>`);
 const at=(x,y,k,h)=>`<g transform="translate(${x} ${y}) scale(${k})">${h}</g>`;
 const txt=(x,y,s,t,c=INK)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${s}" font-weight="800" fill="${c}">${t}</text>`;
-const badge=(x,y,r,t)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff8e8" ${sk(3)}/>`+txt(x,y+r*.55,r*1.55,t);
-/* 面の札：絵＋数 */
-const cardG=m=>at(5,-1,.9,MASK[fam(m)])+badge(76,78,20,num(m));
-const card=m=>svg(cardG(m));
-const back=svg(`<path d="M50 20c20 0 30 12 29 32-1 22-13 34-29 34S22 74 21 52c-1-20 9-32 29-32z" fill="#294549" stroke="#58777a" stroke-width="4"/>`+txt(50,69,44,"？","#a9c4c0"));
-const small=f=>svg(MASK[f]);
+const cardOf=(f,n)=>svg(`<rect width="100" height="100" fill="#26312f"/><circle cx="50" cy="50" r="42" fill="${f<0?"#3c5a5e":TINT[f]}"/>`+txt(50,71,58,n<0?"？":n+1,f<0?"#dcebe8":"#1d1a18"),"","0 0 100 100");
+const card=m=>cardOf(fam(m),num(m)-1);
+const back=svg(txt(50,70,54,"？","#8fb0ab"));
+const small=f=>svg(CHIP[f]),mini=m=>svg(CHIP[fam(m)]+txt(50,70,56,num(m)));
 /* 答えの絵：場所は5つの丸、間（となり同士）は丸をつなぐ帯 */
 const INKL="#6f8a88",HOT="#ffd166";
 const posPic=(b,dark)=>svg([0,1,2,3,4].map(i=>`<circle cx="${14+i*24}" cy="15" r="9.500" fill="${b>>i&1?dark||HOT:"none"}" stroke="${b>>i&1?dark||HOT:dark?"#9b8a72":INKL}" stroke-width="3"/>`).join(""),"","0 0 124 30");
 const gapPic=(b,dark)=>svg([0,1,2,3].map(i=>b>>i&1?`<path d="M${14+i*24} 15h24" stroke="${dark||HOT}" stroke-width="${dark?9:11}"/>`:"").join("")+[0,1,2,3,4].map(i=>{const on=b>>i&1||i&&b>>(i-1)&1;return`<circle cx="${14+i*24}" cy="15" r="9.500" fill="${on?dark||HOT:dark?"#f3e6cb":"#0a1416"}" stroke="${on?dark||HOT:dark?"#9b8a72":INKL}" stroke-width="3"/>`;}).join(""),"","0 0 124 30");
 const famPic=b=>[0,1,2].filter(i=>b>>i&1).map(small).join("");
-/* 問い札の絵 */
-const blank=(x,y,k,on,t="")=>`<rect x="${x}" y="${y}" width="${16*k}" height="${22*k}" rx="${4*k}" fill="${on?"#d8573f":"#d9c6a0"}" stroke="${INK}" stroke-width="2.500"/>`+(t!==""?txt(x+8*k,y+16*k,15*k,t,on?"#fff":INK):"");
+/* 質問カードの絵 */
+const blank=(x,y,k,on,t="")=>`<rect x="${x}" y="${y}" width="${16*k}" height="${22*k}" rx="${4*k}" fill="${on?"#43352c":"#e6d8b8"}" stroke="${INK}" stroke-width="2.500"/>`+(t!==""?txt(x+8*k,y+16*k,15*k,t,on?"#fff":INK):"");
 const row5=(on,y=52)=>[0,1,2,3,4].map(i=>blank(5+i*18.500,y,1,on.includes(i))).join("");
 const PIC={
- count:at(4,4,.5,MASK[0])+at(46,4,.5,MASK[0])+at(4,48,.5,MASK[0])+txt(74,88,42,"？"),
- famsum:at(2,4,.46,MASK[0])+at(52,4,.46,MASK[0])+ln("M46 27h8M50 23v8",INK,3.5)+txt(50,92,38,"＝？"),
+ count:at(4,4,.5,CHIP[0])+at(46,4,.5,CHIP[0])+at(4,48,.5,CHIP[0])+txt(74,88,42,"？"),
+ famsum:at(2,4,.46,CHIP[0])+at(52,4,.46,CHIP[0])+ln("M46 27h8M50 23v8",INK,3.5)+txt(50,92,38,"＝？"),
  find:`<circle cx="42" cy="42" r="29" fill="#fff8e8" ${sk(6)}/>`+ln("M64 64l24 24",INK,10)+txt(42,57,40,"7"),
  spread:row5([0,4])+ln("M13 42V26H87V42")+txt(50,22,22,"差"),
  right:row5([2,3,4])+ln("M44 42V32H92V42")+txt(68,26,24,"計"),
@@ -155,22 +159,23 @@ const PIC={
  total:row5([0,1,2,3,4])+ln("M8 42V32H92V42")+txt(50,26,24,"計"),
  center:row5([2])+ln("M50 14v26M41 31l9 10 9-10"),
  twins:blank(10,28,2.1,true,"5")+blank(56,28,2.1,true,"5")+ln("M27 18q23-16 46 0"),
- kin:at(0,24,.52,MASK[2])+at(48,24,.52,MASK[2])+ln("M26 18q24-14 48 0"),
+ kin:at(0,24,.52,CHIP[2])+at(48,24,.52,CHIP[2])+ln("M26 18q24-14 48 0"),
  steps:blank(4,46,1.7,true,"3")+blank(36,34,1.7,true,"4")+blank(68,22,1.7,true,"5"),
  odd:txt(24,42,38,"1")+txt(74,42,38,"3")+txt(24,88,38,"5")+txt(74,88,38,"7"),
  face:row5([1],62)+at(9,0,.56,`<circle cx="50" cy="52" r="42" fill="#fff8e8" ${sk(6)}/>`+txt(50,72,58,"？"))+ln("M32 58l0-2"),
- scale:ln("M50 20V84M30 86H70M14 32L86 22")+`<path d="M2 56h26L15 32zM73 46h26L86 22z" fill="#d9c6a0" ${sk(3)}/><path d="M2 56q13 15 26 0zM73 46q13 15 26 0z" fill="#d8573f" ${sk(3)}/>`,
- most:at(24,0,.52,MASK[1])+`<path d="M34 54h32v40H34z" fill="#d8573f" ${sk(3)}/><path d="M4 70h30v24H4zM66 78h30v16H66z" fill="#d9c6a0" ${sk(3)}/>`,
+ scale:ln("M50 20V84M30 86H70M14 32L86 22")+`<path d="M2 56h26L15 32zM73 46h26L86 22z" fill="#d9c6a0" ${sk(3)}/><path d="M2 56q13 15 26 0zM73 46q13 15 26 0z" fill="#43352c" ${sk(3)}/>`,
+ most:at(24,0,.52,CHIP[1])+`<path d="M34 54h32v40H34z" fill="#43352c" ${sk(3)}/><path d="M4 70h30v24H4zM66 78h30v16H66z" fill="#d9c6a0" ${sk(3)}/>`,
  low:[1,2,3,4].map((v,i)=>blank(4+i*24,34,1.25,true,v)).join("")+ln("M92 80H10M22 70L10 80l12 10"),
  widest:blank(4,40,1.4,true)+blank(74,40,1.4,true)+ln("M34 55H66M42 46l-9 9 9 9M58 46l9 9-9 9")};
 const BOTH=svg(`<circle cx="50" cy="50" r="46" fill="#7a4fb0" stroke="#fff" stroke-width="7"/>`+ln("M26 38H72M60 25l13 13-13 13M74 64H28M40 51L27 64l13 13","#fff",8),"both");
 const qpic=q=>svg(PIC[ASKS[q].k],"q");
 /* 札の名前と、くわしい説明 */
-const WORD={count:["何枚\nある？","選んだ種類の面は何枚？"],famsum:["種類の\n合計","選んだ種類の面の数を、全部足すと？"],find:["どこに\nいる？","選んだ数の面は、左から何番目？"],spread:["両端の\n差","右端と左端の数の差は？"],right:["右3枚の\n合計","右の3枚の数を足すと？"],left:["左3枚の\n合計","左の3枚の数を足すと？"],total:["全部の\n合計","5枚の数を全部足すと？"],center:["真ん中の\n数","真ん中の面の数は？"],twins:["同じ数の\nお隣","数が同じお隣同士は、どこ？"],kin:["同じ種類の\nお隣","種類が同じお隣同士は、どこ？"],steps:["1つ違いの\nお隣","数が1つ違いのお隣同士は、どこ？"],odd:["奇数は\n何枚？","1・3・5・7の面は、合わせて何枚？"],face:["1枚の\n種類","選んだ場所の面は、どの種類？"],scale:["2枚の\n差","選んだ2枚の数の差は？"],most:["多い\n種類","いちばん多い種類は？　同じ枚数なら全部"],low:["4以下は\n何枚？","1〜4の面は、合わせて何枚？"],widest:["いちばん\n離れた隣","数の差がいちばん大きいお隣同士は、どこ？　同じ差なら全部"]};
+const WORD={count:["何枚\nある？","選んだ色の札は何枚？"],famsum:["色の\n合計","選んだ色の札の数を、全部足すと？"],find:["どこに\nある？","選んだ数の札は、左から何番目？"],spread:["両端の\n差","右端と左端の数の差は？"],right:["右3枚の\n合計","右の3枚の数を足すと？"],left:["左3枚の\n合計","左の3枚の数を足すと？"],total:["全部の\n合計","5枚の数を全部足すと？"],center:["真ん中の\n数","真ん中の札の数は？"],twins:["同じ数の\nお隣","数が同じお隣同士は、どこ？"],kin:["同じ色の\nお隣","色が同じお隣同士は、どこ？"],steps:["1つ違いの\nお隣","数が1つ違いのお隣同士は、どこ？"],odd:["奇数は\n何枚？","1・3・5・7の札は、合わせて何枚？"],face:["1枚の\n色","選んだ場所の札は、何色？"],scale:["2枚の\n差","選んだ2枚の数の差は？"],most:["多い\n色","いちばん多い色は？　同じ枚数なら全部"],low:["4以下は\n何枚？","1〜4の札は、合わせて何枚？"],widest:["いちばん\n離れた隣","数の差がいちばん大きいお隣同士は、どこ？　同じ差なら全部"]};
+/* チャットでの聞き方。選んだものを文に入れる */
+const TALK={count:a=>small(a)+"は何枚？",famsum:a=>small(a)+"の合計は？",find:a=>`${a+1}はどこにある？`,spread:()=>"両端の差は？",right:()=>"右3枚の合計は？",left:()=>"左3枚の合計は？",total:()=>"全部の合計は？",center:()=>"真ん中の数は？",twins:()=>"同じ数のお隣はどこ？",kin:()=>"同じ色のお隣はどこ？",steps:()=>"1つ違いのお隣はどこ？",odd:()=>"奇数は何枚？",face:a=>`左から${a+1}番目は何色？`,scale:a=>PAIRS[a].map(i=>i+1).join("番目と")+"番目の差は？",most:()=>"いちばん多い色は？",low:()=>"4以下は何枚？",widest:()=>"いちばん離れたお隣はどこ？"};
 const word=(q,i)=>WORD[ASKS[q].k][i];
-const argPic=(q,a)=>{const t=ASKS[q].arg;return!t?"":t==="fam"?small(a):t==="num"?`<b>${a+1}</b>`:t==="pos"?`左から${a+1}番目`:PAIRS[a].map(i=>i+1).join("番目と")+"番目";};
-const ansPic=(q,v)=>({num:()=>String(v),pos:()=>v?posPic(v):"いない",gap:()=>v?gapPic(v):"なし",fam:()=>famPic(v)})[ASKS[q].out]();
-const ansWord=(q,v)=>({num:()=>""+v,pos:()=>[0,1,2,3,4].filter(i=>v>>i&1).map(i=>i+1+"番目").join("と")||"いない",gap:()=>[0,1,2,3].filter(i=>v>>i&1).map(i=>`${i+1}番目と${i+2}番目`).join("、")||"なし",fam:()=>FAM.filter((_,i)=>v>>i&1).join("と")})[ASKS[q].out]();
+const ansPic=(q,v)=>({num:()=>v+(["count","odd","low"].includes(ASKS[q].k)?"枚":""),pos:()=>v?posPic(v):"ない",gap:()=>v?gapPic(v):"なし",fam:()=>famPic(v)})[ASKS[q].out]();
+const ansWord=(q,v)=>({num:()=>""+v,pos:()=>[0,1,2,3,4].filter(i=>v>>i&1).map(i=>i+1+"番目").join("と")||"ない",gap:()=>[0,1,2,3].filter(i=>v>>i&1).map(i=>`${i+1}番目と${i+2}番目`).join("、")||"なし",fam:()=>FAM.filter((_,i)=>v>>i&1).join("と")})[ASKS[q].out]();
 /* 2人の姿：A＝狐、B＝狸 */
 const HEAD={A:both(`<path d="M16 50L13 5l31 20z" fill="#f08a3c" ${sk()}/><path d="M22 30l-1-13 13 9z" fill="#5a2c1a"/>`)+`<path d="M50 21c22 0 36 12 36 31 0 20-20 40-36 43C34 92 14 72 14 52c0-19 14-31 36-31z" fill="#f08a3c" ${sk(4)}/><path d="M17 60q18-4 33 8 15-12 33-8-8 24-33 33-25-9-33-33z" fill="#fff4e0"/>`,
  B:both(`<circle cx="22" cy="24" r="13" fill="#7a5a44" ${sk()}/><circle cx="22" cy="24" r="6" fill="#4a3428"/>`)+`<path d="M50 18c24 0 38 16 38 38S70 94 50 94 12 78 12 56s14-38 38-38z" fill="#a98464" ${sk(4)}/><path d="M16 55q4-16 20-15 12 3 14 12 2-9 14-12 16-1 20 15-5 15-19 14-10-1-15-8-5 7-15 8-14 1-19-14z" fill="#5b4234"/><path d="M34 74q16-14 32 0-2 15-16 15T34 74z" fill="#f6e5cb"/><path d="M42 26q-3-14 12-20 14-1 17 6-10 0-16 13z" fill="#5cb85c" ${sk(3)}/>`};
@@ -190,17 +195,17 @@ const STAMPS=[
  ["ありがとう",s=>happy(s)+smile+heart(8,20,1.4)+heart(93,18,1.7)]];
 const face=(s,mood,cls="")=>svg(HEAD[s]+(mood===undefined?eye(s)+smile:STAMPS[mood][1](s))+NOSE[s],cls);
 /* ===== 状態 ===== marks＝24枚のメモ（0なし 1ちがう 2ある）、slots＝相手の5枚の予想 {f,n} */
-let G=null,H={},me="A",names={},net=null,joined=true,rematch="",busy=false,tab=0,marks=[],slots=[],seen=0;
+let G=null,H={},me="A",names={},net=null,joined=true,rematch="",busy=false,tab=0,marks=[],slots=[],seen=0,pen=1,past=[];
 const mine=()=>G&&!G.over&&G.turn===me&&!G.pend&&!busy&&joined&&H[me];
 const myName=()=>$("name").value.trim()||"名無し",seat=s=>names[s]||(s===me?"あなた":"相手");
 const emptySlots=()=>[0,1,2,3,4].map(()=>({f:-1,n:-1}));
-function loadMemo(){marks=Array(MASKS).fill(0);slots=emptySlots();if(!net.room)return;try{const m=JSON.parse(store.get("memo"));if(m.room===net.room){marks=m.marks;slots=m.slots;}}catch(e){}}
+function loadMemo(){past=[];marks=Array(MASKS).fill(0);slots=emptySlots();if(!net.room)return;try{const m=JSON.parse(store.get("memo"));if(m.room===net.room){marks=m.marks;slots=m.slots;}}catch(e){}}
 const saveMemo=()=>{if(net&&net.room)store.set("memo",JSON.stringify({room:net.room,marks,slots}));};
 const full=()=>slots.every(s=>s.f>=0&&s.n>=0);
 const slotMask=s=>s.n*3+s.f;
 /* ===== 画面 ===== */
 function el(tag,cls,html,fn){const e=document.createElement(tag);if(cls)e.className=cls;if(html)e.innerHTML=html;if(fn)e.onclick=fn;return e;}
-function slotPic(s){if(s.f<0&&s.n<0)return back;return svg((s.f>=0?at(5,-1,.9,MASK[s.f]):`<path d="M48 14c20 0 30 12 29 32-1 22-13 34-29 34S20 68 19 46c-1-20 9-32 29-32z" fill="#294549" stroke="#58777a" stroke-width="4"/>`)+(s.n>=0?badge(76,78,20,s.n+1):badge(76,78,20,"?")));}
+function slotPic(s){return s.f<0&&s.n<0?back:cardOf(s.f,s.n);}
 function drawSide(id,s){
   const e=$(id),win=G.over===s,shown=s===me?H[me]:G.show[s],on=G.over?win:G.turn===s;
   e.className="side "+s+(on?" on":"");
@@ -213,31 +218,41 @@ function drawSide(id,s){
   }
   if(e.dataset.key!==line.outerHTML+who.outerHTML){e.dataset.key=line.outerHTML+who.outerHTML;e.replaceChildren(who,line);}
 }
+/* 質問と回答をチャットのように並べる。右が自分、左が相手 */
+let logKey="";
 function drawLog(){
-  const o=other(me),rows=[];
-  for(const[i,L]of G.log.entries()){
-    const[by,q,arg,ans,own]=L,mineTab=tab===0;
-    if(q==="g"){if((by===me)===mineTab)rows.push([i,`<div class="t arg">見破り：${arg.map(m=>small(fam(m))+num(m)).join(" ")}</div><div class="a">${ans?"○":"×"}</div>`]);continue;}
-    const v=(by===me)===mineTab?ans:own;if(v<0)continue;
-    rows.push([i,`${qpic(q)}<div class="t arg">${word(q,0).replace("\n","")} ${argPic(q,arg)}</div><div class="a" role="img" aria-label="${ansWord(q,v)}">${ansPic(q,v)}</div>`]);
+  const box=$("log"),out=[];
+  const say=(s,h,cls="",label="")=>`<div class="say ${s===me?"mine ":""}${cls}"${label?` role="img" aria-label="${label}"`:""}>${h}</div>`;
+  const q1=(by,q,arg)=>say(by,q==="g"?`<span>これだ！</span><span class="set">${arg.map(mini).join("")}</span>`:`<span>${TALK[ASKS[q].k](arg).replace(/<svg /g,'<svg style="display:inline-block;vertical-align:-6px" ')}</span>`,"gap");
+  for(const[by,q,arg,ans,own]of G.log){
+    if(tab&&(by===me)!==(tab===1))continue;const o=other(by);
+    out.push(q1(by,q,arg));
+    if(q==="g"){out.push(say(o,ans?"見破られた！":"はずれ","ans"));continue;}
+    out.push(say(o,ansPic(q,ans),"ans",ansWord(q,ans)));
+    if(own>=0)out.push(say(by,"<small>こちらは</small>"+ansPic(q,own),"ans","こちらは"+ansWord(q,own)));
   }
+  if(G.pend&&(!tab||(G.pend[0]===me)===(tab===1)))out.push(q1(G.pend[0],G.pend[1],G.pend[2]),say(other(G.pend[0]),"…","ans"));
+  const tall=$("game").classList.contains("tall"),big=el("button","wide",tall?"▾":"▴",()=>{$("game").classList.toggle("tall");logKey="";drawLog();});big.ariaLabel=tall?"チャットを戻す":"チャットを広げる";
   $("tabs").style.setProperty("--me",me==="A"?"var(--A)":"var(--B)");
-  $("tabs").replaceChildren(...["わかったこと","知られたこと"].map((t,i)=>{const b=el("button","",t,()=>{tab=i;drawLog();});b.setAttribute("role","tab");b.setAttribute("aria-selected",tab===i);return b;}));
-  $("log").replaceChildren(...(rows.length?rows.reverse().map(([i,h])=>el("li",i===G.log.length-1?"new":"",h)):[el("li","void",tab?"まだ何も知られていません":"問い札を選んで、相手に聞こう")]));
-  $("log").scrollTop=0;
+  $("tabs").replaceChildren(...["すべて","聞いた","聞かれた"].map((t,i)=>{const b=el("button","",t,()=>{tab=i;drawLog();});b.setAttribute("role","tab");b.setAttribute("aria-selected",tab===i);return b;}),big);
+  const html=out.join("")||`<div class="void">${tab===2?"まだ何も聞かれていません":"質問カードを選んで、相手に聞こう"}</div>`;
+  if(html!==logKey){logKey=html;box.innerHTML=html;box.scrollTop=box.scrollHeight;}
 }
+/* メモ：ペン（✕か○）を選んで押す。同じ印をもう一度押すと消える */
+function mark(change){past.push([...marks]);if(past.length>60)past.shift();change();saveMemo();drawMemo();}
 function drawMemo(){
-  const own=H[me]||[];
-  $("memo").replaceChildren(...[0,1,2].flatMap(f=>[0,1,2,3,4,5,6,7].map(n=>{
-    const m=n*3+f,mark=own.includes(m)?1:marks[m],b=el("button",mark===1?"no":mark===2?"yes":"",
-      svg(`<g class="pic">${at(4,2,.56,MASK[f])}${txt(84,48,42,n+1,"#f0e9db")}</g>`+(mark===1?ln("M10 54L98 8","#ff8a73",5):mark===2?`<rect x="4" y="4" width="100" height="54" rx="12" fill="none" stroke="#ffd166" stroke-width="6"/>`:""),"","0 0 108 62"),
-      ()=>{marks[m]=(marks[m]+1)%3;saveMemo();drawMemo();});
-    b.disabled=own.includes(m);b.ariaLabel=FAM[f]+(n+1)+["","：ちがう","：ある"][mark];return b;})));
+  const own=H[me]||[],rows=[0,1,2].map(f=>[0,1,2,3,4,5,6,7].map(n=>{
+    const m=n*3+f,mine=own.includes(m),k=marks[m],b=el("button","c"+f+(mine?" own":k===1?" no":k===2?" yes":""),(mine?face(me):"")+(n+1),()=>mark(()=>{marks[m]=k===pen?0:pen;}));
+    b.disabled=mine;b.ariaLabel=FAM[f]+(n+1)+(mine?"：自分の札":["","：ちがう","：ある"][k]);return b;}));
+  const pens=el("div","pens");pens.append(...[[1,"✕"],[2,"○"]].map(([v,t])=>{const b=el("button","",t,()=>{pen=v;drawMemo();});b.setAttribute("aria-pressed",pen===v);b.ariaLabel=v===1?"ちがう印のペン":"ある印のペン";return b;}));
+  const undo=el("button","tool","1つ戻す",()=>{if(past.length){marks=past.pop();saveMemo();drawMemo();}}),wipe=el("button","tool","リセット",()=>mark(()=>marks.fill(0)));
+  undo.disabled=!past.length;wipe.disabled=!marks.some(Boolean);wipe.ariaLabel="メモを全部リセット";
+  $("memo").replaceChildren(...rows[0],pens,...rows[1],undo,...rows[2],wipe);
 }
 function draw(){
   if(!net)return;const o=other(me),a=$("act"),say=(t,on=true)=>{a.textContent=t;a.disabled=!on||busy;};
   $("stamp").innerHTML=face(me,2);$("stamp").ariaLabel="スタンプ";$("stamp").disabled=!G||!joined;
-  if(!G||!H[me]){$("status").textContent="読み込み中…";say("読み込み中",false);for(const k of["wo","wm","open","memo","log","tabs"]){$(k).replaceChildren();delete $(k).dataset.key;}return;}
+  if(!G||!H[me]){$("status").textContent="読み込み中…";say("読み込み中",false);logKey="";for(const k of["wo","wm","open","memo","log","tabs"]){$(k).replaceChildren();delete $(k).dataset.key;}return;}
   drawSide("wo",o);drawSide("wm",me);drawLog();drawMemo();
   const can=mine()&&!G.hit;
   $("open").replaceChildren(...G.open.map((q,i)=>{const b=el("button","ask",qpic(q)+`<span>${word(q,0)}</span>`+(ASKS[q].both?BOTH:""),()=>openAsk(i));b.disabled=!can;return b;}));
@@ -249,7 +264,7 @@ function draw(){
   else if(!mine())say(G.pend?"答えを待っています":"相手が考えています",false);
   else if(full())say("この5枚で見破る！");
   else if(G.hit)say("見破らずに降参する");
-  else say("問い札を選ぶか、予想を5枚うめる",false);
+  else say("質問を選ぶか、予想を5枚うめる",false);
   a.style.fontSize=a.textContent.length>13?"14px":"";
 }
 /* 予想を1枚ずつ入れる小窓。種類だけ、数だけでも残せる */
@@ -257,9 +272,10 @@ function openSlot(i){
   const d=$("sheet"),paint=()=>{
     const s=slots[i],set=(k,v)=>{s[k]=s[k]===v?-1:v;saveMemo();draw();paint();};
     const f=el("div","opts"),n=el("div","opts");f.style.gridTemplateColumns="repeat(3,1fr)";n.style.gridTemplateColumns="repeat(4,1fr)";
-    f.append(...[0,1,2].map(v=>opt(small(v),s.f===v,()=>set("f",v),FAM[v])));n.append(...[0,1,2,3,4,5,6,7].map(v=>opt(String(v+1),s.n===v,()=>set("n",v))));
-    const nav=el("div","row"),prev=el("button","btn","← 左の面",()=>openSlot(i-1)),next=el("button","btn","右の面 →",()=>openSlot(i+1));prev.disabled=!i;next.disabled=i===4;nav.append(prev,next);
-    d.replaceChildren(el("div","hd",`<div class="tile slot" style="width:60px;flex:none">${slotPic(s)}</div><div><strong>左から${i+1}番目の予想</strong><p>もう一度押すと消えます</p></div>`),f,n,nav,el("button","btn","閉じる",()=>d.close()));};
+    f.append(...[0,1,2].map(v=>opt(small(v)+FAM[v],s.f===v,()=>set("f",v),FAM[v])));n.append(...[0,1,2,3,4,5,6,7].map(v=>opt(String(v+1),s.n===v,()=>set("n",v))));
+    const nav=el("div","row"),prev=el("button","btn","← 左の札",()=>openSlot(i-1)),next=el("button","btn","右の札 →",()=>openSlot(i+1));prev.disabled=!i;next.disabled=i===4;nav.append(prev,next);
+    const wipe=el("button","btn","予想を5枚とも消す",()=>{slots=emptySlots();saveMemo();draw();paint();});wipe.disabled=slots.every(x=>x.f<0&&x.n<0);
+    d.replaceChildren(el("div","hd",`<div class="tile slot" style="width:60px;flex:none">${slotPic(s)}</div><div><strong>左から${i+1}番目の予想</strong><p>もう一度押すと消えます</p></div>`),f,n,nav,wipe,el("button","btn","閉じる",()=>d.close()));};
   paint();if(!d.open)d.showModal();
 }
 function opt(html,on,fn,label){const b=el("button","",html,fn);b.setAttribute("aria-pressed",on);if(label)b.ariaLabel=label;return b;}
@@ -268,12 +284,12 @@ function openAsk(slot){
   const paint=()=>{
     const g=el("div","opts"),need=A.arg==="pair"?2:A.arg?1:0,n=need?A.arg==="pair"?SIZE:ARGS[A.arg]:0;
     if(need){g.style.gridTemplateColumns=`repeat(${n===8?4:n},1fr)`;
-      g.append(...[...Array(n).keys()].map(v=>opt(A.arg==="fam"?small(v):A.arg==="num"?String(v+1):`<span style="font-size:15px">${v===0?"左端":v===4?"右端":v+1+"番目"}</span>`,pick.includes(v),()=>{pick=pick.includes(v)?pick.filter(x=>x!==v):[...pick,v].slice(-need);paint();},A.arg==="fam"?FAM[v]:"")));}
+      g.append(...[...Array(n).keys()].map(v=>opt(A.arg==="fam"?small(v)+FAM[v]:A.arg==="num"?String(v+1):`<span style="font-size:15px">${v===0?"左端":v===4?"右端":v+1+"番目"}</span>`,pick.includes(v),()=>{pick=pick.includes(v)?pick.filter(x=>x!==v):[...pick,v].slice(-need);paint();},A.arg==="fam"?FAM[v]:"")));}
     const go=el("button","btn main","これを聞く",()=>{
       d.close();const s=[...pick].sort(),arg=!need?0:need===1?pick[0]:PAIRS.findIndex(p=>p[0]===s[0]&&p[1]===s[1]);
       if(mine())run("gmsg",()=>net.save(ask(G,slot,arg,H[me])));});
     go.disabled=pick.length<need;
-    d.replaceChildren(el("div","hd",qpic(q)+`<div><strong>${word(q,1)}</strong>${A.both?"<p>お互いの問い：自分の答えも相手に伝わります</p>":""}</div>`),...(need?[g]:[]),go,el("button","btn","やめる",()=>d.close()));};
+    d.replaceChildren(el("div","hd",qpic(q)+`<div><strong>${word(q,1)}</strong>${A.both?"<p>お互いの質問：自分の答えも相手に伝わります</p>":""}</div>`),...(need?[g]:[]),go,el("button","btn","やめる",()=>d.close()));};
   paint();d.showModal();
 }
 function act(){
@@ -283,9 +299,9 @@ function act(){
   if(!mine())return;
   if(!full())return G.hit&&run("gmsg",()=>net.save(pass(G,H[me])));
   const c=sorted(slots.map(slotMask));
-  if(new Set(c).size<SIZE){$("gmsg").textContent="同じ面が2枚入っています。面は1枚ずつしかありません。";return;}
-  if(c.some(m=>H[me].includes(m))){$("gmsg").textContent="自分が持っている面が入っています。";return;}
-  if(slots.some((s,i)=>slotMask(s)!==c[i])){$("gmsg").textContent="数の小さい順に並べてください。同じ数なら、鬼・猫・烏の順です。";return;}
+  if(new Set(c).size<SIZE){$("gmsg").textContent="同じ札が2枚入っています。札は1枚ずつしかありません。";return;}
+  if(c.some(m=>H[me].includes(m))){$("gmsg").textContent="自分が持っている札が入っています。";return;}
+  if(slots.some((s,i)=>slotMask(s)!==c[i])){$("gmsg").textContent="数の小さい順に並べてください。同じ数なら、信号と同じ赤・黄・緑の順です。";return;}
   run("gmsg",()=>net.save(guess(G,c)));
 }
 async function run(box,fn){
@@ -293,13 +309,13 @@ async function run(box,fn){
   try{await fn();}catch(e){$(net?"gmsg":box).textContent=explain(e);}
   busy=false;document.querySelectorAll("#home .btn").forEach(b=>b.disabled=false);if(net)draw();
 }
-function leave(){$("tray").close();$("sheet").close();$("pop").replaceChildren();late=null;if(net)net.stop();net=null;G=null;H={};busy=false;rematch="";tab=0;seen=0;$("gmsg").textContent="";}
+function leave(){$("tray").close();$("sheet").close();$("pop").replaceChildren();late=null;if(net)net.stop();net=null;G=null;H={};busy=false;rematch="";tab=0;seen=0;logKey="";$("game").classList.remove("tall");$("gmsg").textContent="";}
 function show(game){$("home").hidden=game;$("game").hidden=!game;if(game)draw();else home();}
 function home(){const r=store.get("room");$("resume").hidden=!r;$("resume").textContent="続きから遊ぶ（"+r+"）";$("create").classList.toggle("main",!r);}
 /* 新しい状態を受け取ったとき */
 function update(g){
   if($("sheet").open&&G&&G.turn!==g.turn&&!/予想/.test($("sheet").textContent))$("sheet").close();
-  G=g;const L=G.log.at(-1);if(G.log.length>seen&&L){if(seen&&L[0]===me)tab=0;seen=G.log.length;if(L[1]==="g"&&!L[3]&&L[0]===me&&!G.over)$("gmsg").textContent="はずれ。その5枚ではありませんでした。";}
+  G=g;const L=G.log.at(-1);if(G.log.length>seen&&L){seen=G.log.length;if(L[1]==="g"&&!L[3]&&L[0]===me&&!G.over)$("gmsg").textContent="はずれ。その5枚ではありませんでした。";}
   if(G.over)$("sheet").close();draw();
 }
 /* ===== コンピューター ===== */
@@ -421,14 +437,14 @@ for(const k of["tray","sheet"])$(k).onclick=e=>{if(e.target===$(k))$(k).close();
 /* ===== 遊び方 ===== */
 const demo=h=>`<div class="line">${h.map(m=>`<div class="tile">${card(m)}</div>`).join("")}</div>`,D=[1,6,8,13,21];
 $("help").innerHTML="<h2>遊び方</h2>"+[
- [demo(D),"相手の5枚を当てる","面は全部で24枚。鬼・猫・烏の3種類に、1〜8が1枚ずつあります。5枚ずつ持ち、残り14枚はだれにも見えません。"],
- [`<div class="fams">${[12,13,14].map(m=>`<div class="tile">${card(m)}</div>`).join("")}</div>`,"並び方は決まっている","左から数の小さい順。同じ数なら、鬼・猫・烏の順です。"],
- [`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${["find","twins"].map(k=>`<div class="ask">${svg(PIC[k],"q")}<span>${WORD[k][0]}</span></div>`).join("")}</div>`,"自分の番は、問うか見破る","5枚の問い札から1枚を選ぶと、相手の面についての答えが出ます。使った札は新しい札に替わります。"],
- [`<div style="width:60px;margin:auto">${BOTH}</div>`,"お互いの問い","この印の札は、聞いた人の答えも相手に伝わります。"],
- [`<div style="width:80px;margin:auto">${face("A",1)}</div>`,"見破る","相手の面の枠に予想を5枚入れて「見破る」。全部合えば当たり。はずれると、その番は終わりです。"],
+ [demo(D),"相手の5枚を当てる","札は全部で24枚。赤・黄・緑の3色に、1〜8が1枚ずつあります。5枚ずつ持ち、残り14枚はだれにも見えません。"],
+ [`<div class="fams">${[12,13,14].map(m=>`<div class="tile">${card(m)}</div>`).join("")}</div>`,"並び方は決まっている","左から数の小さい順。同じ数なら、信号と同じ赤・黄・緑の順です。"],
+ [`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${["find","twins"].map(k=>`<div class="ask">${svg(PIC[k],"q")}<span>${WORD[k][0]}</span></div>`).join("")}</div>`,"自分の番は、聞くか見破る","5枚の質問カードから1枚を選ぶと、相手がチャットで答えます。使ったカードは新しいカードに替わります。"],
+ [`<div style="width:60px;margin:auto">${BOTH}</div>`,"お互いの質問","この印のカードは、聞いた人の答えも相手に伝わります。"],
+ [`<div style="width:80px;margin:auto">${face("A",1)}</div>`,"見破る","相手の札の枠に予想を5枚入れて「見破る」。全部合えば当たり。はずれると、その番は終わりです。"],
  [`<div style="display:flex">${face("A",2)}${face("B",3)}</div>`,"勝ち負け","先に当てた方の勝ち。先に始めた人が当てたときだけ、相手も最後に1回見破れます。それも当たれば引き分けです。"]
-].map(h=>`<div class="how"><div>${h[0]}</div><div><strong>${h[1]}</strong>${h[2]}</div></div>`).join("")+`<div class="how" style="display:block"><strong>メモ</strong>面の一覧は、押すたびに「ちがう」「ある」「なし」と変わります。相手には見えません。</div><h2>問い札（全${ASKS.length}種類）</h2><div class="qs">${ASKS.map((a,q)=>`<div>${qpic(q)}<span>${word(q,1)}</span>${a.both?BOTH:""}</div>`).join("")}</div><form method="dialog"><button class="btn main">閉じる</button></form>`;
-$("deco").innerHTML=svg([[0,[8,40,1,-8]],[2,[212,40,1,8]],[1,[100,4,1.2,0]]].map(([f,[x,y,k,r]])=>`<g transform="translate(${x} ${y}) rotate(${r} 50 50) scale(${k})">${MASK[f]}</g>`).join(""),"","0 0 320 150");
+].map(h=>`<div class="how"><div>${h[0]}</div><div><strong>${h[1]}</strong>${h[2]}</div></div>`).join("")+`<div class="how" style="display:block"><strong>メモ</strong>右の✕か○を選んでから、数字を押すと印が付きます。もう一度押すと消えます。顔の付いた数字は、自分が持っている札です。メモは相手には見えません。</div><h2>質問カード（全${ASKS.length}種類）</h2><div class="qs">${ASKS.map((a,q)=>`<div>${qpic(q)}<span>${word(q,1)}</span>${a.both?BOTH:""}</div>`).join("")}</div><form method="dialog"><button class="btn main">閉じる</button></form>`;
+$("deco").innerHTML=svg([[0,3,8,-8],[1,5,86,0],[2,7,164,8]].map(([f,n,x,r],i)=>`<g transform="translate(${x} ${i===1?18:28}) rotate(${r} 50 50)">${CHIP[f]}${txt(50,71,58,n)}</g>`).join(""),"","0 0 272 140");
 $("name").value=store.get("name").slice(0,11);$("name").oninput=()=>store.set("name",$("name").value.trim());
 document.querySelectorAll("[data-cpu]").forEach(b=>b.onclick=()=>startCpu(+b.dataset.cpu));
 document.querySelectorAll("[data-help]").forEach(b=>b.onclick=()=>{$("help").showModal();$("help").scrollTop=0;});
