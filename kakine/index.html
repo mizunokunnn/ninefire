@@ -58,7 +58,7 @@ dialog::backdrop{background:#000b}
 dialog h2{font-size:20px;margin:0 0 6px}
 .how{display:grid;grid-template-columns:118px 1fr;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
 .how svg{width:118px;display:block}.mv{padding-bottom:8px;font-size:15px}.mv strong{font-size:17px}.mv p{margin:0 0 6px}.mv>div{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mv figure{margin:0}.mv svg{display:block;width:100%}.mv figcaption{margin-top:3px;text-align:center;font-size:13px;color:var(--dim)}.who2{border-top:1px solid var(--line);padding:8px 0;font-size:15px}.who2 p{margin:0 0 6px}.who2 strong{font-size:17px}.cast{display:grid;grid-template-columns:repeat(4,1fr);margin:6px 0;text-align:center;font-size:11px;white-space:nowrap}.cast svg{display:block;width:56px;margin:auto}.how strong{display:block;font-size:17px}.how div{font-size:15px}
-#help .btn{width:100%;position:sticky;bottom:0;margin-top:8px}
+#help .btn,#tips .btn{width:100%;position:sticky;bottom:0;margin-top:8px}.tip{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.42}.tip svg{width:44px;display:block}.tip strong,.key strong{display:block;font-size:16px;color:#f3dfae}.key{margin:4px 0 0;padding:8px 12px;border:2px solid var(--A);border-radius:14px;background:#352a10;font-size:15px}
 #tray{margin:auto auto max(10px,env(safe-area-inset-bottom))}#tray .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:8px}
 #tray .grid button{padding:8px 2px;border-radius:14px;border:2px solid var(--line);background:#273145}#tray .stp svg{width:58px}#tray .stp b{font-size:13px}#tray>.btn{width:100%}
 .stp{display:flex;flex-direction:column;align-items:center;line-height:1}.stp svg{display:block;width:100%;overflow:visible}
@@ -95,6 +95,7 @@ dialog h2{font-size:20px;margin:0 0 6px}
   <div class="tools"><button class="btn small" id="undo">選び直す</button><button class="btn small" id="show" hidden>答えを見る</button><button class="btn small" id="stamp">スタンプ</button></div>
 </section>
 <dialog id="help" aria-label="遊び方"></dialog>
+<dialog id="tips" aria-label="コツのまとめ"></dialog>
 <dialog id="tray" aria-label="スタンプを選ぶ"></dialog>
 </main>
 <div id="pop" popover="manual" role="status"></div>
@@ -241,7 +242,7 @@ function draw(){
 }
 function act(){
   if(!G||busy)return;
-  if(lesson&&lesson.res)return lesson.res==="bad"?startLesson(lesson.k):lesson.k+1<LESSONS.length?startLesson(lesson.k+1):$("back").onclick();
+  if(lesson&&lesson.res)return lesson.res==="bad"?startLesson(lesson.k):lesson.k+1<LESSONS.length?startLesson(lesson.k+1):openTips();
   if(G.over)return run("gmsg",()=>net.again());
   if(!joined)return share();
   if(!myTurn())return;
@@ -265,8 +266,17 @@ function drawLesson(mine){
   $("status").textContent="チュートリアル "+(lesson.k+1)+"/"+LESSONS.length;
   $("show").textContent=res==="good"?"もう一度解く":"答えを見る";$("show").disabled=!res&&!mine;
   a.disabled=busy||!(res||(mine&&dir!==null));
-  a.textContent=res==="bad"?"もう一度":res?(last?"おわる":"次へ"):!mine?"相手の番です":sel===null?"動かす駒を選ぶ":dir===null?"行き先と壁の場所を選ぶ":"壁を築く";
+  a.textContent=res==="bad"?"もう一度":res?(last?"コツのまとめを見る":"次へ"):!mine?"相手の番です":sel===null?"動かす駒を選ぶ":dir===null?"行き先と壁の場所を選ぶ":"壁を築く";
 }
+const TIPS=[
+ ["A",0,"置くとき","中央寄りで、相手の駒の近くに置きます。端に固めると、簡単に閉じ込められます。"],
+ ["A",1,"序盤","相手の前をふさぎつつ、自分の道は残る場所に壁を築きます。壁は自分も通れないので、置く前に自分の逃げ道を確認してください。"],
+ ["B",3,"駒も壁になる","狭い通路に立つだけで、相手は通れません。"],
+ ["A",2,"中盤","小さく囲って満足せず、広い場所の取り合いに駒を残します。1〜2マス損しても、広い方に先に入れれば得です。"],
+ ["A",3,"終盤","必ず壁を1枚築くので、先に動くと損をする場面が出ます。自分の神域の中に、築いても減らない場所を残しておくと、そこで手番をやり過ごせます。広い神域ほど余裕があります。"]];
+$("tips").innerHTML="<h2>コツのまとめ</h2>"+TIPS.map(([s,i,t,x])=>`<div class="tip">${face(s,undefined,"",i)}<div><strong>${t}</strong>${x}</div></div>`).join("")+'<p class="key"><strong>迷ったら</strong>「この壁で、どちらの行ける場所が多く減るか」だけ考えると選びやすいです。</p><form method="dialog"><button class="btn main">おわる</button></form>';
+function openTips(){$("tips").showModal();$("tips").scrollTop=0;}
+$("tips").addEventListener("close",()=>{if(lesson)$("back").onclick();});
 function startLesson(k){
   leave();let alive=true;const q=LESSONS[k],wait=ms=>new Promise(r=>setTimeout(r,ms));
   me="A";joined=true;names={};G=q.start();
