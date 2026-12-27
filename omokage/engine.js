@@ -70,6 +70,15 @@ function possible(g,who,own,skip){
   }
   return out;
 }
+/* 補助：その答えになる数の組み合わせ。slot＝見る場所、famsum は選んだ色の数だけ。all なら他の答えとも合わせる */
+const LOOK={left:()=>[0,1,2],right:()=>[2,3,4],total:()=>[0,1,2,3,4],spread:()=>[0,4],scale:a=>PAIRS[a]};
+function combos(g,who,own,i,all){
+  const e=g.log[i],k=e[1]==="g"?"":ASKS[e[1]].k,look=LOOK[k];
+  if(!look&&k!=="famsum"||e[0]!==who&&e[4]<0)return null;
+  const at=look&&look(e[2]),seen=new Map();
+  for(const h of possible(all?g:{log:[e]},who,own)){const c=at?at.map(p=>num(h[p])):h.filter(m=>fam(m)===e[2]).map(num);seen.set(c.join(),c);}
+  return{at,list:[...seen.values()].sort((a,b)=>a.length-b.length||a.join().localeCompare(b.join()))};
+}
 /* 聞いたあとに残る並びの数の見込み。小さいほど良い問い */
 function remain(set,q,arg){const f=ASKS[q].f,c=new Map();for(const h of set){const k=f(h,arg);c.set(k,(c.get(k)||0)+1);}let t=0;for(const v of c.values())t+=v*v;return t/set.length;}
 const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -91,5 +100,5 @@ function think(g,who,hand,level){
   }
   return{slot:top.slot,arg:top.arg};
 }
-if(typeof module!=="undefined")module.exports={ASKS,PAIRS,MASKS,SIZE,fam,num,other,sorted,dealHands,newGame,ask,guess,pass,reply,possible,remain,think,argCount};
+if(typeof module!=="undefined")module.exports={ASKS,PAIRS,MASKS,SIZE,fam,num,other,sorted,dealHands,newGame,ask,guess,pass,reply,possible,combos,remain,think,argCount};
 else if(typeof document==="undefined")onmessage=e=>{const{g,who,hand,level,id}=e.data;postMessage({id,m:think(g,who,hand,level)});};
