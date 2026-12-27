@@ -14,6 +14,7 @@
 
 - `kakine/index.html`：画面と通信
 - `kakine/engine.js`：ルールとコンピューターの思考
+- `kakine/lessons.js`：チュートリアルの問題
 
 ## 面影（`omokage/`）
 

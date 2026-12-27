@@ -45,7 +45,7 @@ input::placeholder{color:#969cab;opacity:1}
 #board{width:min(100%,100svh - 282px);min-width:264px;aspect-ratio:1;align-self:center;flex:none;display:block;touch-action:manipulation;user-select:none;-webkit-user-select:none;overflow:visible}
 #board [role=button]{cursor:pointer}#board [role=button]:focus{outline:none}#board [role=button]:focus-visible{outline:3px solid #fff}
 #act{flex:0 1 58px;min-height:48px;font-size:18px}
-.tools{display:flex;min-height:46px;gap:8px;justify-content:space-between}#stamp{margin-left:auto}#stamp svg{width:32px;height:32px;margin:-4px 0}
+.tools{display:flex;min-height:46px;gap:8px;justify-content:space-between}#stamp,#show{margin-left:auto}.who.tell{flex:1 1 108px;max-height:none;align-items:center;gap:10px;padding:6px 14px 6px 8px;border-color:var(--line);background:var(--card)}.who.tell.good{border-color:var(--A);background:#352a10}.who.tell.bad{border-color:var(--B)}.tell p{margin:0;font-size:15px}.tell strong{display:block;font-size:16px;color:#f3dfae}#stamp svg{width:32px;height:32px;margin:-4px 0}
 @keyframes grow{0%{transform:scale(.1,.1)}70%{transform:scale(1.12,1.2)}}
 @keyframes bloom{0%{transform:scale(0) rotate(-70deg)}70%{transform:scale(1.2) rotate(6deg)}}
 @keyframes hint{50%{opacity:.45}}
@@ -82,7 +82,7 @@ dialog h2{font-size:20px;margin:0 0 6px}
   <div class="row"><input type="text" id="code" maxlength="6" autocapitalize="characters" autocomplete="off" placeholder="部屋番号" aria-label="部屋番号"><button class="btn" id="join">参加する</button></div>
   <div class="cpu"><p>コンピューターと練習</p><div class="row"><button class="btn" data-cpu="0">やさしい</button><button class="btn" data-cpu="1">ふつう</button><button class="btn" data-cpu="2">つよい</button></div></div>
   <label class="check"><input type="checkbox" id="ready">はじめから2体ずつ置いておく</label>
-  <button class="btn" data-help>遊び方</button>
+  <div class="row"><button class="btn" id="learn">チュートリアル</button><button class="btn" data-help>遊び方</button></div>
   <p class="msg" id="hmsg" role="alert"></p>
 </section>
 <section id="game" hidden>
@@ -92,7 +92,7 @@ dialog h2{font-size:20px;margin:0 0 6px}
   <div class="who" id="wm"></div>
   <button class="btn main" id="act"></button>
   <p class="msg" id="gmsg" role="alert"></p>
-  <div class="tools"><button class="btn small" id="undo">選び直す</button><button class="btn small" id="stamp">スタンプ</button></div>
+  <div class="tools"><button class="btn small" id="undo">選び直す</button><button class="btn small" id="show" hidden>答えを見る</button><button class="btn small" id="stamp">スタンプ</button></div>
 </section>
 <dialog id="help" aria-label="遊び方"></dialog>
 <dialog id="tray" aria-label="スタンプを選ぶ"></dialog>
@@ -100,6 +100,7 @@ dialog h2{font-size:20px;margin:0 0 6px}
 <div id="pop" popover="manual" role="status"></div>
 <script src="../firebase-config.js"></script>
 <script src="engine.js"></script>
+<script src="lessons.js"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -156,7 +157,7 @@ const tile=(c,own)=>`<rect x="${c%N*100+5}" y="${Math.floor(c/N)*100+5}" width="
 const pieceAt=(c,s,mood,i)=>`<g transform="translate(${c%N*100+11} ${Math.floor(c/N)*100+11}) scale(.78)">${headG(s,mood,i)}</g>`;
 const SOIL='<rect x="-6" y="-6" width="712" height="712" rx="26" fill="#0a0d14" stroke="#8a7440" stroke-width="4"/>';
 /* ===== 状態 ===== */
-let G=null,me="A",names={},net=null,joined=true,rematch="",busy=false,sel=null,to=null,dir=null,spot=null;
+let lesson=null,G=null,me="A",names={},net=null,joined=true,rematch="",busy=false,sel=null,to=null,dir=null,spot=null;
 const myTurn=()=>G&&!G.over&&G.turn===me&&!busy&&joined;
 function clearPick(){sel=to=dir=spot=null;}
 const myName=()=>$("name").value.trim()||"名無し";
@@ -182,6 +183,7 @@ function drawBoard(){
   if(theirs&&sel===null){const pts=last.way.map(c=>(c%N*100+50)+","+(Math.floor(c/N)*100+50)).join(" "),f=last.way[0];
     t=`<circle cx="${f%N*100+50}" cy="${Math.floor(f/N)*100+50}" r="17" fill="${PET[last.side][0]}" opacity=".55"/><polyline points="${pts}" fill="none" stroke="${PET[last.side][0]}" stroke-width="13" stroke-linecap="round" stroke-dasharray="1 24" opacity=".8"/>`;
     const w=G.w[last.wall],[x,y,q]=mid(w[0],w[1]);t+=`<rect x="-62" y="-23" width="124" height="46" rx="23" fill="#6b5310" stroke="#ffd34d" stroke-width="5" transform="translate(${x} ${y}) rotate(${q})"/>`;}
+  if(lesson&&!lesson.res&&LESSONS[lesson.k].mark!==undefined){const m=LESSONS[lesson.k].mark;t+=`<rect x="${m%N*100+7}" y="${Math.floor(m/N)*100+7}" width="86" height="86" rx="15" fill="#ffd34d33"/><path transform="translate(${m%N*100+50} ${Math.floor(m/N)*100+50}) scale(3)" d="M0-9l2.600 5.800 6.300.7-4.700 4.200 1.300 6.200L0 3.800l-5.500 3.100 1.300-6.200-4.700-4.200 6.300-.7z" fill="#ffd34d"/>`;}
   L.trail.innerHTML=t;
   /* コマ */
   for(const s of"AB")G.p[s].forEach((c,i)=>{
@@ -216,9 +218,10 @@ function tap(e,fn,label){
 const seat=s=>s===me?(names[s]||"あなた"):(names[s]||"相手");
 function draw(){
   if(!net)return;const o=other(me),a=$("act");
-  $("stamp").innerHTML=face(me,"glad","")+"スタンプ";$("stamp").hidden=!G||!joined;$("undo").hidden=!(sel!==null||spot!==null);
+  $("stamp").innerHTML=face(me,"glad","")+"スタンプ";$("stamp").hidden=!G||!joined||!!lesson;$("undo").hidden=!(sel!==null||spot!==null);
   if(!G){$("status").textContent="読み込み中…";a.disabled=true;a.textContent="読み込み中";$("board").innerHTML=SOIL;$("wo").replaceChildren();$("wm").replaceChildren();return;}
   const r=drawBoard(),mine=myTurn();
+  $("show").hidden=!lesson;$("wm").hidden=!!lesson;if(lesson)return drawLesson(mine);
   for(const[id,s]of[["wo",o],["wm",me]]){
     const e=$(id),win=G.over===s;e.className="who "+s+((G.over?win:G.turn===s)?" on":"");
     e.innerHTML=face(s,G.over?(win?1:G.over==="draw"?6:2):G.turn===s&&s!==me&&joined?0:undefined)+'<span class="nm"></span>'+(G.phase==="put"?`<span class="rest">${CAST[s].map((_,i)=>i<G.p[s].length?"":face(s,undefined,"",i)).join("")}</span>`:`<span class="n" role="img" aria-label="神域 ${r[s]}">${r[s]}${flower(s)}</span>`);
@@ -238,6 +241,7 @@ function draw(){
 }
 function act(){
   if(!G||busy)return;
+  if(lesson&&lesson.res)return lesson.res==="bad"?startLesson(lesson.k):lesson.k+1<LESSONS.length?startLesson(lesson.k+1):$("back").onclick();
   if(G.over)return run("gmsg",()=>net.again());
   if(!joined)return share();
   if(!myTurn())return;
@@ -249,9 +253,38 @@ async function run(box,fn){
   try{await fn();}catch(e){$(net?"gmsg":box).textContent=explain(e);}
   busy=false;document.querySelectorAll("#home .btn").forEach(b=>b.disabled=false);if(net)draw();
 }
-function leave(){$("tray").close();$("pop").replaceChildren();late=null;if(net)net.stop();net=null;G=null;drawn=null;busy=false;rematch="";clearPick();$("gmsg").textContent="";}
+function leave(){lesson=null;$("tray").close();$("pop").replaceChildren();late=null;if(net)net.stop();net=null;G=null;drawn=null;busy=false;rematch="";clearPick();$("gmsg").textContent="";}
 function show(game){$("home").hidden=game;$("game").hidden=!game;if(game)draw();else home();}
 function home(){const r=store.get("room");$("resume").hidden=!r;$("resume").textContent="続きから遊ぶ（"+r+"）";$("create").classList.toggle("main",!r);}
+/* ===== チュートリアル ===== */
+function drawLesson(mine){
+  const q=LESSONS[lesson.k],e=$("wo"),a=$("act"),res=lesson.res,last=lesson.k+1===LESSONS.length;
+  e.className="who tell"+(res?" "+res:"");e.innerHTML=face("A",res==="good"?1:res==="bad"?0:undefined)+"<p><strong></strong></p>";
+  e.querySelector("strong").textContent=res==="good"?"正解！":res==="bad"?"おしい！":q.name;
+  e.querySelector("p").append(res==="good"?q.good:res==="bad"?q.hint(G):G.n>8?(mine?"相手が動きました。続けて指してください。":"相手の番です。"):q.text);
+  $("status").textContent="チュートリアル "+(lesson.k+1)+"/"+LESSONS.length;
+  $("show").textContent=res==="good"?"もう一度解く":"答えを見る";$("show").disabled=!res&&!mine;
+  a.disabled=busy||!(res||(mine&&dir!==null));
+  a.textContent=res==="bad"?"もう一度":res?(last?"おわる":"次へ"):!mine?"相手の番です":sel===null?"動かす駒を選ぶ":dir===null?"行き先と壁の場所を選ぶ":"壁を築く";
+}
+function startLesson(k){
+  leave();let alive=true;const q=LESSONS[k],wait=ms=>new Promise(r=>setTimeout(r,ms));
+  me="A";joined=true;names={};G=q.start();
+  const judge=()=>{lesson.res=q.ok(G)?"good":"bad";draw();};
+  net={room:"",stop(){alive=false;},async stamp(){},async again(){},
+    async save(g){
+      G=g;if(!q.toEnd||G.over){lesson.res=q.ok(G)?"good":"bad";return;}
+      (async()=>{await wait(1000);if(!alive)return;G=play(G,bestReply(G));clearPick();G.over?judge():draw();})();
+    }};
+  lesson={k,res:""};show(true);
+}
+$("learn").onclick=()=>startLesson(0);
+$("show").onclick=()=>{
+  if(!lesson||busy)return;
+  if(lesson.res){const good=lesson.res==="good";startLesson(lesson.k);if(good)return;}
+  if(!myTurn())return;
+  const q=LESSONS[lesson.k],m=G.n===8?q.ans:bestReply(G);sel=m.i;to=m.to;dir=m.d;draw();
+};
 /* ===== 練習 ===== */
 let worker=null,ask=0;
 function brain(g,level){
