@@ -42,7 +42,7 @@ const SHAPES = {
   hoshi: { n: 'ほし', c: '#f0b020', y: 48, p: '<path d="M50 9l12.500 26.500 29 3.800-21.300 20 5.400 28.700L50 74 24.400 88l5.400-28.700-21.300-20 29-3.800z" stroke-width="6" stroke-linejoin="round"/>' },
   hato: { n: 'ハート', c: '#d9577f', y: 44, p: '<path d="M50 89Q8 60 8 35Q9 13 29 13q14 0 21 14q7-14 21-14q20 0 21 22q0 25-42 54z"/>' },
 };
-const shape = (k) => svg(`<g fill="${SHAPES[k].c}" stroke="${SHAPES[k].c}" stroke-width="0">${SHAPES[k].p}</g>${face(9, SHAPES[k].y, SHAPES[k].y + 9)}`);
+const shape = (k, c = SHAPES[k].c) => svg(`<g fill="${c}" stroke="${c}" stroke-width="0">${SHAPES[k].p}</g>${face(9, SHAPES[k].y, SHAPES[k].y + 9)}`);
 const hole = (k) => svg(`<g class="dent" stroke-width="0">${SHAPES[k].p}</g>`);
 
 // かくれる場所

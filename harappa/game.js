@@ -90,6 +90,36 @@ function onTap(b, fn) {
   b.addEventListener('click', (e) => { if (e.detail === 0) fn(e); });
 }
 
+// 指で運ぶ。離したら onDrop(いちばん近い場所, 距離, 中心のx, y)、動かさずに離したら onTouch
+function carry(p, targets, onDrop, onTouch) {
+  let id = null, x0, y0, moved = 0;
+  const mid = (e) => { const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; };
+  const move = (dx, dy) => { p.style.transform = `translate(${dx}px,${dy}px)`; };
+  const c = {
+    fixed: false,
+    fly(t) { // 今の位置から t の真ん中へ
+      c.fixed = true;
+      const m = new DOMMatrix(getComputedStyle(p).transform), [ax, ay] = mid(p), [bx, by] = mid(t);
+      p.classList.remove('drag', 'held'); move(m.e + bx - ax, m.f + by - ay); return wait(300);
+    },
+  };
+  p.addEventListener('pointerdown', (e) => { if (id !== null || c.fixed || e.button) return; id = e.pointerId; x0 = e.clientX; y0 = e.clientY; moved = 0; p.setPointerCapture(id); p.classList.add('drag'); });
+  p.addEventListener('pointermove', (e) => { if (e.pointerId !== id || c.fixed) return; const dx = e.clientX - x0, dy = e.clientY - y0; moved = Math.max(moved, Math.hypot(dx, dy)); move(dx, dy); });
+  const up = (e) => {
+    if (e.pointerId !== id) return; id = null;
+    if (c.fixed) return;
+    const [x, y] = mid(p);
+    if (moved < 12) { if (e.type === 'pointerup') onTouch(); } else {
+      const [dist, near] = targets.map((t) => { const [a, b] = mid(t); return [Math.hypot(a - x, b - y), t]; }).sort((a, b) => a[0] - b[0])[0];
+      onDrop(near, dist, x, y);
+    }
+    if (!c.fixed) { p.classList.remove('drag'); move(0, 0); }
+  };
+  p.addEventListener('pointerup', up); p.addEventListener('pointercancel', up);
+  p.addEventListener('click', (e) => { if (e.detail === 0 && !c.fixed) onTouch(); });
+  return c;
+}
+
 /* ---------- 遊び ---------- */
 const NUM = ['ゼロ', 'いち', 'に', 'さん', 'よん', 'ご', 'ろく', 'なな', 'はち', 'きゅう', 'じゅう'];
 const KO = ['ゼロこ', 'いっこ', 'にこ', 'さんこ', 'よんこ', 'ごこ', 'ろっこ', 'ななこ', 'はっこ', 'きゅうこ', 'じゅっこ'];
@@ -134,41 +164,19 @@ const GAMES = {
         let left = set.length;
         mix(set).forEach((k) => {
           const p = el('button', 'p', shape(k)), h = holes[k];
-          p.setAttribute('aria-label', SHAPES[k].n);
-          let id = null, x0, y0, moved = 0, taps = 0, fixed = false;
-          const move = (dx, dy) => { p.style.transform = `translate(${dx}px,${dy}px)`; };
-          const gap = (t) => { const a = p.getBoundingClientRect(), b = t.getBoundingClientRect(); return [b.x + b.width / 2 - a.x - a.width / 2, b.y + b.height / 2 - a.y - a.height / 2]; };
-          const settle = () => {
-            if (fixed) return; fixed = true;
-            const m = new DOMMatrix(getComputedStyle(p).transform), [dx, dy] = gap(h);
-            p.classList.remove('drag'); move(m.e + dx, m.f + dy); left--;
-            setTimeout(() => {
-              if (!live()) return done();
-              p.classList.add('gone'); h.classList.add('happy'); h.innerHTML = shape(k); again(h, 'hop'); ding();
-              const s = say(SHAPES[k].n + '！');
-              if (!left) s.then(() => wait(700)).then(done);
-            }, 300);
+          p.setAttribute('aria-label', SHAPES[k].n); tray.append(p);
+          let taps = 0;
+          const settle = async () => {
+            if (c.fixed) return; left--; const last = !left;
+            await c.fly(h); if (!live()) return done();
+            p.classList.add('gone'); h.classList.add('happy'); h.innerHTML = shape(k); again(h, 'hop'); ding();
+            await say(SHAPES[k].n + '！'); if (last) { await wait(700); done(); }
           };
-          const tapped = () => {
-            if (fixed) return;
-            if (++taps > 1) return settle();
-            pop(); say(SHAPES[k].n); again(p, 'hop'); again(h, 'call');
-          };
-          p.addEventListener('pointerdown', (e) => { if (id !== null || fixed || e.button) return; id = e.pointerId; x0 = e.clientX; y0 = e.clientY; moved = 0; p.setPointerCapture(id); p.classList.add('drag'); });
-          p.addEventListener('pointermove', (e) => { if (e.pointerId !== id || fixed) return; const dx = e.clientX - x0, dy = e.clientY - y0; moved = Math.max(moved, Math.hypot(dx, dy)); move(dx, dy); });
-          const up = (e) => {
-            if (e.pointerId !== id) return; id = null;
-            if (fixed) return;
-            p.classList.remove('drag');
-            if (moved < 12) { move(0, 0); if (e.type === 'pointerup') tapped(); return; }
-            const size = h.offsetWidth, near = Object.values(holes).map((t) => [Math.hypot(...gap(t)), t]).sort((a, b) => a[0] - b[0])[0];
-            if (near[1] === h && near[0] < size * 0.85) return settle();
-            move(0, 0);
-            if (near[0] < size * 0.6 && !near[1].classList.contains('happy')) { soft(); say(`${SHAPES[k].n}は どこかな？`); again(h, 'call'); }
-          };
-          p.addEventListener('pointerup', up); p.addEventListener('pointercancel', up);
-          p.addEventListener('click', (e) => { if (e.detail === 0) tapped(); });
-          tray.append(p);
+          const c = carry(p, Object.values(holes), (near, dist) => {
+            const size = h.offsetWidth;
+            if (near === h && dist < size * 0.85) return settle();
+            if (dist < size * 0.6 && !near.classList.contains('happy')) { soft(); say(`${SHAPES[k].n}は どこかな？`); again(h, 'call'); }
+          }, () => { if (++taps > 1) return settle(); pop(); say(SHAPES[k].n); again(p, 'hop'); again(h, 'call'); });
         });
       });
     },
@@ -204,7 +212,7 @@ const GAMES = {
       draw(); say(ask, shown);
       onTap($('.bubble', box), () => { if (!busy) say(ask, shown); });
       return new Promise((done) => {
-        go.onclick = async () => {
+        onTap(go, async () => {
           if (busy) return; busy = true;
           const wrong = on.some((t) => t.k !== f);
           if (!wrong && on.length === n) {
@@ -219,7 +227,7 @@ const GAMES = {
           else if (wrong) await say(`${FOODS[f].n}だけ ほしいな`);
           else await say(`${KO[on.length]} あるね。${KO[n]} ほしいな`, `${on.length}こ あるね。${n}こ ほしいな`);
           busy = false;
-        };
+        });
       });
     },
   },
@@ -254,7 +262,7 @@ const GAMES = {
       return new Promise((done) => {
         mix(items).forEach((k) => {
           const b = el('button', '', draw1(k)); b.setAttribute('aria-label', bag[k].n);
-          b.onclick = async () => {
+          onTap(b, async () => {
             if (won) return;
             if (k !== ans) { soft(); again(b, 'no'); reading++; const r = reading; await say(`${bag[k].n}かな？ もういちど みてみよう`); if (live() && !won && r === reading) read(); return; }
             won = true; reading++; ding();
@@ -262,40 +270,10 @@ const GAMES = {
             await say(`${bag[k].n}！ せいかい！`); if (!live()) return done();
             tone([[880, 0, 0.35], [1109, 0, 0.35], [880, 0.45, 0.6], [1109, 0.45, 0.6]], 'triangle', 0.09); train.classList.add('off'); say('しゅっぱつ しんこう！');
             await wait(1700); done();
-          };
+          });
           $('.opts', box).append(b);
         });
       });
     },
   },
 };
-
-/* ---------- 入口 ---------- */
-const cake = (n) => {
-  const xs = Array.from({ length: n }, (_, i) => 50 + (i - (n - 1) / 2) * 16);
-  return svg(xs.map((x) => `<path d="M${x} 24q-6 7 0 11q6-4 0-11z" fill="#d8452e"/><rect x="${x - 3}" y="35" width="6" height="19" rx="2" fill="#2f7fb8"/>`).join('') + '<rect x="12" y="52" width="76" height="40" rx="8" fill="#fff6e2"/><path d="M12 60q0-8 8-8h60q8 0 8 8v6q-6 9-12.600 0q-6.300 9-12.600 0q-6.300 9-12.600 0q-6.300 9-12.600 0q-6.300 9-12.600 0q-6.300 9-13 0z" fill="#d9577f"/>', '0 18 100 76');
-};
-$('#c2').innerHTML = cake(2) + '2さい'; $('#c4').innerHTML = cake(4) + '4さい';
-const put = (x, y, s, d) => `<g transform="translate(${x} ${y}) scale(${s})">${d}</g>`;
-const ICONS = {
-  baa: put(15, -6, 0.7, ANIMALS.usagi.d()) + put(5, 46, 0.9, HIDES[0]),
-  fit: put(0, 26, 0.58, `<g fill="${SHAPES.maru.c}">${SHAPES.maru.p}</g>${face(9, 46, 55)}`) + put(46, 2, 0.52, `<g fill="${SHAPES.hoshi.c}" stroke="${SHAPES.hoshi.c}">${SHAPES.hoshi.p}</g>${face(9, 48, 57)}`) + put(54, 52, 0.46, `<g fill="${SHAPES.shikaku.c}">${SHAPES.shikaku.p}</g>${face(9, 46, 55)}`),
-  count: put(28, 0, 0.44, FOODS.ringo.d) + put(4, 38, 0.44, FOODS.ringo.d) + put(52, 38, 0.44, FOODS.ringo.d) + '<path d="M0 80h100q-6 18-26 18H26Q6 98 0 80z" fill="#8fbfd6"/>',
-  next: put(0, 4, 0.38, FOODS.ichigo.d) + put(33, 4, 0.38, FOODS.banana.d) + put(66, 4, 0.38, FOODS.ichigo.d) + '<path d="M0 46h30v18H0z" fill="#e4572e"/><path d="M34 46h30v18H34z" fill="#f0b020"/><path d="M68 46h30v18H68z" fill="#4c9a4a"/>' + [8, 22, 42, 56, 76, 90].map((x) => `<circle cx="${x}" cy="66" r="5" fill="${INK}"/>`).join(''),
-};
-document.querySelectorAll('.pick').forEach((b) => { const g = b.dataset.g; $('.pic', b).innerHTML = svg(ICONS[g], g === 'next' ? '-2 -8 104 90' : '0 0 100 100'); b.onclick = () => { pop(); start(g); }; });
-
-const speaker = () => { $('#snd').innerHTML = svg(`<path d="M4 12h7l9-8v26l-9-8H4z" fill="${INK}"/>` + (sound ? `<path d="M24 11q5 6 0 12M28 7q9 10 0 20" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>` : `<path d="M24 12l8 10M32 12l-8 10" stroke="#d8452e" stroke-width="3.500" stroke-linecap="round"/>`), '0 0 34 34'); $('#snd').setAttribute('aria-pressed', sound); };
-$('#snd').onclick = () => { sound = !sound; try { localStorage.setItem('harappa-sound', sound ? '1' : '0'); } catch {} if (!sound) hush(); speaker(); pop(); };
-speaker();
-
-// 遊んでいる途中で出てしまわないように、もどるボタンは長押し
-const hold = $('#hold'); let timer;
-const release = () => { clearTimeout(timer); hold.classList.remove('on'); };
-hold.addEventListener('pointerdown', (e) => { if (e.button) return; clearTimeout(timer); hold.classList.add('on'); timer = setTimeout(() => { release(); goHome(); }, 750); });
-['pointerup', 'pointercancel', 'pointerleave'].forEach((t) => hold.addEventListener(t, release));
-hold.addEventListener('click', (e) => { if (e.detail === 0) goHome(); });
-
-// 拡大、長押しメニュー、スクロールを止める
-['gesturestart', 'contextmenu', 'dragstart', 'selectstart', 'dblclick'].forEach((t) => document.addEventListener(t, (e) => e.preventDefault()));
-document.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });

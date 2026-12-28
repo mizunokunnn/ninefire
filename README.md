@@ -25,8 +25,10 @@
 
 ## はらっぱ（`harappa/`）
 
-2歳と4歳の子ども向けの知育ゲームです。1台の端末だけで動き、通信はしません。
+2歳から5歳の子ども向けの知育ゲームです。iPadに合わせて作っています。1台の端末だけで動き、通信はしません。
 
-- `harappa/index.html`：画面
-- `harappa/game.js`：4つの遊びと、声・音
+- `harappa/index.html`：画面の見た目
+- `harappa/home.js`：入口の画面と、全体のボタン
+- `harappa/game.js`：声・音・共通の部品と、2歳・4歳の遊び
+- `harappa/more.js`：3歳・5歳の遊び
 - `harappa/art.js`：動物、果物、形の絵
