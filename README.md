@@ -22,3 +22,11 @@
 
 - `omokage/index.html`：画面と通信
 - `omokage/engine.js`：ルール、質問カード、コンピューターの思考
+
+## はらっぱ（`harappa/`）
+
+2歳と4歳の子ども向けの知育ゲームです。1台の端末だけで動き、通信はしません。
+
+- `harappa/index.html`：画面
+- `harappa/game.js`：4つの遊びと、声・音
+- `harappa/art.js`：動物、果物、形の絵

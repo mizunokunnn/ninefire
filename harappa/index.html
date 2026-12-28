@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#a9dbe0">
+<meta name="apple-mobile-web-app-title" content="はらっぱ">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" type="image/png" href="icon.png">
+<title>はらっぱ</title>
+<style>
+:root{--ink:#2f2b3a;--sky:#a9dbe0;--grass:#7dbb58;--cream:#fff6e2;--sun:#f6bd34;--red:#d8452e;color-scheme:light}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body{color:var(--ink);background:var(--sky);font:700 18px/1.3 "Hiragino Maru Gothic ProN","M PLUS Rounded 1c","Kosugi Maru","Hiragino Sans","Noto Sans JP",sans-serif}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer;touch-action:none}
+:focus-visible{outline:5px solid #1d5fd1;outline-offset:3px;border-radius:20px}
+svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:none}
+.joy{display:none}.happy .joy{display:inline}.happy .calm{display:none}
+#land{position:fixed;inset:0;z-index:-1}
+#land svg{position:absolute;left:0;bottom:0;height:58%}
+#land .sun{position:absolute;right:4vmin;top:82px;width:17vmin;height:17vmin;border-radius:50%;background:var(--sun)}
+main{position:fixed;inset:0;padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+
+/* 入口 */
+#home{height:100%;display:grid;grid-template-rows:auto 1fr 1fr;gap:10px}
+#home header{display:flex;align-items:center;justify-content:space-between}
+h1{margin:0 4px;font-size:clamp(32px,8.500vmin,64px);line-height:1.2;letter-spacing:.04em}
+.age{display:grid;grid-template-columns:clamp(64px,17vmin,130px) 1fr 1fr;gap:10px;padding:10px;border-radius:30px;min-height:0}
+.age.two{background:#ffdf8d}.age.four{background:#f7b9a0}
+.cake{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:clamp(20px,5vmin,34px);white-space:nowrap}.cake svg{height:auto;max-height:55%}
+.pick{background:var(--cream);border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 6px;min-width:0;min-height:0;box-shadow:0 6px 0 #0000001f}
+.pick:active{transform:translateY(5px);box-shadow:none}
+.pick .pic{flex:1;min-height:0;width:100%}.pick b{font-size:clamp(15px,4vmin,28px);text-align:center;line-height:1.25}
+@media (orientation:landscape){#home{grid-template-rows:auto 1fr;grid-template-columns:1fr 1fr}#home header{grid-column:1/-1}.age{grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr}.cake{grid-column:1/-1;flex-direction:row;gap:10px}.cake svg{width:clamp(36px,11vmin,90px)}}
+.round{width:58px;height:58px;border-radius:50%;background:var(--cream);display:grid;place-items:center;flex:none;position:relative}.round svg{width:34px;height:34px}
+
+/* 遊びの画面 */
+#play{height:100%;display:flex;flex-direction:column;gap:8px}
+#bar{display:flex;align-items:center;gap:10px;min-height:62px;flex:none}
+#cap{flex:1;margin:0;text-align:center;font-size:clamp(18px,4.600vmin,34px);line-height:1.25}
+#hold::before{content:"";position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(var(--red) calc(var(--h)*1turn),transparent 0);z-index:-1}
+@property --h{syntax:"<number>";inherits:false;initial-value:0}
+#hold{--h:0;isolation:isolate}#hold::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--cream);z-index:-1}#hold.on{--h:1;transition:--h .7s linear}
+#dots{display:grid;grid-template-columns:repeat(3,14px);gap:5px;width:58px;justify-content:center}#dots i{width:14px;height:14px;border-radius:50%;background:#ffffff8c}#dots i.on{background:var(--red)}
+#stage{flex:1;min-height:0;position:relative}
+.fill{position:absolute;inset:0}
+
+/* いないいないばあ */
+.baa{display:flex;flex-direction:column;justify-content:space-around;align-items:center}
+.spot{position:relative;width:min(58vw,28svh);aspect-ratio:1}
+.baa .spot:nth-child(1){margin-right:26vw}.baa .spot:nth-child(2){margin-left:28vw}.baa .spot:nth-child(3){margin-right:20vw}
+@media (orientation:landscape){.baa{flex-direction:row;align-items:flex-end}.spot{width:min(31vw,70svh)}.baa .spot:nth-child(n){margin:0}}
+.spot .a{position:absolute;left:14%;width:72%;height:72%;bottom:0;transform:translateY(2%) scale(.72);transition:transform .45s cubic-bezier(.3,1.700,.5,1)}
+.spot .f{position:absolute;left:0;right:0;bottom:0;height:60%;transform-origin:50% 100%;animation:rustle 3.200s ease-in-out infinite}
+.spot:nth-child(2) .f{animation-delay:-1s}.spot:nth-child(3) .f{animation-delay:-2.200s}
+.spot.out .a{transform:translateY(-52%)}.spot.out .f{animation:none}
+.hop{animation:hop .5s ease-out}
+@keyframes rustle{0%,70%,100%{transform:none}76%,88%{transform:skewX(-4deg)}82%,94%{transform:skewX(4deg)}}
+@keyframes hop{40%{translate:0 -16%}}
+
+/* かたはめ */
+.fit{display:grid;grid-template-rows:1fr 1fr;gap:10px;--s:min(38vw,18.500svh)}
+.fit>div{display:flex;flex-wrap:wrap;align-items:center;align-content:center;justify-content:center;gap:clamp(6px,2svh,22px) 8vw;min-height:0}
+.board{background:#c98f58;border-radius:30px;box-shadow:inset 0 -8px 0 #a87040}
+.fit .p,.fit .hole{width:var(--s);height:var(--s);position:relative;flex:none}
+.dent{fill:#8a5a31;stroke:#8a5a31}.hint .dent{fill:var(--c);stroke:var(--c);opacity:.5}
+.hole.call{animation:call .6s ease-in-out 3}@keyframes call{50%{scale:1.120}}
+.p{z-index:2;transition:transform .3s ease-out}.p.drag{transition:none;z-index:9;filter:drop-shadow(0 10px 6px #0004)}.p.gone{visibility:hidden}
+@media (orientation:landscape){.fit{--s:min(24vw,34svh)}.fit>div{flex-wrap:nowrap}}
+
+/* かぞえて どうぞ */
+.count{display:grid;grid-template-rows:1.150fr 1.050fr 1.050fr auto;gap:8px;--s:min(16.500vw,10.500svh)}
+.who{display:flex;align-items:center;justify-content:center;gap:4vw;min-height:0}.who .a{height:100%;aspect-ratio:1;min-width:0}
+.bubble{position:relative;background:#fff;border-radius:28px;padding:8px 20px;display:grid;justify-items:center;gap:4px}
+.bubble::before{content:"";position:absolute;left:-15px;top:50%;border:9px solid transparent;border-right-color:#fff;border-left:0;border-right-width:17px}
+.want{display:flex;align-items:center;gap:6px;font-size:min(17vw,10svh);line-height:1}.want svg{width:min(15vw,9svh);height:min(15vw,9svh)}
+.pips{display:flex;gap:5px}.pips i{width:13px;height:13px;border-radius:50%;background:var(--red)}
+.ten{display:grid;grid-template-columns:repeat(5,var(--s));grid-auto-rows:var(--s);gap:min(1vw,6px);place-content:center;border-radius:28px}
+.dish{background:#fff;box-shadow:inset 0 0 0 7px #d5e6ee}.crate{background:#c98f58;box-shadow:inset 0 -8px 0 #a87040}
+.dish>i{border-radius:50%;background:#e8f1f5;margin:12%}
+.ten button{width:100%;height:100%;padding:6%}.ten .new{animation:pop .25s ease-out}@keyframes pop{0%{scale:.3}}
+.go{background:var(--red);color:#fff;border-radius:26px;min-height:clamp(58px,11svh,96px);font-size:clamp(26px,7vmin,44px);box-shadow:0 7px 0 #97291a}.go:active{transform:translateY(6px);box-shadow:none}
+@media (orientation:landscape){.count{grid-template:1fr 1fr/1fr 1.350fr;--s:min(9vw,15.500svh);grid-template-areas:"w d" "g c";grid-template-rows:1.300fr 1fr}.count{grid-template-rows:1fr 1fr}.who{grid-area:w}.dish{grid-area:d}.crate{grid-area:c}.go{grid-area:g;align-self:center;min-height:min(26svh,150px)}.who .a{height:min(100%,22vw)}.want{font-size:min(9vw,18svh)}.want svg{width:min(8vw,16svh);height:min(8vw,16svh)}}
+
+/* つぎは なに */
+.next{display:grid;grid-template-rows:minmax(0,.75fr) minmax(0,1.25fr);gap:10px}
+.rail{position:relative;display:flex;align-items:flex-end;justify-content:center;padding-bottom:var(--r);--r:7svh;--w:min(13.300vw,17svh)}
+.rail::after{content:"";position:absolute;left:-20px;right:-20px;bottom:calc(var(--r) - 9px);height:9px;background:#6b5a4c;border-bottom:4px dashed #b7a28d}
+.train{display:flex;align-items:flex-end;position:relative;z-index:1;transition:transform 1.500s ease-in}.train.off{transform:translateX(-140vw)}
+.car,.engine{width:var(--w);position:relative;flex:none}
+.engine{height:calc(var(--w)*1.250)}
+.car .load{width:88%;aspect-ratio:1;margin:0 6%}.car .bed{height:calc(var(--w)*.42);margin:0 3%;border-radius:4px 4px 8px 8px;background:var(--c)}
+.car::before,.car::after{content:"";position:absolute;bottom:-2px;width:26%;aspect-ratio:1;border-radius:50%;background:var(--ink);border:3px solid #e9dcc6;z-index:1}.car::before{left:14%}.car::after{right:14%}
+.car.q .load{border:4px dashed var(--ink);border-radius:26%;background:#ffffffb0;display:grid;place-items:center;font-size:calc(var(--w)*.55);line-height:1}.car.q.got .load{border:0;background:none;display:block}
+.car.say .load{animation:hop .4s ease-out}
+.opts{display:flex;flex-wrap:wrap;align-items:center;align-content:space-evenly;justify-content:center;gap:0 6vw}
+.opts button{width:min(42vw,23svh);aspect-ratio:1;background:var(--cream);border-radius:30px;padding:4%;box-shadow:0 7px 0 #0000002b}.opts button:active{transform:translateY(5px);box-shadow:none}
+.no{animation:no .45s}@keyframes no{25%{translate:-7% 0}75%{translate:7% 0}}
+
+@media (orientation:landscape){.next{grid-template-rows:minmax(0,1fr) minmax(0,1fr)}.opts{flex-wrap:nowrap;gap:4vw}.opts button{width:min(27vw,36svh)}}
+
+/* おしまい */
+.end{display:flex;flex-direction:column;justify-content:space-evenly;align-items:center}
+.end h2{margin:0;font-size:clamp(48px,15vmin,120px);line-height:1.1}
+.pals{display:flex;justify-content:center;width:100%}.pals>*{width:min(31vw,40svh);aspect-ratio:1;animation:hop .7s ease-in-out infinite}.pals>:nth-child(2){animation-delay:-.25s}.pals>:nth-child(3){animation-delay:-.45s}
+.end nav{display:flex;gap:16px;width:min(100%,640px)}.end nav button{flex:1;margin:0;font-size:clamp(20px,5.500vmin,36px)}.go.alt{background:var(--cream);color:var(--ink);box-shadow:0 7px 0 #0000002b}
+@media (orientation:landscape){.end h2{font-size:15svh}.pals>*{width:min(24vw,32svh)}.end nav button{min-height:min(18svh,96px)}}
+.bit{position:fixed;top:-20px;width:14px;height:20px;z-index:20;pointer-events:none;animation:fall 2.600s linear forwards}
+@keyframes fall{to{transform:translate(var(--x),108vh) rotate(var(--r))}}
+@media (prefers-reduced-motion:reduce){.spot .f,.pals>*,.bit{animation:none}.bit{display:none}}
+</style>
+</head>
+<body>
+<div id="land"><div class="sun"></div><svg viewBox="0 0 100 60" preserveAspectRatio="none"><path d="M0 24Q22 4 46 20T100 12V60H0z" fill="#a4d07c"/><path d="M0 40Q30 20 60 34T100 30V60H0z" fill="#7dbb58"/></svg></div>
+<main>
+  <section id="home">
+    <header><h1>はらっぱ</h1><button id="snd" class="round" aria-label="おと"></button></header>
+    <div class="age two"><div class="cake" id="c2"></div><button class="pick" data-g="baa"><span class="pic"></span><b>いない<br>いない ばあ</b></button><button class="pick" data-g="fit"><span class="pic"></span><b>かたはめ</b></button></div>
+    <div class="age four"><div class="cake" id="c4"></div><button class="pick" data-g="count"><span class="pic"></span><b>かぞえて どうぞ</b></button><button class="pick" data-g="next"><span class="pic"></span><b>つぎは なに？</b></button></div>
+  </section>
+  <section id="play" hidden>
+    <div id="bar"><button id="hold" class="round" aria-label="おうちに もどる（ながおし）"><svg viewBox="0 0 34 34"><path d="M3 17L17 4l14 13h-4v13H7V17z" fill="#d8452e"/><path d="M14 30v-9h6v9z" fill="#fff6e2"/></svg></button><p id="cap" aria-live="polite"></p><div id="dots"></div></div>
+    <div id="stage"></div>
+  </section>
+</main>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
