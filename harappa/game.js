@@ -69,7 +69,7 @@ async function start(name) {
 }
 function finish(live) {
   const box = el('div', 'fill end', '<h2>できた！</h2><div class="pals happy"></div><nav><button class="go">もういっかい</button><button class="go alt">おしまい</button></nav>');
-  mix(Object.keys(ANIMALS)).slice(0, 3).forEach((k) => $('.pals', box).append(el('div', '', animal(k))));
+  mix(Object.keys(ANIMALS)).slice(0, 3).forEach((k) => $('.pals', box).append(el('div', '', document.body.classList.contains('night') ? mon({ c: pick(Object.values(HUES)), eyes: pick(EYES), mouth: pick(MOUTHS), top: pick(TOPS), skin: pick(SKINS) }) : animal(k))));
   const [again, end] = box.querySelectorAll('nav button');
   // 遊んでいた指がそのまま当たらないように、少し待ってから効かせる
   setTimeout(() => { again.onclick = () => start(playing); end.onclick = goHome; }, 700);

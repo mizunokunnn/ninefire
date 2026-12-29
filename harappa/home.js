@@ -33,8 +33,26 @@ MENU.forEach(([age, games]) => {
     const b = el('button', 'pick', `<span class="pic">${svg(pic)}</span><b>${label}</b>`);
     b.dataset.g = id; b.onclick = () => { pop(); start(id); }; a.append(b);
   });
-  $('#home').append(a);
+  $('#day').append(a);
 });
+[[NIGHT, '#dark'], [HOUSE, '#uchi']].forEach(([list, to]) => list.forEach(([id, label, note, pic]) => {
+  const b = el('button', 'pick', `<span class="pic">${svg(pic())}</span><b>${label}</b><small>${note}</small>`);
+  b.dataset.g = id; b.onclick = () => { pop(); start(id); }; $(to).append(b);
+}));
+const reg = el('button', 'pick reg', `<span class="pic">${svg('<rect x="6" y="26" width="88" height="60" rx="12" fill="#2f2b3a"/><path d="M34 26l6-12h20l6 12z" fill="#2f2b3a"/><circle cx="50" cy="56" r="21" fill="#fff6e2"/><circle cx="50" cy="56" r="13" fill="#4a9fdc"/><circle cx="81" cy="38" r="4" fill="#d8452e"/>')}</span><b>しゃしんと こえを いれる</b><small>おうちの ひとと いっしょに</small>`);
+reg.onclick = openBook; $('#uchi').append(reg); loadUchi();
+
+// 昼と夜の切り替え。前に見ていた方で開く
+const turnTo = (to) => {
+  document.body.classList.toggle('night', to === 'night'); document.body.classList.toggle('house', to === 'house');
+  $('#day').hidden = to !== 'day'; $('#dark').hidden = to !== 'night'; $('#uchi').hidden = to !== 'house';
+  document.querySelectorAll('#sky button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.sky === to));
+  $('meta[name=theme-color]').content = { night: '#1c1a40', day: '#a9dbe0', house: '#f9cf8f' }[to];
+  try { localStorage.setItem('harappa-sky', to); } catch {}
+};
+document.querySelectorAll('#sky button').forEach((b) => { b.onclick = () => { pop(); turnTo(b.dataset.sky); }; });
+let sky = 'night'; try { sky = localStorage.getItem('harappa-sky') || sky; } catch {}
+turnTo(['night', 'day', 'house'].includes(sky) ? sky : 'night');
 
 const speaker = () => { $('#snd').innerHTML = svg(`<path d="M4 12h7l9-8v26l-9-8H4z" fill="${INK}"/>` + (sound ? `<path d="M24 11q5 6 0 12M28 7q9 10 0 20" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>` : `<path d="M24 12l8 10M32 12l-8 10" stroke="#d8452e" stroke-width="3.500" stroke-linecap="round"/>`), '0 0 34 34'); $('#snd').setAttribute('aria-pressed', sound); };
 $('#snd').onclick = () => { sound = !sound; try { localStorage.setItem('harappa-sound', sound ? '1' : '0'); } catch {} if (!sound) hush(); speaker(); pop(); };
@@ -48,5 +66,5 @@ hold.addEventListener('pointerdown', (e) => { if (e.button) return; clearTimeout
 hold.addEventListener('click', (e) => { if (e.detail === 0) goHome(); });
 
 // 拡大、長押しメニュー、スクロールを止める
-['gesturestart', 'contextmenu', 'dragstart', 'selectstart', 'dblclick'].forEach((t) => document.addEventListener(t, (e) => e.preventDefault()));
-document.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
+['gesturestart', 'contextmenu', 'dragstart', 'selectstart', 'dblclick'].forEach((t) => document.addEventListener(t, (e) => { if (!e.target.closest?.('input')) e.preventDefault(); }));
+document.addEventListener('touchmove', (e) => { if (!e.target.closest('#book') || e.target.closest('canvas')) e.preventDefault(); }, { passive: false });
